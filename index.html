@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Roman de fantasy initiatique et fantastique de Charles Vanni, illustré en couleur (226 pages), avec carte et extrait. Bientôt disponible : réserve gratuitement ton exemplaire.">
+<meta name="description" content="Roman de fantasy initiatique et fantastique de Charles Vanni, illustré en couleur (226 pages), avec carte et extrait. Bientôt disponible : inscris-toi gratuitement pour être prévenu.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="Charles Vanni">
 <link rel="alternate" hreflang="fr" href="https://laeria.com/">
@@ -17,7 +17,7 @@
 <meta property="book:author" content="Charles Vanni">
 <meta property="book:isbn" content="9791044546289">
 <meta property="og:title" content="Laeria.com – Charles Vanni">
-<meta property="og:description" content="Un roman initiatique et mystique de Charles Vanni, illustré en couleur. Réservation gratuite : je te préviens dès la sortie.">
+<meta property="og:description" content="Un roman initiatique et mystique de Charles Vanni, illustré en couleur. Inscription gratuite : je te préviens dès la sortie.">
 <link rel="canonical" href="https://laeria.com/">
 <meta property="og:url" content="https://laeria.com/">
 <meta property="og:image" content="https://laeria.com/img/pochette-v5.jpg">
@@ -853,7 +853,7 @@ main{background:#0c0914}
 
 .vault .vorn{display:none!important}
 
-/* Pop-up « Réserver mon exemplaire » : même ciel que le site */
+/* Pop-up « Inscris-toi » : même ciel que le site */
 .cv-back{background:radial-gradient(ellipse at 50% 40%,rgba(58,36,92,.72),rgba(14,8,26,.9));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cv-box{background:
  radial-gradient(ellipse 70% 40% at 20% 0%,rgba(180,130,245,.38),transparent 70%),
@@ -1546,8 +1546,8 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
 <section class="vault" id="secrets">
   <div class="vault-cta"><div class="prevenir">
           <p class="pv-t">Préviens-moi à l’ouverture des commandes</p>
-          <p class="pv-gift"><b>Réservation gratuite</b>, sans paiement : je te préviens dès la sortie du livre.</p>
-          <a class="pv-dl gift-trigger" href="#carnet-offert">Réserver mon exemplaire</a>
+          <p class="pv-gift"><b>Inscription gratuite</b>, sans engagement : je te préviens dès que le livre est disponible.</p>
+          <a class="pv-dl gift-trigger" href="#carnet-offert">Inscris-toi</a>
         </div></div>
   <div class="wrap">
     <div class="gate">
@@ -1977,7 +1977,7 @@ window.LAERIA_COMMANDES_OUVERTES = false;
     if(a.classList.contains('navbuy') || a.classList.contains('floatbuy')){
       a.classList.remove('lock-off'); a.removeAttribute('aria-disabled');
       a.setAttribute('href','#carnet-offert'); a.classList.add('gift-trigger');
-      a.textContent = a.classList.contains('navbuy') ? '✦ Réserver' : '✦ Réserver mon exemplaire';
+      a.textContent = a.classList.contains('navbuy') ? '✦ Inscris-toi' : '✦ Inscris-toi';
     }
   });
 })();
@@ -2021,13 +2021,13 @@ window.LAERIA_COMMANDES_OUVERTES = false;
 })();
 </script>
 
-<div class="cv-back" id="cv-back" role="dialog" aria-modal="true" aria-label="Réserver mon exemplaire"><div class="cv-box"><button class="cv-x" aria-label="Fermer">×</button>
+<div class="cv-back" id="cv-back" role="dialog" aria-modal="true" aria-label="Inscris-toi"><div class="cv-box"><button class="cv-x" aria-label="Fermer">×</button>
 <img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
-<div><p class="cv-eb">Réservation gratuite</p><p class="cv-h">Réserver mon exemplaire</p>
-<p class="cv-p"><b>Réservation gratuite.</b> Sans paiement. Je te préviens dès la sortie de <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em>, avec le lien pour le commander.</p>
-<div class="cv-embed"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="65da639e-579d-4ff7-8069-fe66a7358c4b"></script></div><p class="cv-ok">Déjà réservé, ou une autre adresse ? Tu peux la saisir de nouveau ici, à tout moment.</p></div></div></div>
+<div><p class="cv-eb">Inscription gratuite</p><p class="cv-h">Inscris-toi</p>
+<p class="cv-p"><b>Gratuit et sans engagement.</b> Je te préviens dès que <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> est disponible, avec le lien pour le commander.</p>
+<div class="cv-embed"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="65da639e-579d-4ff7-8069-fe66a7358c4b"></script></div><p class="cv-ok">Déjà inscrit, ou une autre adresse ? Tu peux la saisir de nouveau ici, à tout moment.</p></div></div></div>
 <script>
-/* Pop-up « Réserver mon exemplaire » : s'ouvre une fois par visite (après 15 s ou à mi-page),
+/* Pop-up « Inscris-toi » : s'ouvre une fois par visite (après 15 s ou à mi-page),
    et à chaque clic sur « Réserver ». Inscription envoyée au formulaire Beehiiv « Réservation du livre ». */
 (function(){
   if(window.LAERIA_COMMANDES_OUVERTES){ ['cv-back'].forEach(function(id){ var x=document.getElementById(id); if(x) x.remove(); }); var pv=document.querySelector('.prevenir'); if(pv) pv.remove(); return; }
