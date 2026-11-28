@@ -2025,19 +2025,18 @@ window.LAERIA_COMMANDES_OUVERTES = false;
 <img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
 <div><p class="cv-eb">Bientôt disponible</p><p class="cv-h">Inscris-toi</p>
 <p class="cv-p">Je te préviens dès que <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> est disponible, avec le lien pour le commander.</p>
-<div class="cv-embed"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="65da639e-579d-4ff7-8069-fe66a7358c4b"></script></div><p class="cv-ok">Déjà inscrit, ou une autre adresse ? Tu peux la saisir de nouveau ici, à tout moment.</p></div></div></div>
+<form class="cv-f" method="POST" action="https://0634ca15.sibforms.com/serve/MUIFAIyBk4PqDRlL-VlWxYHRHrsA4jrj6HnW62S9Eb5woUTaNFXgcdmddwttdB6nk6f3RJ6MKTrG_jwmAJ3e7EarXscx4nHsH_LAllhiunXW2m9Q_rwYMoAODcse_S-MfBBkYg6NtKY_sG80Yno39J15iC0ysZ7SatbtzRaljXLF1j_lc4DbPotcbDTbFQ_XreAPnrtr41EMx9MCVw==" accept-charset="utf-8"><div class="cv-row"><input type="email" name="EMAIL" required autocomplete="email" placeholder="Ton adresse e-mail" aria-label="Ton adresse e-mail"><button type="submit">Inscris-toi</button></div><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple"></form><p class="cv-ok">Déjà inscrit, ou une autre adresse ? Tu peux la saisir de nouveau ici, à tout moment.</p></div></div></div>
 <script>
 /* Pop-up « Inscris-toi » : s'ouvre une fois par visite (après 15 s ou à mi-page),
-   et à chaque clic sur « Réserver ». Inscription envoyée au formulaire Beehiiv « Réservation du livre ». */
+   et à chaque clic sur « Inscris-toi ». Inscription envoyée au formulaire Brevo « Inscription laeria.com »
+   (liste contact@laeria.com), puis redirection vers /merci/. */
 (function(){
   if(window.LAERIA_COMMANDES_OUVERTES){ ['cv-back'].forEach(function(id){ var x=document.getElementById(id); if(x) x.remove(); }); var pv=document.querySelector('.prevenir'); if(pv) pv.remove(); return; }
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   var back=document.getElementById('cv-back'); if(!back) return;
   var opened=false, closedAt=0;
-  function purge(){ try{ [localStorage,sessionStorage].forEach(function(st){ Object.keys(st).forEach(function(k){ if(!/^cv_/.test(k) && /beehiiv|^bh|subscri|e645c2f0/i.test(k)) st.removeItem(k); }); }); document.cookie.split(';').forEach(function(c){ var n=c.split('=')[0].trim(); if(/beehiiv|^bh|subscri|e645c2f0/i.test(n)) document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; }); }catch(e){} }
-  function freshEmbed(){ purge(); var box=back.querySelector('.cv-embed'); if(!box) return; var s0=box.querySelector('script[data-beehiiv-form]'); var id=s0?s0.getAttribute('data-beehiiv-form'):'65da639e-579d-4ff7-8069-fe66a7358c4b'; box.innerHTML=''; var s=document.createElement('script'); s.async=true; s.src='https://subscribe-forms.beehiiv.com/v3/loader.js?r='+Date.now(); s.setAttribute('data-beehiiv-form',id); box.appendChild(s); }
-  function open(){ var ci=back.querySelector('img[data-src]'); if(ci){ ci.src=ci.getAttribute('data-src'); ci.removeAttribute('data-src'); } if(!back.dataset.fresh){ back.dataset.fresh='1'; freshEmbed(); } back.classList.add('on'); opened=true; var i=back.querySelector('input[type=email]'); if(i) setTimeout(function(){ i.focus({preventScroll:true}); },350); }
+  function open(){ var ci=back.querySelector('img[data-src]'); if(ci){ ci.src=ci.getAttribute('data-src'); ci.removeAttribute('data-src'); } back.classList.add('on'); opened=true; var i=back.querySelector('input[type=email]'); if(i) setTimeout(function(){ i.focus({preventScroll:true}); },350); }
   function close(){ back.classList.remove('on'); closedAt=Date.now(); }
   back.querySelector('.cv-x').addEventListener('click',close);
   back.addEventListener('click',function(e){ if(e.target===back) close(); });
@@ -2047,7 +2046,7 @@ window.LAERIA_COMMANDES_OUVERTES = false;
      en arrivant à la section du livre, au moins 40 s après la fermeture. Au plus 2 fois par visite. */
   function sget(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
   function sset(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
-  function whenReady(cb){ var t0=Date.now(); (function chk(){ if(back.querySelector('.cv-embed iframe')||Date.now()-t0>8000) cb(); else setTimeout(chk,250); })(); }
+  function whenReady(cb){ cb(); }
   if((window.LAERIA_HASH||location.hash)==='#carnet-offert'){ whenReady(open); }
   if(get('cv_inscrit')) return;
   var shows=parseInt(sget('cv_shows')||'0',10), firstTimer=null;
