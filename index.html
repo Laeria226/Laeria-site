@@ -1529,6 +1529,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
           <img class="of-mp" id="of-mp-img" src="img/marque-page-v3.jpg" alt="Marque-page Laëria offert aux 10 premiers acheteurs" width="120" height="476" loading="lazy">
           <div class="of-txt">
             <p class="of-t">Offre de lancement</p>
+            <p class="of-l"><b>Dédicace offerte</b> aux 50 premiers acheteurs<br><span class="of-c" id="of-ded">Bientôt disponible</span></p>
             <p class="of-l"><b>Marque-page offert</b> aux 10 premiers acheteurs<br><span class="of-c" id="of-mp">Bientôt disponible</span></p>
           </div>
         </div>
@@ -1981,13 +1982,14 @@ window.LAERIA_COMMANDES_OUVERTES = true;
 </script>
 <script>
 (function(){
-  var MAXM=10, mp=document.getElementById('of-mp');
-  if(!mp || !window.LAERIA_COMMANDES_OUVERTES) return;
+  var MAXD=50, MAXM=10, ded=document.getElementById('of-ded'), mp=document.getElementById('of-mp');
+  if(!ded || !mp || !window.LAERIA_COMMANDES_OUVERTES) return;
   try{
     fetch('/stock.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-      var rm=Math.max(0,MAXM-(+j.marquepages_pris||0));
+      var rd=Math.max(0,MAXD-(+j.dedicaces_prises||0)), rm=Math.max(0,MAXM-(+j.marquepages_pris||0));
+      ded.textContent = rd>0 ? rd+(rd>1?' restantes':' restante')+' sur '+MAXD : 'Toutes offertes';
       mp.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur '+MAXM : 'Tous offerts';
-      mp.classList.toggle('out',rm===0);
+      ded.classList.toggle('out',rd===0); mp.classList.toggle('out',rm===0);
     }).catch(function(){});
   }catch(e){}
 })();
