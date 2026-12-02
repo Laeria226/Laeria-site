@@ -1199,7 +1199,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
           <li><a href="#personnages">Personnages</a></li>
           <li><a href="#extrait">Extrait</a></li>
           <li><a href="#livre">Le livre</a></li>
-          <li><a class="navbuy" href="https://buy.stripe.com/9B614p2oP0z61L1eBWabK01" target="_blank" rel="noopener">Commander · 19,90&nbsp;€</a></li>
+          <li><a class="navbuy pick-country" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" target="_blank" rel="noopener">Commander · 19,90&nbsp;€</a></li>
           <li><a class="sec" href="#secrets">Secrets</a></li>
         </ul>
       </div>
@@ -1532,11 +1532,11 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
             <p class="of-l"><b>Dédicace offerte</b> aux 50 premiers acheteurs<br><span class="of-c" id="of-ded">Bientôt disponible</span></p>
             <p class="of-l"><b>Marque-page offert</b> aux 10 premiers acheteurs<br><span class="of-c" id="of-mp">Bientôt disponible</span></p>
             <label class="of-chk off" id="of-chk"><input type="checkbox" id="of-box"> <span>Je souhaite recevoir le marque-page offert</span></label>
-            <p class="of-n">Pour la dédicace, un champ facultatif apparaît au moment du paiement : indique un prénom ou un petit mot.</p>
+            <p class="of-n">La dédicace est faite au prénom indiqué lors de la commande.</p>
           </div>
         </div>
-        <a class="btn solid buy" href="https://buy.stripe.com/9B614p2oP0z61L1eBWabK01" target="_blank" rel="noopener">Commander le livre · 19,90&nbsp;€</a>
-        <p class="note">Paiement sécurisé par Stripe · Livraison 5,40&nbsp;€ (Belgique et France)</p>
+        <a class="btn solid buy pick-country" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" target="_blank" rel="noopener">Commander le livre · 19,90&nbsp;€</a>
+        <p class="note">Paiement sécurisé par Stripe · Livraison Mondial Relay&nbsp;: 3,80&nbsp;€ en Belgique, 4,60&nbsp;€ en France</p>
 
       </div>
     </div>
@@ -1580,7 +1580,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
   </div>
 </footer>
 
-<a class="floatbuy hide" href="https://buy.stripe.com/9B614p2oP0z61L1eBWabK01" target="_blank" rel="noopener">Commander le livre · 19,90&nbsp;€</a>
+<a class="floatbuy hide pick-country" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" target="_blank" rel="noopener">Commander le livre · 19,90&nbsp;€</a>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Illustration agrandie">
   <div class="lb-bar"><span class="lb-hint"></span><button type="button" class="lb-x" id="lbx" aria-label="Fermer">×</button></div>
@@ -1962,7 +1962,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
 <script>
 /* Pré-lancement : tant que COMMANDES_OUVERTES vaut false, les boutons Commander sont verrouillés
    et affichent « Bientôt disponible ». Le jour de l'ouverture : passer à true et redéployer. */
-window.LAERIA_COMMANDES_OUVERTES = false;
+window.LAERIA_COMMANDES_OUVERTES = true;
 (function(){
   if(window.LAERIA_COMMANDES_OUVERTES) return;
   document.querySelectorAll('.order .note').forEach(function(n){ n.remove(); });
@@ -2409,5 +2409,41 @@ document.addEventListener('focusin',function(e){var el=e.target;try{if(!el.match
 var n=0;function go(){if(document.activeElement!==el||n++>8)return;var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){if(document.documentElement.style.overflow!=='hidden')el.scrollIntoView({block:'center',behavior:'instant'});setTimeout(go,300)}}
 setTimeout(go,260)});</script>
 <script src="/js/rotate-hint.js?v=1" defer></script>
+<div class="pays" id="pays" hidden>
+  <div class="pays-box" role="dialog" aria-modal="true" aria-labelledby="pays-t">
+    <button type="button" class="pays-x" aria-label="Fermer">&times;</button>
+    <p class="pays-eb">Commander le livre</p>
+    <p class="pays-t" id="pays-t">Où livrer ton exemplaire&nbsp;?</p>
+    <a class="pays-btn" href="https://buy.stripe.com/7sYeVffbB1Da2P53XiabK04" target="_blank" rel="noopener"><span>Belgique</span><small>Mondial Relay · 3,80&nbsp;€</small></a>
+    <a class="pays-btn" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" target="_blank" rel="noopener"><span>France</span><small>Mondial Relay · 4,60&nbsp;€</small></a>
+    <p class="pays-n">Livraison en point relais ou en locker. Paiement sécurisé par Stripe.</p>
+  </div>
+</div>
+<style>
+.pays{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,6,14,.78);backdrop-filter:blur(4px)}
+.pays[hidden]{display:none}
+.pays-box{position:relative;width:100%;max-width:420px;padding:34px 26px 26px;text-align:center;background:linear-gradient(180deg,#1e1636,#110d1b);border:1px solid rgba(212,174,98,.45);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pays-x{position:absolute;top:8px;right:12px;background:none;border:0;color:#d4ae62;font-size:1.8rem;line-height:1;cursor:pointer}
+.pays-eb{font-family:Cinzel,serif;letter-spacing:.3em;font-size:.72rem;text-transform:uppercase;color:#b39ae6}
+.pays-t{font-family:Cinzel,serif;color:#d4ae62;font-size:1.35rem;margin:10px 0 22px}
+.pays-btn{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:12px;padding:14px 18px;text-decoration:none;color:#110d1b;background:linear-gradient(180deg,#f0cf86,#d4ae62);font-family:Cinzel,serif;font-weight:600;letter-spacing:.06em;font-size:1.05rem}
+.pays-btn small{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:0;font-size:.95rem;opacity:.85}
+.pays-btn:hover{filter:brightness(1.07)}
+.pays-n{margin-top:18px;font-size:.98rem;color:#b7aa8e}
+</style>
+<script>
+(function(){
+  if(!window.LAERIA_COMMANDES_OUVERTES) return;
+  var m=document.getElementById('pays'); if(!m) return;
+  var dernier=null;
+  function ouvrir(e){ e.preventDefault(); dernier=e.currentTarget; m.hidden=false; var b=m.querySelector('.pays-btn'); if(b) b.focus(); }
+  function fermer(){ m.hidden=true; if(dernier) dernier.focus(); }
+  [].slice.call(document.querySelectorAll('.pick-country')).forEach(function(a){ a.addEventListener('click',ouvrir); });
+  m.addEventListener('click',function(e){ if(e.target===m) fermer(); });
+  m.querySelector('.pays-x').addEventListener('click',fermer);
+  [].slice.call(m.querySelectorAll('.pays-btn')).forEach(function(a){ a.addEventListener('click',function(){ setTimeout(fermer,300); }); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden) fermer(); });
+})();
+</script>
 </body>
 </html>
