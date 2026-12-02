@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /merci/
 Disallow: /merci-commande/
+Disallow: /merci-commande/
 
 Sitemap: https://laeria.com/sitemap.xml
