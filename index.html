@@ -89,7 +89,7 @@ h3{font-family:var(--f-label);font-weight:600;font-size:clamp(1.3rem,2.6vw,1.85r
 @font-face{font-family:"Laeria Titre";src:url("fonts/LaeriaTitre-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"Laeria Titre Fin";src:url("fonts/LaeriaTitre-Fin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
 .brand{font-family:"Laeria Titre Fin","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:1.25rem;letter-spacing:.08em;color:var(--gold);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:none;min-width:0}
 .nav ul::-webkit-scrollbar{display:none}
 .nav li a{font-family:var(--f-label);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--parch-dim);white-space:nowrap;padding-block:6px;display:inline-block;transition:color .2s}
 .nav li a:hover{color:var(--gold)}
@@ -558,23 +558,19 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 /* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
    elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
 /* menu persistant après le voile : flottant, décollé du bord et moins de 90 % de large (n'attire pas la barre Safari) */
-.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:min(86%,980px);transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;background:rgba(17,13,27,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(200,160,90,.28);border-radius:999px;padding:4px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:min(88%,980px);box-sizing:border-box;transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;display:flex;align-items:center;gap:14px;background:rgba(8,5,16,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(200,160,90,.22);border-radius:999px;padding:4px 6px 4px 16px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .snav.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s}
-.snav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.snav .brand{display:flex;flex:none;font-size:1.1rem;gap:6px}
+.snav .brand .star{width:14px;height:14px}
+.snav ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:none;flex:1;min-width:0;-webkit-overflow-scrolling:touch}
 .snav ul::-webkit-scrollbar{display:none}
-.snav li a{font-family:var(--f-label);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--parch-dim);white-space:nowrap;padding-block:7px;display:inline-block}
+.snav.more ul{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 38px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 38px),transparent)}
+.snav li a{font-family:var(--f-label);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--parch-dim);white-space:nowrap;padding-block:7px;display:inline-block}
 .snav li a:hover{color:var(--gold)}
 .snav li a.sec{color:var(--ember)}
-.snav li a.navbuy{background:var(--gold);color:var(--night);padding:6px 12px;font-weight:600;border-radius:999px}
-@media(max-width:680px){.snav ul{justify-content:flex-start;gap:18px}}
+.snav>a.navbuy{flex:none;font-family:var(--f-label);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;background:var(--gold);color:var(--night);padding:8px 12px;font-weight:600;border-radius:999px}
+@media(max-width:680px){.snav{gap:10px;padding-left:12px}.snav .brand{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.snav,.snav.on{transition:none}}
-@supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
-.istage{position:absolute!important;top:-90px!important;left:0;right:0;margin-top:0!important;height:100vh;height:var(--ih,100lvh);animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - var(--ih,100lvh) + 90px)}
-/* téléphone : l'invite « Faites défiler… » remonte au début des racines (zone sombre), plus petite, hors de la barre de Safari */
-@supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
-.icue{bottom:calc(var(--ih,100lvh)*.2)!important;font-size:clamp(.62rem,2.9vw,.82rem)!important;letter-spacing:.22em;padding:10px 16px;gap:6px;text-wrap:balance}
-.icue-t{text-wrap:balance}
-}}
 /* téléphone : le cadre de l'ouverture remonte de 90 px sous la barre d'état ; le menu du haut et « Passer l'ouverture » descendent d'autant pour rester visibles */
 @supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
 .ihero .nav{top:90px!important}
@@ -1283,21 +1279,33 @@ window.LAERIA_VAULT=(function(){
 </section>
 
 <nav class="snav" id="snav" aria-label="Sections" aria-hidden="true">
-  <ul>
+  <a class="brand" href="#haut" tabindex="-1"><svg class="star" aria-hidden="true"><use href="#star"/></svg>Laëria</a>
+  <ul id="snavl">
     <li><a href="#laeria" tabindex="-1">Laëria</a></li>
     <li><a href="#chapitres" tabindex="-1">Les mondes</a></li>
     <li><a href="#carte" tabindex="-1">La carte</a></li>
     <li><a href="#personnages" tabindex="-1">Personnages</a></li>
     <li><a href="#extrait" tabindex="-1">Extrait</a></li>
     <li><a href="#livre" tabindex="-1">Le livre</a></li>
-    <li><a class="navbuy gift-trigger" href="#carnet-offert" tabindex="-1">✦ Inscris-toi</a></li>
     <li><a class="sec" href="#secrets" tabindex="-1">Secrets</a></li>
   </ul>
+  <a class="navbuy gift-trigger" href="#carnet-offert" tabindex="-1">✦ Inscris-toi</a>
 </nav>
 <script>
-(function(){var n=document.getElementById('snav'),i=document.getElementById('haut');if(!n||!i)return;
-function on(){var show=i.getBoundingClientRect().bottom<=60;if(show===n._s)return;n._s=show;n.classList.toggle('on',show);n.setAttribute('aria-hidden',show?'false':'true');[].forEach.call(n.querySelectorAll('a'),function(a){if(show)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')})}
-addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()})();
+/* menu après le voile : visible juste après, se range quand on lit vers le bas, revient quand on remonte */
+(function(){var n=document.getElementById('snav'),i=document.getElementById('haut'),u=document.getElementById('snavl');if(!n||!i)return;
+var last=scrollY,s=null,hold=0,nudged=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function more(){n.classList.toggle('more',u.scrollLeft+u.clientWidth<u.scrollWidth-4)}
+function set(show){if(show===s)return;s=show;n.classList.toggle('on',show);n.setAttribute('aria-hidden',show?'false':'true');[].forEach.call(n.querySelectorAll('a'),function(a){if(show)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')});
+ if(show){more();if(!nudged&&!reduce&&u.scrollWidth>u.clientWidth+8){nudged=true;setTimeout(function(){try{u.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){u.scrollTo({left:0,behavior:'smooth'})},700)}catch(e){}},500)}}}
+function on(){var y=scrollY,past=i.getBoundingClientRect().bottom<=60,d=y-last;last=y;
+ if(!past){hold=0;set(false);return}
+ if(s===null||s===false&&d<=0&&hold===0){} 
+ if(d>0){hold+=d;if(hold>360)set(false)}else if(d<0){hold=0;set(true)}else if(s===null){set(true)}
+ if(s===null)set(true)}
+var wasPast=false;
+function tick(){var past=i.getBoundingClientRect().bottom<=60;if(past&&!wasPast){hold=0;last=scrollY;set(true);wasPast=true;return}wasPast=past;on()}
+u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){more();tick()});tick()})();
 </script>
 <main>
 
@@ -1767,7 +1775,7 @@ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()}
     }
     geom();window.addEventListener('resize',geom);
     var irange=function(){return intro.offsetHeight-(document.documentElement.style.getPropertyValue('--ih')?stage.offsetHeight-90:innerHeight);};
-    var introP=function(){var g=irange();return g>0?clamp(-intro.getBoundingClientRect().top/g):1;};
+    var introP=function(){var g=irange();if(g<=0)return 1;var f=clamp(-intro.getBoundingClientRect().top/g);/* le voile se joue sur 86 % du défilement ; la page d'accueil n'est retenue que le temps restant (court) */return f<.86?f*.72/.86:.72+(f-.86)*2;};
     function introRender(){
       introEnd=intro.offsetTop+intro.offsetHeight-innerHeight;
       if(reduce)return;
