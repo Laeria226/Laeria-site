@@ -1227,8 +1227,8 @@ window.LAERIA_VAULT=(function(){
   <div class="istage">
     <div class="iworld" aria-hidden="true"></div>
     <div class="igrain" aria-hidden="true"></div>
-    <div class="icam"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/ouverture-m.webp?v=3"><source media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" srcset="img/ouverture-paysage.webp?v=6 3200w" sizes="100vw"><img class="ipic" src="img/ouverture-paysage.webp?v=6" srcset="img/ouverture-paysage-m2.webp?v=1 1800w, img/ouverture-paysage.webp?v=6 3200w" sizes="100vw" width="3200" height="1786" alt="Le chêne-serrure de Laëria : son tronc s'ouvre sur une rivière au soleil couchant, sous un ciel violet." fetchpriority="high" draggable="false"></picture></div>
-    <div class="iglow" aria-hidden="true"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/ouverture-lueur.webp"><img src="img/ouverture-lueur-paysage.webp?v=2" alt="" width="784" height="437" draggable="false"></picture></div>
+    <div class="icam"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/ouverture-m2.webp?v=1"><source media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" srcset="img/ouverture-paysage.webp?v=6 3200w" sizes="100vw"><img class="ipic" src="img/ouverture-paysage.webp?v=6" srcset="img/ouverture-paysage-m2.webp?v=1 1800w, img/ouverture-paysage.webp?v=6 3200w" sizes="100vw" width="3200" height="1786" alt="Le chêne-serrure de Laëria : son tronc s'ouvre sur une rivière au soleil couchant, sous un ciel violet." fetchpriority="high" draggable="false"></picture></div>
+    <div class="iglow" aria-hidden="true"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/ouverture-lueur2.webp?v=1"><img src="img/ouverture-lueur-paysage.webp?v=2" alt="" width="784" height="437" draggable="false"></picture></div>
     <div class="ivig" aria-hidden="true"></div>
     <div class="irays" aria-hidden="true"></div>
     <div class="ilight" aria-hidden="true"></div>
@@ -1713,7 +1713,7 @@ window.LAERIA_VAULT=(function(){
     var G={},IW,IH,FX,FY,KH,TT;
     var portraitQ=window.matchMedia('(max-width:700px) and (orientation:portrait)');
     function geom(){var W=stage.clientWidth,H=stage.clientHeight;
-      if(portraitQ.matches){IW=1568;IH=2100;FX=.516;FY=.445;KH=.31;TT=.255;}else{IW=3200;IH=1786;FX=.51;FY=.46;KH=.31;TT=.268;}
+      if(portraitQ.matches){IW=1290;IH=2311;FX=.516;FY=.50;KH=.215;TT=.18;}else{IW=3200;IH=1786;FX=.51;FY=.46;KH=.31;TT=.268;}
       var s=Math.max(W/IW,H/IH);
       var ox=(W-IW*s)*.516,oy=(H-IH*s)*.33,gap=!portraitQ.matches&&s<W/IW-.0005;
       var pic=intro.querySelector('.ipic'),gimg=iglowEl&&iglowEl.querySelector('img');
