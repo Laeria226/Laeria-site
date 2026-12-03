@@ -115,3 +115,7 @@ h1,h2,h3{filter:drop-shadow(0 1px 3px rgba(16,7,30,.85)) drop-shadow(0 0 7px rgb
 footer .t .lt-mot .l,.lt-mot .l,.titre-livre .lt-mot .l{-webkit-text-stroke:.02em #8c5514!important;paint-order:stroke fill}
 .syl b .l,.brand .l,.brand.sweep>.l,.brand .sweep>.l{-webkit-text-stroke:.016em #8c5514!important;paint-order:stroke fill}
 .laeria-mot.sweep,.syl b.sweep,.brand.sweep,.lt-mot.sweep,footer .t .lt-mot.sweep{filter:drop-shadow(0 0 1.5px rgba(255,214,130,.6)) drop-shadow(0 0 6px rgba(240,170,70,.25))!important}
+
+/* boutons « Inscris-toi » : même style que sur l'accueil (translucide, arrondi, liseré doré) */
+a.btn.btn-ins{background:rgba(10,7,20,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#f1d58a;border:1px solid rgba(241,213,138,.55);border-radius:999px;padding:14px 26px;font-size:.76rem;letter-spacing:.16em;box-shadow:0 0 16px rgba(241,213,138,.28),0 6px 20px rgba(0,0,0,.35);transition:background .3s,color .3s}
+a.btn.btn-ins:hover{background:rgba(24,16,40,.78);color:#fff3c4}
