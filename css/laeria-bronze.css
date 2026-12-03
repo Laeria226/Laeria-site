@@ -261,3 +261,8 @@ html body .brand{filter:none!important}
 
 /* accessibilité : le focus clavier doit toujours être visible */
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffe08f!important;outline-offset:3px}
+
+/* Garde-fou Safari iOS (plantage « problème récurrent » au zoom / dézoom) */
+@media (pointer:coarse){.panel .plate:not(.sealed) img,.excerpt .plate:not(.sealed) img{filter:none!important}}
+html.vzoom *,html.vzoom *::before,html.vzoom *::after{filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;mix-blend-mode:normal!important;will-change:auto!important;animation-play-state:paused!important}
+html.vzoom canvas,html.vzoom .fx,html.vzoom .iglow,html.vzoom .irays,html.vzoom .ilight,html.vzoom .igrain,html.vzoom .cn-glow{visibility:hidden!important}
