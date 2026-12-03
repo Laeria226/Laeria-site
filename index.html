@@ -169,7 +169,8 @@ footer{padding-bottom:110px}
 .iskip.off{opacity:0;pointer-events:none}
 .ihero{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:90px 20px 70px;pointer-events:none}
 .ihero.show{pointer-events:auto}
-.ihero .nav{position:absolute;top:0;left:0;right:0}
+.ihero .nav{position:absolute;top:0;left:0;right:0;display:none}
+@media(prefers-reduced-motion:reduce){.ihero .nav{display:block}}
 .ihero .nav,.ihero .hero-in>*{opacity:0;transform:translateY(22px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .ihero .nav{transform:translateY(-12px)}
 .ihero.show .nav,.ihero.show .hero-in>*{opacity:1;transform:none}
@@ -570,11 +571,7 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .snav li a{font-family:var(--f-label);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--parch-dim);white-space:nowrap;padding-block:7px;display:inline-block}
 .snav li a:hover{color:var(--gold)}
 .snav li a.sec{color:var(--ember)}
-.snav>a.navbuy{flex:none;font-family:var(--f-label);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;background:var(--gold);color:var(--night);padding:8px 12px;font-weight:600;border-radius:999px}
-html body .snav>a.navbuy{box-shadow:0 0 12px rgba(212,174,98,.3)}
-.snav>a.navbuy::after{border-radius:999px}
-.snav>a.navbuy::before{inset:-3px;border-radius:999px}
-@media(max-width:680px){.snav{gap:10px;padding-left:12px}.snav-mot{font-size:1.15rem}}
+@media(max-width:680px){.snav{gap:12px;padding:4px 4px 4px 14px}.snav-mot{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){.snav,.snav.on{transition:none}}
 /* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
    elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
@@ -1300,7 +1297,6 @@ window.LAERIA_VAULT=(function(){
     <li><a href="#livre" tabindex="-1">Le livre</a></li>
     <li><a class="sec" href="#secrets" tabindex="-1">Secrets</a></li>
   </ul>
-  <a class="navbuy gift-trigger" href="#carnet-offert" tabindex="-1">✦ Inscris-toi</a>
 </nav>
 <script>
 /* menu après le voile : visible juste après, se range quand on lit vers le bas, revient quand on remonte */
@@ -1309,13 +1305,15 @@ var last=scrollY,s=null,nudged=false,reduce=matchMedia('(prefers-reduced-motion:
 function more(){n.classList.toggle('more',u.scrollLeft+u.clientWidth<u.scrollWidth-4)}
 function set(show){if(show===s)return;s=show;if(show&&!n.classList.contains('ready')){n.classList.add('ready');void n.offsetWidth}n.classList.toggle('on',show);n.setAttribute('aria-hidden',show?'false':'true');[].forEach.call(n.querySelectorAll('a'),function(a){if(show)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')});
  if(show){more();if(!nudged&&!reduce&&u.scrollWidth>u.clientWidth+8){nudged=true;setTimeout(function(){try{u.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){u.scrollTo({left:0,behavior:'smooth'})},700)}catch(e){}},500)}}}
-var anchor=0,wasPast=false;
-function tick(){var y=scrollY,past=i.getBoundingClientRect().bottom<=60;
- if(!past){wasPast=false;set(false);last=y;return}
- if(!wasPast){wasPast=true;anchor=y;set(true)}
- else if(y<last){anchor=y;set(true)}
- else if(y-anchor>360)set(false);
+var anchor=0,wasPast=false,hero=document.querySelector('.ihero');
+function tick(){var y=scrollY,after=i.getBoundingClientRect().bottom<=60,welcome=!after&&hero&&hero.classList.contains('show');
+ if(welcome){wasPast=false;set(true);last=y;return}            /* écran d'accueil après le voile : le menu est là */
+ if(!after){wasPast=false;set(false);last=y;return}            /* pendant le voile : pas de menu */
+ if(!wasPast){wasPast=true;anchor=y;set(true)}                  /* on entre dans le site : il reste un moment */
+ else if(y<last){anchor=y;set(true)}                            /* on remonte : il revient */
+ else if(y-anchor>360)set(false);                               /* on lit vers le bas : il se range */
  last=y}
+if(hero&&window.MutationObserver)new MutationObserver(function(){tick()}).observe(hero,{attributes:true,attributeFilter:['class']});
 u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){more();tick()});tick()})();
 </script>
 <main>
@@ -1786,7 +1784,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     }
     geom();window.addEventListener('resize',geom);
     var irange=function(){return intro.offsetHeight-(document.documentElement.style.getPropertyValue('--ih')?stage.offsetHeight-90:innerHeight);};
-    var introP=function(){var g=irange();if(g<=0)return 1;var f=clamp(-intro.getBoundingClientRect().top/g);/* le voile se joue sur 86 % du défilement ; la page d'accueil n'est retenue que le temps restant (court) */return f<.86?f*.72/.86:.72+(f-.86)*2;};
+    var introP=function(){var g=irange();return g>0?clamp(-intro.getBoundingClientRect().top/g):1;};
     function introRender(){
       introEnd=intro.offsetTop+intro.offsetHeight-innerHeight;
       if(reduce)return;
@@ -2045,12 +2043,9 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
   function upd(){if(fb)fb.classList.toggle('hide',!scrolled||vis.size>0);}
   if(fb&&window.IntersectionObserver){
     var ob=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});upd();});
-    document.querySelectorAll('.btn.buy,#secrets .gate').forEach(function(el){ob.observe(el);});
-    /* ordinateur : le bouton s’efface quand un texte de lecture passe dans le bas de l’écran (extrait, personnages) */
-    if(matchMedia('(min-width:900px) and (pointer:fine)').matches){
-      var ob2=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});upd();},{rootMargin:'-82% 0px 0px 0px'});
-      document.querySelectorAll('#extrait .page,#personnages .cast').forEach(function(el){ob2.observe(el);});
-    }
+    /* ordinateur : toujours visible en bas à droite une fois l'ouverture passée.
+       Téléphone : centré en bas, il s'efface devant le bouton de commande et le champ des secrets pour ne pas les couvrir */
+    if(!matchMedia('(min-width:900px) and (pointer:fine)').matches)document.querySelectorAll('.btn.buy,#secrets .gate').forEach(function(el){ob.observe(el);});
   }
 
   /* ---------- Défilement ---------- */
@@ -2271,6 +2266,7 @@ window.LAERIA_LIENS_STRIPE = {
 /* Passage du voile : la présentation du site s'arrête un instant, l'élan du défilement ne l'emporte plus (sans toucher à la mise en page : pas de bande noire) */
 (function(){
   var intro=document.getElementById('haut');if(!intro||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(matchMedia('(pointer:coarse)').matches)return; /* téléphone : pas d'arrêt après le voile (il faisait saccader) */
   var lock=false,last=0,prevY=scrollY,de=document.documentElement;
   function stopY(){var r=intro.offsetHeight-innerHeight;return r>innerHeight*.5?intro.getBoundingClientRect().top+scrollY+r*.9:-1}
   function block(e){if(lock&&e.cancelable){e.preventDefault();return false}}
