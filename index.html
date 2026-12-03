@@ -1713,7 +1713,7 @@ window.LAERIA_VAULT=(function(){
     var G={},IW,IH,FX,FY,KH,TT;
     var portraitQ=window.matchMedia('(max-width:700px) and (orientation:portrait)');
     function geom(){var W=stage.clientWidth,H=stage.clientHeight;
-      if(portraitQ.matches){IW=1290;IH=2311;FX=.516;FY=.50;KH=.215;TT=.18;}else{IW=3200;IH=1786;FX=.51;FY=.46;KH=.31;TT=.268;}
+      if(portraitQ.matches){IW=1290;IH=2311;FX=.516;FY=.50;KH=.215;TT=.385;}else{IW=3200;IH=1786;FX=.51;FY=.46;KH=.31;TT=.268;}
       var s=Math.max(W/IW,H/IH);
       var ox=(W-IW*s)*.516,oy=(H-IH*s)*.33,gap=!portraitQ.matches&&s<W/IW-.0005;
       var pic=intro.querySelector('.ipic'),gimg=iglowEl&&iglowEl.querySelector('img');
