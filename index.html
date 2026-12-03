@@ -2113,7 +2113,7 @@ window.LAERIA_LIENS_STRIPE = {
   var intro=document.querySelector('.intro');
   function passed(){ if(!intro) return true; var end=intro.offsetTop+intro.offsetHeight-innerHeight*1.05; return window.scrollY>=end; }
   function check(){
-    if(shows===0 && !firstTimer && passed()){ firstTimer=setTimeout(autoOpen,3000); }
+    if(shows===0 && !firstTimer && passed()){ firstTimer=setTimeout(autoOpen,10000); }
     if(shows===1 && closedAt && Date.now()-closedAt>40000){
       var livre=document.getElementById('livre');
       if(livre && livre.getBoundingClientRect().top<innerHeight*0.6) autoOpen();
