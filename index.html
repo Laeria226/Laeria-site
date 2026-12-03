@@ -557,7 +557,7 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 /* Safari 26 (iPhone) peint en bande pleine tout élément fixe ou collant présent 4 px sous le haut ou au-dessus du bas de l'écran : sur écran tactile, l'ouverture s'arrête à 6 px des bords */
 @media (pointer:coarse) and (prefers-reduced-motion:no-preference){.istage{top:6px;margin-top:6px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
 /* menu persistant après le voile : flottant, décollé du bord et moins de 90 % de large (n'attire pas la barre Safari) */
-.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:min(88%,860px);box-sizing:border-box;transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;display:flex;align-items:center;gap:26px;background:rgba(10,7,20,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(200,160,90,.22);border-radius:999px;padding:5px 24px 5px 22px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:min(88%,940px);box-sizing:border-box;transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;display:flex;align-items:center;gap:26px;background:rgba(10,7,20,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(200,160,90,.22);border-radius:999px;padding:5px 24px 5px 22px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .snav.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s}
 .snav:not(.ready){display:none}
 .snav-logo{display:flex;align-items:center;gap:7px;flex:none;text-decoration:none;color:var(--gold)}
@@ -571,7 +571,33 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .snav li a{font-family:var(--f-label);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--parch-dim);white-space:nowrap;padding-block:7px;display:inline-block}
 .snav li a:hover{color:var(--gold)}
 .snav li a.sec{color:var(--ember)}
-@media(max-width:680px){.snav{gap:14px;padding:2px 4px 2px 13px}.snav-mot{font-size:.92rem}.snav-logo .star{width:10px;height:10px}.snav ul{justify-content:flex-start;gap:17px;padding:0}.snav li a{font-size:.64rem;letter-spacing:.15em;padding-block:7px}}
+@media(min-width:681px) and (max-width:1020px){.snav{width:94%;gap:16px;padding:5px 18px}.snav li a{font-size:.64rem;letter-spacing:.13em}.snav-mot{font-size:.95rem}}
+@media(max-width:680px){
+.snav{gap:14px;height:42px;padding:0 4px 0 13px;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s,left .55s cubic-bezier(.3,.7,.2,1),width .55s cubic-bezier(.3,.7,.2,1),padding .55s,gap .55s,box-shadow .5s,border-color .5s}
+.snav.on{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s,left .55s cubic-bezier(.3,.7,.2,1),width .55s cubic-bezier(.3,.7,.2,1),padding .55s,gap .55s,box-shadow .5s,border-color .5s}
+.snav-mot{font-size:.92rem;display:inline-block;max-width:6em;overflow:hidden;transition:max-width .45s,opacity .3s}
+.snav-logo{transition:gap .45s}
+.snav-logo .star{width:10px;height:10px;transition:width .45s,height .45s}
+.snav ul{justify-content:flex-start;gap:17px;padding:0;transition:opacity .3s}
+.snav li a{font-size:.64rem;letter-spacing:.15em;padding-block:7px}
+/* replié : un rond translucide à gauche, l'étoile au centre, cerclé d'un liseré doré */
+.snav.dot{left:12px;width:42px;padding:0;gap:0;justify-content:center;cursor:pointer;border-color:rgba(241,213,138,.55);box-shadow:0 0 14px rgba(241,213,138,.28),0 4px 16px rgba(0,0,0,.35)}
+.snav.dot:not(.on){transform:translate(0,-140%)}
+.snav.dot.on{transform:none}
+.snav.dot .snav-mot{max-width:0;opacity:0}
+.snav.dot .snav-logo{gap:0}
+.snav.dot .snav-logo .star{width:17px;height:17px}
+.snav.dot ul{opacity:0;pointer-events:none;flex:0 0 0;width:0;overflow:hidden}
+.snav::after{content:"";position:absolute;inset:-4px;border-radius:999px;padding:2px;pointer-events:none;opacity:0;
+ background:conic-gradient(from var(--ang),rgba(255,214,110,0) 0deg,rgba(255,214,110,0) 200deg,rgba(255,226,140,.6) 300deg,#fff6cf 350deg,rgba(255,226,140,.6) 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 3px rgba(255,214,110,.9))}
+.snav.dot.fold::after{animation:snavRing 1.5s ease-out .45s both}
+@keyframes snavRing{0%{--ang:0deg;opacity:0}12%{opacity:1}80%{--ang:360deg;opacity:1}100%{--ang:360deg;opacity:0}}
+/* bouton Inscris-toi : plus petit, translucide et arrondi comme le menu */
+html body a.floatbuy{padding:10px 16px!important;font-size:.62rem!important;letter-spacing:.14em!important;border-radius:999px!important;color:#f1d58a!important;background:rgba(10,7,20,.62)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(241,213,138,.5);box-shadow:0 0 14px rgba(241,213,138,.25),0 4px 16px rgba(0,0,0,.35)!important}
+html body a.floatbuy::before{inset:-4px;border-radius:999px}
+html body a.floatbuy::after{border-radius:999px}
+}
 @media(prefers-reduced-motion:reduce){.snav,.snav.on{transition:none}}
 /* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
    elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
@@ -1295,24 +1321,42 @@ window.LAERIA_VAULT=(function(){
     <li><a href="#personnages" tabindex="-1">Personnages</a></li>
     <li><a href="#extrait" tabindex="-1">Extrait</a></li>
     <li><a href="#livre" tabindex="-1">Le livre</a></li>
+    <li><a href="/lexique/" tabindex="-1">Lexique</a></li>
     <li><a class="sec" href="#secrets" tabindex="-1">Secrets</a></li>
   </ul>
 </nav>
 <script>
-/* menu après le voile : visible juste après, se range quand on lit vers le bas, revient quand on remonte */
-(function(){var n=document.getElementById('snav'),i=document.getElementById('haut'),u=document.getElementById('snavl');if(!n||!i)return;
-var last=scrollY,s=null,nudged=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* menu après le voile.
+   Ordinateur : visible dès l'accueil, se range quand on lit vers le bas, revient quand on remonte.
+   Téléphone : barre de l'accueil jusqu'à l'emblème, puis repliée en rond à gauche (l'étoile) ; un toucher la rouvre */
+(function(){var n=document.getElementById('snav'),i=document.getElementById('haut'),u=document.getElementById('snavl'),hero=document.querySelector('.ihero'),medal=document.querySelector('#laeria .medal');if(!n||!i)return;
+var mob=matchMedia('(max-width:680px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var last=scrollY,s=null,nudged=false,anchor=0,wasPast=false,mode='bar',openY=0;
 function more(){n.classList.toggle('more',u.scrollLeft+u.clientWidth<u.scrollWidth-4)}
-function set(show){if(show===s)return;s=show;if(show&&!n.classList.contains('ready')){n.classList.add('ready');void n.offsetWidth}n.classList.toggle('on',show);n.setAttribute('aria-hidden',show?'false':'true');[].forEach.call(n.querySelectorAll('a'),function(a){if(show)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')});
- if(show){more();if(!nudged&&!reduce&&u.scrollWidth>u.clientWidth+8){nudged=true;setTimeout(function(){try{u.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){u.scrollTo({left:0,behavior:'smooth'})},700)}catch(e){}},500)}}}
-var anchor=0,wasPast=false,hero=document.querySelector('.ihero');
+function links(){var on=s&&mode!=='dot';[].forEach.call(n.querySelectorAll('a'),function(a){if(on)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')});n.setAttribute('aria-hidden',s?'false':'true')}
+function set(show){if(show===s)return;s=show;if(show&&!n.classList.contains('ready')){n.classList.add('ready');void n.offsetWidth}n.classList.toggle('on',show);links();
+ if(show&&mode!=='dot'){more();if(!nudged&&!reduce&&u.scrollWidth>u.clientWidth+8){nudged=true;setTimeout(function(){try{u.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){u.scrollTo({left:0,behavior:'smooth'})},700)}catch(e){}},500)}}}
+function setMode(m){if(m===mode)return;var prev=mode;mode=m;n.classList.toggle('dot',m==='dot');
+ if(m==='dot'){u.scrollLeft=0;if(prev!=='dot'&&s){n.classList.remove('fold');void n.offsetWidth;n.classList.add('fold')}}else{n.classList.remove('fold');setTimeout(more,600)}
+ n.setAttribute('aria-expanded',m==='dot'?'false':'true');links()}
 function tick(){var y=scrollY,after=i.getBoundingClientRect().bottom<=60,welcome=!after&&hero&&hero.classList.contains('show');
- if(welcome){wasPast=false;set(true);last=y;return}            /* écran d'accueil après le voile : le menu est là */
- if(!after){wasPast=false;set(false);last=y;return}            /* pendant le voile : pas de menu */
- if(!wasPast){wasPast=true;anchor=y;set(true)}                  /* on entre dans le site : il reste un moment */
- else if(y<last){anchor=y;set(true)}                            /* on remonte : il revient */
- else if(y-anchor>360)set(false);                               /* on lit vers le bas : il se range */
+ if(mob.matches){
+  if(!welcome&&!after){set(false);setMode('bar');last=y;return}
+  medal=medal||document.querySelector('#laeria .medal');var passed=after&&(!medal||medal.getBoundingClientRect().bottom<=70);
+  if(!passed)setMode('bar');
+  else if(mode==='open'){if(Math.abs(y-openY)>160)setMode('dot')}
+  else{if(!s)n.classList.add('dot'),mode='dot';else setMode('dot')}
+  set(true);last=y;return}
+ setMode('bar');
+ if(welcome){wasPast=false;set(true);last=y;return}
+ if(!after){wasPast=false;set(false);last=y;return}
+ if(!wasPast){wasPast=true;anchor=y;set(true)}
+ else if(y<last){anchor=y;set(true)}
+ else if(y-anchor>360)set(false);
  last=y}
+n.addEventListener('click',function(e){if(mode==='dot'){e.preventDefault();openY=scrollY;setMode('open');return}
+ if(mode==='open'&&e.target.closest('a'))setTimeout(function(){setMode('dot')},60)});
+document.addEventListener('click',function(e){if(mode==='open'&&!n.contains(e.target))setMode('dot')});
 if(hero&&window.MutationObserver)new MutationObserver(function(){tick()}).observe(hero,{attributes:true,attributeFilter:['class']});
 u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){more();tick()});tick()})();
 </script>
