@@ -560,6 +560,11 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
    elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
 @supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
 .istage{position:absolute!important;top:var(--it,calc(-1*env(safe-area-inset-top,0px)))!important;left:0;right:0;margin-top:0!important;height:100vh;height:var(--ih,100lvh);animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - var(--ih,100lvh))}
+/* téléphone : l'invite « Faites défiler… » remonte au début des racines (zone sombre), plus petite, hors de la barre de Safari */
+@supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+.icue{bottom:calc(var(--ih,100lvh)*.2)!important;font-size:clamp(.62rem,2.9vw,.82rem)!important;letter-spacing:.22em;padding:10px 16px;gap:6px;text-wrap:balance}
+.icue-t{text-wrap:balance}
+}}
 @keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - var(--ih,100lvh)))}}
 }}
 /* Safari (iPhone) prend un élément collant pour une barre fixe, même quand l'ouverture est passée : l'ouverture n'est plus « collante », elle est fixée par script pendant son défilement puis redevient un bloc normal */
