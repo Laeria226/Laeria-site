@@ -1176,7 +1176,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
 <script>document.documentElement.classList.add('js');</script>
 <script>
 /* Chargement différé des images lourdes du coffre scellé (bas de page) : fond « sol-racines »,
-   serrure, carnet. Elles se chargent quand on approche de la section (ou si on clique sur « Secrets »),
+   serrure, carnet. Elles se chargent quand on approche d'un carnet scellé ou du coffre (ou dès qu'on clique sur un lien interne),
    ce qui libère la bande passante pour l'ouverture, au début. Sans IntersectionObserver : chargement immédiat. */
 window.LAERIA_VAULT=(function(){
   var done=false,cbs=[];
@@ -1185,10 +1185,15 @@ window.LAERIA_VAULT=(function(){
     r.setProperty('--sol','url(/img/sol-racines.webp?v=2)'); r.setProperty('--serrure','url(/img/serrure.webp?v=4)');
     cbs.splice(0).forEach(function(f){ try{ f(); }catch(e){} }); }
   function arm(){
-    var t=document.getElementById('secrets')||document.querySelector('.vault');
-    if(!t||!('IntersectionObserver' in window)){ go(); return; }
-    new IntersectionObserver(function(es,ob){ if(es.some(function(e){return e.isIntersecting;})){ ob.disconnect(); go(); } },{rootMargin:'3000px 0px'}).observe(t);
-    document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#secrets"]'); if(a) go(); },true);
+    /* on observe tous les carnets scellés (il y en a un dans les chapitres, un dans « Le livre ») et le coffre */
+    var ts=[].slice.call(document.querySelectorAll('[data-seal]')), v=document.getElementById('secrets')||document.querySelector('.vault');
+    if(v) ts.push(v);
+    if(!ts.length||!('IntersectionObserver' in window)){ go(); return; }
+    var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); go(); } },{rootMargin:'3000px 0px'});
+    ts.forEach(function(t){ io.observe(t); });
+    document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a) go(); },true);
+    /* filet de sécurité : dans tous les cas, tout est chargé 10 s après la fin du chargement de la page */
+    addEventListener('load',function(){ setTimeout(go,10000); });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',arm); else arm();
   return { then:function(f){ if(done){ try{ f(); }catch(e){} } else cbs.push(f); } };
