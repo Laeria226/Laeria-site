@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* TEMP diag barres iPhone : ?d=abcde */(function(){var q=(location.search.match(/[?&]d=([a-e]+)/)||[])[1];if(!q)return;var h=document.head,m;
+if(q.indexOf('a')>-1){m=document.createElement('meta');m.name='theme-color';m.content='#0b0815';h.appendChild(m);}
+if(q.indexOf('b')>-1){var st=document.createElement('style');st.textContent='#etoiles,.cv-back,.lb,.mp-zoom,.floatbuy{display:none!important}';h.appendChild(st);}
+if(q.indexOf('c')>-1)window.__nobg=1;
+if(q.indexOf('d')>-1){var st2=document.createElement('style');st2.textContent='html,body{background:transparent!important}';h.appendChild(st2);window.__nobg=1;}
+if(q.indexOf('e')>-1){var v=document.querySelector('meta[name=viewport]');if(v)v.content='width=device-width,initial-scale=1';}
+})();</script>
+
 <meta name="description" content="Roman de fantasy initiatique de Charles Vanni, illustré en couleur (226 pages), avec carte et extrait. Bientôt disponible : inscris-toi pour être prévenu.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="Charles Vanni">
@@ -2227,7 +2235,7 @@ window.LAERIA_LIENS_STRIPE = {
   var R='352626 352626 352626 957c78 452f67 452f67 442e64 38285d 37285d 3f2d6b 432f6f 452f6e 48306d 543d71 5b3d6e 5c3c6e 624472 644470 674070 6d4071 6e4170 6f426d 754370 704270 704370 894c78 8a5078 905578 945478 945373 935073 9c5077 9e5277 a15375 a15473 a95973 a95a73 a85a6d a65a6a a65b68 a95c67 ac5f66 b36667 bd6c67 bd6c66 ac655c a86459 a96758 ac6a57 ae6e56 b67357 c8875c cd8a5c c08557 7f5843 815b45 d8a967 d8a967 2e2b25 0f0c13 0b0812'.split(' ');
   var tint=null; /* pas de bandeau fixe ni de couleur de barre imposée : la page passe sous la barre d'état et la barre du bas */
   function upd(){
-    var edge=intro?intro.offsetTop+intro.offsetHeight-window.innerHeight+280:0;
+    if(window.__nobg)return;var edge=intro?intro.offsetTop+intro.offsetHeight-window.innerHeight+280:0;
     var dark=(window.scrollY||0)<edge,c='#0b0815';
     if(!dark){var mx=Math.max(1,de.scrollHeight-window.innerHeight),q=Math.min(1,Math.max(0,(window.scrollY||0)/mx))*(R.length-1),i=Math.floor(q),f=q-i,a=R[i],b=R[Math.min(R.length-1,i+1)];
       c='#'+[0,1,2].map(function(k){var v=Math.round(parseInt(a.substr(k*2,2),16)*(1-f)+parseInt(b.substr(k*2,2),16)*f);return(v<16?'0':'')+v.toString(16)}).join('')}
