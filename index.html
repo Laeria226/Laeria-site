@@ -17,7 +17,7 @@
 <meta property="book:author" content="Charles Vanni">
 <meta property="book:isbn" content="9791044546289">
 <meta property="og:title" content="Laëria, Le Nouveau Monde : roman de fantasy de Charles Vanni">
-<meta property="og:description" content="Un roman initiatique et mystique de Charles Vanni, illustré en couleur. Inscription gratuite : je te préviens dès la sortie.">
+<meta property="og:description" content="Un roman initiatique et mystique de Charles Vanni, illustré en couleur. Inscris-toi : je te préviens dès la sortie.">
 <link rel="canonical" href="https://laeria.com/">
 <meta property="og:url" content="https://laeria.com/">
 <meta property="og:image" content="https://laeria.com/img/apercu-partage.jpg">
@@ -1081,6 +1081,7 @@ html{scrollbar-gutter:stable}
 .seamline::before{box-shadow:0 0 14px rgba(255,214,130,.65),0 0 34px rgba(255,200,110,.3),0 2px 8px rgba(11,8,21,.45)!important;filter:blur(.35px)}
 .seamsand{position:absolute;left:0;top:-130px;width:100%;height:132px;pointer-events:none}
 .ciel .orn.v6{--mv:radial-gradient(ellipse calc(var(--rx,300px)*1.85) calc(var(--ry,260px)*2) at var(--ox,35%) var(--oy,50%),#000 42%,rgba(0,0,0,.78) 58%,rgba(0,0,0,.4) 76%,rgba(0,0,0,.12) 90%,transparent 100%);--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 10%,#000 26%);-webkit-mask-image:var(--mv),var(--mt);-webkit-mask-composite:source-in;mask-image:var(--mv),var(--mt);mask-composite:intersect}
+@media(min-width:1001px){.ciel .orn.v6{-webkit-mask-image:var(--mv),var(--mt),linear-gradient(90deg,#000 0,#000 90%,transparent 100%);mask-image:var(--mv),var(--mt),linear-gradient(90deg,#000 0,#000 90%,transparent 100%)}}
 /* sceau = serrure de la tranche du livre ; un rayon de lumière passe par le trou, la serrure s'ouvre en deux */
 html body .sealed .wax{width:108px;height:134px;filter:drop-shadow(0 5px 9px rgba(10,5,20,.75))}
 html body .sealed .wax .h{display:block!important;border-radius:0!important;background:var(--serrure,none) center/100% 100% no-repeat!important;box-shadow:none!important;filter:none;transition:filter .9s ease}
@@ -2367,11 +2368,14 @@ window.LAERIA_LIENS_STRIPE = {
   var o=document.querySelector('.ciel .orn.v6'),c=document.querySelector('.ciel');if(!o||!c)return;
   var h=[].slice.call(document.querySelectorAll('.panel h2,.panel h3')).filter(function(e){return /ombres d/i.test(e.textContent)})[0];
   var bd=h&&h.closest('.body');if(!bd)return;
+  var mq=matchMedia('(min-width:1001px)');
   function fit(){var b=bd.getBoundingClientRect(),cr=c.getBoundingClientRect();
+    /* ordinateur : l'arbre est ancré au centre du texte (et non à un % de la hauteur de page, sensible aux polices et aux images) */
+    if(mq.matches){var s=o.offsetWidth/765,K=195*s,X=255*s;o.style.top=(b.top+b.height/2-cr.top-K).toFixed(0)+'px';o.style.right='auto';o.style.left=(b.left+b.width/2-cr.left-X).toFixed(0)+'px'}else{o.style.top='';o.style.left='';o.style.right=''}
     o.style.setProperty('--ox',(b.left+b.width/2-cr.left-o.offsetLeft).toFixed(0)+'px');
     o.style.setProperty('--oy',(b.top+b.height/2-cr.top-o.offsetTop).toFixed(0)+'px');
     o.style.setProperty('--rx',(b.width*.7).toFixed(0)+'px');o.style.setProperty('--ry',(b.height*.66).toFixed(0)+'px')}
-  fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,1500);
+  fit();addEventListener('resize',fit);addEventListener('load',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,1500);
 })();
 </script>
 <script>
