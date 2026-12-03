@@ -2621,7 +2621,9 @@ window.LAERIA_LIENS_STRIPE = {
   var h=[].slice.call(document.querySelectorAll('.panel h2,.panel h3')).filter(function(e){return /ombres d/i.test(e.textContent)})[0];
   var bd=h&&h.closest('.body');if(!bd)return;
   var mq=matchMedia('(min-width:1001px)');
-  function fit(){var b=bd.getBoundingClientRect(),cr=c.getBoundingClientRect();
+  function off(el){var x=0,y=0;while(el){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {x:x,y:y}}
+  /* positions de mise en page (sans les animations d'apparition, qui décalaient l'arbre vers le bas) */
+  function fit(){var pb=off(bd),pc=off(c),b={left:pb.x,top:pb.y,width:bd.offsetWidth,height:bd.offsetHeight},cr={left:pc.x,top:pc.y};
     /* ordinateur : l'arbre est ancré au centre du texte (et non à un % de la hauteur de page, sensible aux polices et aux images) */
     if(mq.matches){var s=o.offsetWidth/765,K=195*s,X=255*s;o.style.top=(b.top+b.height/2-cr.top-K).toFixed(0)+'px';o.style.right='auto';o.style.left=(b.left+b.width/2-cr.left-X).toFixed(0)+'px'}else{o.style.top='';o.style.left='';o.style.right=''}
     o.style.setProperty('--ox',(b.left+b.width/2-cr.left-o.offsetLeft).toFixed(0)+'px');
@@ -2716,6 +2718,23 @@ var n=0;function go(){if(document.activeElement!==el||n++>8)return;var r=el.getB
 setTimeout(go,260)});</script>
 <script src="/js/rotate-hint.js?v=1" defer></script>
 <script src="/js/zoom-garde.js?v=1"></script>
+<script>
+/* ordinateur : le livre 3D centré sur le cadre qui résume le livre (et non sur toute la colonne) */
+(function(){
+  var cv=document.querySelector('#livre .book-cover'),bk=document.querySelector('#livre .bk'),bx=document.querySelector('#livre .back'),bd=document.querySelector('#livre .book-body');
+  if(!cv||!bk||!bx||!bd)return;
+  var mq=matchMedia('(min-width:861px)');
+  function off(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
+  function fit(){
+    if(!mq.matches){cv.style.alignSelf='';cv.style.marginTop='';return}
+    cv.style.alignSelf='start';cv.style.marginTop='0px';
+    var want=off(bx)+bx.offsetHeight/2, have=off(bk)+bk.offsetHeight/2;
+    cv.style.marginTop=Math.max(0,Math.round(want-have))+'px';
+  }
+  fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,1500);
+  if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(fit)}).observe(bx);
+})();
+</script>
 <!-- Pop-up de remerciement (après l'inscription : /#merci ; après la commande : /#merci-commande).
      Les pages /merci/ et /merci-commande/ y renvoient ; elles restent lisibles sans JavaScript. -->
 <style>
