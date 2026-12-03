@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>/* TEMP diag barres iPhone : ?d=i (infos) ?d=s (ouverture non épinglée) */(function(){var q=location.search;
 if(/[?&]d=[a-z]*s/.test(q)){var stl=document.createElement('style');stl.textContent='.istage{position:relative!important;animation:none!important;transform:none!important;top:0!important;margin-top:0!important}';document.head.appendChild(stl);}
+if(/[?&]d=[a-z]*j/.test(q)){var stj=document.createElement('style');stj.textContent='.istage{position:absolute!important;animation:none!important;top:0!important;left:0;right:0;margin-top:0!important;height:100vh;height:100lvh;will-change:transform}';document.head.appendChild(stj);
+document.addEventListener('DOMContentLoaded',function(){var it=document.querySelector('.intro'),st=it&&it.querySelector('.istage');if(!st)return;
+function pin(){var max=it.offsetHeight-st.offsetHeight,y=Math.max(0,Math.min(max,(window.scrollY||0)-it.offsetTop));st.style.transform='translate3d(0,'+y+'px,0)';}
+pin();addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);(function loop(){pin();requestAnimationFrame(loop);})();});}
 if(/[?&]d=[a-z]*i/.test(q)){document.addEventListener('DOMContentLoaded',function(){var st=document.querySelector('.istage'),b=document.createElement('div');b.style.cssText='position:fixed;top:40%;left:10%;right:10%;z-index:2147483647;background:#fff;color:#000;font:15px/1.4 sans-serif;padding:10px;border-radius:8px;pointer-events:none';document.body.appendChild(b);
 function u(){var cs=getComputedStyle(st);b.textContent='Animation liée au défilement : '+((window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'))?'OUI':'NON')+' | position ouverture : '+cs.position+' | animation : '+cs.animationName+' | transform : '+cs.transform.slice(0,30)+' | défilement : '+Math.round(scrollY)+' | '+navigator.userAgent.replace(/.*(OS [0-9_]+).*Version\/([0-9.]+).*/,'$1 Safari $2');}
 u();addEventListener('scroll',u,{passive:true});});}})();</script>
