@@ -1,0 +1,39 @@
+/* ============ Pages de remerciement : même carte que les fenêtres (nuit translucide, liseré doré) ============ */
+html,body{overflow-x:clip;max-width:100%}
+body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:40px 18px;color:#efe4cc;font-family:"EB Garamond",Georgia,serif;text-align:center}
+.ciel{min-height:100%}
+.box{position:relative;isolation:isolate;width:100%;max-width:580px;padding:36px 40px 30px;border-radius:24px;
+ background:radial-gradient(ellipse 70% 55% at 22% 0%,rgba(150,110,220,.28),transparent 70%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(212,174,98,.16),transparent 70%),linear-gradient(180deg,rgba(30,20,54,.9),rgba(13,9,24,.93));
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(241,213,138,.42);
+ box-shadow:0 30px 90px rgba(4,2,12,.6),0 0 46px rgba(241,213,138,.16),inset 0 1px 0 rgba(255,240,200,.08)}
+.box::before{content:none!important}
+.box img{display:block;width:150px;height:auto;margin:0 auto;border-radius:6px;transform:rotate(-2.5deg);border:1px solid rgba(255,226,160,.45)!important;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 40px rgba(241,213,138,.22)!important}
+.eb{margin-top:26px;font-family:Cinzel,serif;font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:#c9b4f0;text-shadow:none}
+h1{margin:.45rem 0 .2rem;font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.3rem);line-height:1.15;letter-spacing:.04em;
+ background:linear-gradient(100deg,#ffe9b0,#fff6d8 40%,#e9bd68 75%,#ffe3a0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.012em #8c5514;paint-order:stroke fill;text-shadow:none}
+.trait{display:flex;align-items:center;gap:10px;width:100%;max-width:240px;margin:.55rem auto 1.1rem;color:#f1d58a}
+.trait i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(241,213,138,.7))}
+.trait i:last-child{background:linear-gradient(90deg,rgba(241,213,138,.7),transparent)}
+.trait svg{width:12px;height:12px;fill:currentColor;filter:drop-shadow(0 0 4px rgba(241,213,138,.6))}
+.box p{font-size:1.06rem;line-height:1.55;color:#efe4cc;text-shadow:none}
+.status{margin:20px 0 0;padding:14px 18px;border-radius:18px;border:1px solid rgba(241,213,138,.32)!important;background:rgba(8,5,16,.45)!important;box-shadow:inset 0 1px 6px rgba(0,0,0,.3);font-size:1rem;line-height:1.55;color:#efe4cc}
+.status b{display:block;margin-bottom:6px;font-family:Cinzel,serif;font-weight:600;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:#f1d58a}
+.status small{display:block;margin-top:6px;font-size:.88rem;color:rgba(239,228,204,.6)}
+.box .suite{margin-top:20px}
+.box p a{color:#e6c886}
+.dl{display:inline-block;margin-top:20px;padding:14px 26px;border-radius:999px;background:linear-gradient(180deg,#f7dc96,#d6a957);color:#241406!important;text-decoration:none;font-family:Cinzel,serif;font-weight:600;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;text-shadow:none!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35);transition:filter .25s,box-shadow .25s}
+.dl:hover{filter:brightness(1.06);box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 26px rgba(241,213,138,.55)}
+.back{display:inline-block;margin-top:18px;padding:10px 20px;border-radius:999px;border:1px solid rgba(241,213,138,.4);background:rgba(10,7,20,.5);color:#f1d58a!important;text-decoration:none;font-family:Cinzel,serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s}
+.back:hover{background:rgba(241,213,138,.14);color:#fff3c4!important}
+.actions{display:flex;flex-direction:column;align-items:center}
+@media(max-width:600px){
+ body{padding:22px 14px}
+ .box{padding:26px 20px 22px;border-radius:22px}
+ .box img{width:112px}
+ .eb{margin-top:20px}
+ h1{font-size:1.6rem}
+ .trait{max-width:190px;margin:.45rem auto .9rem}
+ .box p{font-size:1rem}
+ .status{padding:12px 14px;font-size:.95rem}
+ .dl{display:block;padding:15px 20px}
+}
