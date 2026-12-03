@@ -558,8 +558,8 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 /* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
    elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
 @supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
-.istage{position:absolute!important;top:0!important;left:0;right:0;margin-top:0!important;height:100vh;height:100lvh;animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - 100lvh)}
-@keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - 100lvh))}}
+.istage{position:absolute!important;top:calc(-1*env(safe-area-inset-top,0px))!important;left:0;right:0;margin-top:0!important;height:100vh;height:var(--ih,100lvh);animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - var(--ih,100lvh))}
+@keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - var(--ih,100lvh)))}}
 }}
 /* Safari (iPhone) prend un élément collant pour une barre fixe, même quand l'ouverture est passée : l'ouverture n'est plus « collante », elle est fixée par script pendant son défilement puis redevient un bloc normal */
 .istage.pa{position:absolute!important;top:0!important;bottom:auto!important;left:0;right:0}
@@ -1720,8 +1720,15 @@ window.LAERIA_VAULT=(function(){
       G.zmax=Math.min(5.5,Math.max(2.3,H*1.2/(KH*IH*s)));
       var tt=intro.querySelector('.itit');if(tt){tt.style.left=G.kx.toFixed(1)+'px';tt.style.top=(oy+TT*IH*s).toFixed(1)+'px';tt.style.visibility='visible';}
       stage.style.setProperty('--kx',G.kx.toFixed(1)+'px');stage.style.setProperty('--ky',G.ky.toFixed(1)+'px');}
+    /* téléphone : le cadre de l'ouverture couvre l'écran entier (sous la barre d'état et sous la barre du bas), pas seulement l'espace entre les barres de Safari */
+    if(!reduce&&window.matchMedia('(pointer:coarse)').matches&&getComputedStyle(stage).animationName==='istageSuit'){
+      var ihFix=function(){var pr=document.createElement('div');pr.style.cssText='position:absolute;visibility:hidden;height:env(safe-area-inset-top,0px)';document.body.appendChild(pr);var top=pr.offsetHeight;pr.remove();
+        var sh=innerHeight>=innerWidth?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);
+        document.documentElement.style.setProperty('--ih',Math.max(innerHeight,sh)+'px');geom();};
+      ihFix();addEventListener('resize',ihFix);addEventListener('orientationchange',function(){setTimeout(ihFix,350);});
+    }
     geom();window.addEventListener('resize',geom);
-    var irange=function(){return intro.offsetHeight-innerHeight;};
+    var irange=function(){return intro.offsetHeight-(document.documentElement.style.getPropertyValue('--ih')?stage.offsetHeight:innerHeight);};
     var introP=function(){var g=irange();return g>0?clamp(-intro.getBoundingClientRect().top/g):1;};
     function introRender(){
       introEnd=intro.offsetTop+intro.offsetHeight-innerHeight;
