@@ -258,3 +258,6 @@ html body .brand .l,html body .brand.sweep .l{background:none!important;-webkit-
   animation:brandLueur 6s ease-in-out infinite!important;animation-delay:calc(var(--i,0)*.45s)!important}
 @keyframes brandLueur{0%,100%{opacity:.88}50%{opacity:1}}
 html body .brand{filter:none!important}
+
+/* accessibilité : le focus clavier doit toujours être visible */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffe08f!important;outline-offset:3px}
