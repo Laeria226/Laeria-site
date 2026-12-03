@@ -2004,7 +2004,7 @@ window.LAERIA_LIENS_STRIPE = {
 };
 (function(){
   var L = window.LAERIA_LIENS_STRIPE || {};
-  var pays = [['FR','France','4,60'],['BE','Belgique','3,80']].filter(function(p){ return /^https:\/\/buy\.stripe\.com\//.test(L[p[0]]||''); });
+  var pays = [['FR','France','4,60','24,50'],['BE','Belgique','3,80','23,70']].filter(function(p){ return /^https:\/\/buy\.stripe\.com\//.test(L[p[0]]||''); });
   if(!window.LAERIA_COMMANDES_OUVERTES || !pays.length){ window.LAERIA_COMMANDES_OUVERTES = false; return; }
 
   /* 1) boutons : « Inscris-toi » / « Bientôt disponible » deviennent « Commander » */
@@ -2018,26 +2018,32 @@ window.LAERIA_LIENS_STRIPE = {
 
   /* 2) pop-up de choix du pays */
   var st = document.createElement('style');
-  st.textContent = '.cv-box.cmd-box{grid-template-columns:minmax(0,1fr)!important;max-width:480px;text-align:center;gap:6px}.cmd-pays{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}.cmd-pays a{flex:1 1 150px;min-width:140px;padding:14px 18px;text-align:center;text-decoration:none;font-family:"Cinzel",serif;font-weight:600;letter-spacing:.06em}.cmd-pays a small{display:block;margin-top:3px;font-family:"EB Garamond",serif;font-weight:500;letter-spacing:0;font-size:.85rem}.cmd-pays a:hover,.cmd-pays a:focus-visible{filter:brightness(1.1)}.cmd-note{margin-top:14px;font-size:.88rem;color:#f6e6c4}';
+  st.textContent = '.cv-box.cmd-box{grid-template-columns:minmax(0,1fr)!important;max-width:560px;gap:0;max-height:94vh;overflow:auto;text-align:left}.cmd-top{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 14px}.cmd-top img{width:104px;height:auto;box-shadow:0 10px 26px rgba(0,0,0,.55);border:1px solid rgba(212,174,98,.4)}.cmd-prix{font-family:"Cinzel",serif;font-weight:600;color:#ffe9b8;font-size:1.5rem;margin:0}.cmd-fiche{list-style:none;margin:.4rem 0 0;padding:0;font-size:.95rem;line-height:1.5;color:#f6e6c4}.cmd-fiche li::before{content:"\2726";color:#d4ae62;margin-right:.55em;font-size:.7em;vertical-align:.12em}.cmd-offre{margin:6px 0 14px;padding:12px 14px;border:1px solid rgba(212,174,98,.4);background:rgba(20,8,36,.35);font-size:.95rem;line-height:1.45;color:#f6e6c4}.cmd-offre b{color:#ffe9b8}.cmd-offre .t{display:block;font-family:"Cinzel",serif;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:#d4ae62;margin-bottom:4px}.cmd-offre .c{color:#ffe9b8;font-style:italic}.cmd-q{font-family:"Cinzel",serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#d4ae62;margin:4px 0 0;text-align:center}.cmd-pays{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}.cmd-pays a{flex:1 1 200px;min-width:160px;margin:0;padding:14px 18px;text-align:center;text-decoration:none;font-family:"Cinzel",serif;font-weight:600;letter-spacing:.06em}.cmd-pays a small{display:block;margin-top:3px;font-family:"EB Garamond",serif;font-weight:500;letter-spacing:0;font-size:.9rem;line-height:1.35}.cmd-pays a:hover,.cmd-pays a:focus-visible{filter:brightness(1.1)}.cmd-note{margin:14px 0 0;font-size:.84rem;line-height:1.5;color:#f6e6c4;text-align:center}.cmd-note a{color:#ffe9b8}@media(max-width:600px){.cmd-top{grid-template-columns:84px minmax(0,1fr);gap:14px}.cmd-top img{width:84px}.cmd-prix{font-size:1.3rem}.cmd-fiche{font-size:.9rem}.cmd-pays a{flex-basis:100%}}';
   document.head.appendChild(st);
   var back = document.createElement('div');
   back.className = 'cv-back'; back.id = 'cmd-back';
   back.setAttribute('role','dialog'); back.setAttribute('aria-modal','true'); back.setAttribute('aria-labelledby','cmd-h');
   back.innerHTML = '<div class="cv-box cmd-box"><button type="button" class="cv-x" aria-label="Fermer">×</button>'
-    + '<p class="cv-eb">Commander</p><p class="cv-h" id="cmd-h">Où te livrer&nbsp;?</p>'
-    + '<p class="cv-p">Choisis ton pays de livraison : tu seras dirigé vers la page de paiement qui correspond.</p>'
+    + '<p class="cv-eb">Commander</p><p class="cv-h" id="cmd-h">Laëria, Le Nouveau Monde</p>'
+    + '<div class="cmd-top"><img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800"><div>'
+    + '<p class="cmd-prix">19,90&nbsp;€</p>'
+    + '<ul class="cmd-fiche"><li>Roman de Charles Vanni</li><li>Grand format 16&nbsp;×&nbsp;24&nbsp;cm, 226 pages illustrées</li><li>Couverture souple, pelliculage mat soft touch</li><li>Expédié par Mondial Relay, en point relais ou en locker</li></ul></div></div>'
+    + '<div class="cmd-offre"><span class="t">Offre de lancement</span>'
+    + '<b>Dédicace offerte</b> aux 50 premiers acheteurs <span class="c" data-of-ded></span><br>'
+    + '<b>Marque-page offert</b> aux 10 premiers acheteurs <span class="c" data-of-mp></span></div>'
+    + '<p class="cmd-q">Où te livrer&nbsp;?</p>'
     + '<div class="cmd-pays"></div>'
-    + '<p class="cmd-note">Le livre&nbsp;: 19,90&nbsp;€ · Les frais de livraison s’ajoutent selon le pays.</p></div>';
+    + '<p class="cmd-note">Paiement sécurisé. Expédition au plus tard sous 30&nbsp;jours, retour possible sous 14&nbsp;jours. <a href="/conditions-de-vente/">Conditions de vente</a></p></div>';
   var box = back.querySelector('.cmd-pays');
   pays.forEach(function(p){
-    var a = document.createElement('a'); a.className = 'cv-dl'; a.innerHTML = p[1] + '<small>Livraison ' + p[2] + '&nbsp;€</small>';
+    var a = document.createElement('a'); a.className = 'cv-dl'; a.innerHTML = p[1] + '<small>Livraison ' + p[2] + '&nbsp;€ · Total ' + p[3] + '&nbsp;€</small>';
     a.href = L[p[0]]; a.target = '_blank'; a.rel = 'noopener';
     a.addEventListener('click', function(){ setTimeout(close, 300); });
     box.appendChild(a);
   });
   document.body.appendChild(back);
   var last = null;
-  function open(from){ last = from || document.activeElement; back.classList.add('on'); var f = box.querySelector('a'); if(f) setTimeout(function(){ f.focus({preventScroll:true}); }, 300); }
+  function open(from){ last = from || document.activeElement; var ci=back.querySelector('img[data-src]'); if(ci){ ci.src=ci.getAttribute('data-src'); ci.removeAttribute('data-src'); } back.classList.add('on'); var f = box.querySelector('a'); if(f) setTimeout(function(){ f.focus({preventScroll:true}); }, 300); }
   function close(){ back.classList.remove('on'); if(last && last.focus){ try{ last.focus({preventScroll:true}); }catch(e){} } }
   back.querySelector('.cv-x').addEventListener('click', close);
   back.addEventListener('click', function(e){ if(e.target === back) close(); });
@@ -2056,6 +2062,8 @@ window.LAERIA_LIENS_STRIPE = {
       ded.textContent = rd>0 ? rd+(rd>1?' restantes':' restante')+' sur '+MAXD : 'Toutes offertes';
       mp.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur '+MAXM : 'Tous offerts';
       ded.classList.toggle('out',rd===0); mp.classList.toggle('out',rm===0);
+      [].forEach.call(document.querySelectorAll('[data-of-ded]'),function(e){ e.textContent='('+(rd>0?rd+(rd>1?' restantes':' restante'):'toutes offertes')+')'; });
+      [].forEach.call(document.querySelectorAll('[data-of-mp]'),function(e){ e.textContent='('+(rm>0?rm+(rm>1?' restants':' restant'):'tous offerts')+')'; });
     }).catch(function(){});
   }catch(e){}
 })();
