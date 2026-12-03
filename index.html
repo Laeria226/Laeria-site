@@ -1536,7 +1536,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
           </div>
         </div>
         <a class="btn solid buy lock-off" aria-disabled="true" role="link">Bientôt disponible</a>
-        <p class="note" hidden>Paiement sécurisé par Stripe · Livraison 5,40&nbsp;€ (Belgique et France)</p>
+        <p class="note" hidden>Paiement sécurisé · Livraison 4,60&nbsp;€ en France, 3,80&nbsp;€ en Belgique</p>
 
       </div>
     </div>
@@ -1978,7 +1978,7 @@ window.LAERIA_LIENS_STRIPE = {
 };
 (function(){
   var L = window.LAERIA_LIENS_STRIPE || {};
-  var pays = [['FR','France'],['BE','Belgique']].filter(function(p){ return /^https:\/\/buy\.stripe\.com\//.test(L[p[0]]||''); });
+  var pays = [['FR','France','4,60'],['BE','Belgique','3,80']].filter(function(p){ return /^https:\/\/buy\.stripe\.com\//.test(L[p[0]]||''); });
   if(!window.LAERIA_COMMANDES_OUVERTES || !pays.length){ window.LAERIA_COMMANDES_OUVERTES = false; return; }
 
   /* 1) boutons : « Inscris-toi » / « Bientôt disponible » deviennent « Commander » */
@@ -1992,19 +1992,19 @@ window.LAERIA_LIENS_STRIPE = {
 
   /* 2) pop-up de choix du pays */
   var st = document.createElement('style');
-  st.textContent = '.cv-box.cmd-box{grid-template-columns:minmax(0,1fr)!important;max-width:480px;text-align:center;gap:6px}.cmd-pays{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}.cmd-pays a{flex:1 1 150px;min-width:140px;padding:14px 18px;text-align:center;text-decoration:none;font-family:"Cinzel",serif;font-weight:600;letter-spacing:.06em}.cmd-pays a:hover,.cmd-pays a:focus-visible{filter:brightness(1.1)}.cmd-note{margin-top:14px;font-size:.88rem;color:#f6e6c4}';
+  st.textContent = '.cv-box.cmd-box{grid-template-columns:minmax(0,1fr)!important;max-width:480px;text-align:center;gap:6px}.cmd-pays{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}.cmd-pays a{flex:1 1 150px;min-width:140px;padding:14px 18px;text-align:center;text-decoration:none;font-family:"Cinzel",serif;font-weight:600;letter-spacing:.06em}.cmd-pays a small{display:block;margin-top:3px;font-family:"EB Garamond",serif;font-weight:500;letter-spacing:0;font-size:.85rem}.cmd-pays a:hover,.cmd-pays a:focus-visible{filter:brightness(1.1)}.cmd-note{margin-top:14px;font-size:.88rem;color:#f6e6c4}';
   document.head.appendChild(st);
   var back = document.createElement('div');
   back.className = 'cv-back'; back.id = 'cmd-back';
   back.setAttribute('role','dialog'); back.setAttribute('aria-modal','true'); back.setAttribute('aria-labelledby','cmd-h');
   back.innerHTML = '<div class="cv-box cmd-box"><button type="button" class="cv-x" aria-label="Fermer">×</button>'
     + '<p class="cv-eb">Commander</p><p class="cv-h" id="cmd-h">Où te livrer&nbsp;?</p>'
-    + '<p class="cv-p">Choisis ton pays de livraison : tu seras dirigé vers la page de paiement sécurisée (Stripe) qui correspond.</p>'
+    + '<p class="cv-p">Choisis ton pays de livraison : tu seras dirigé vers la page de paiement qui correspond.</p>'
     + '<div class="cmd-pays"></div>'
-    + '<p class="cmd-note">19,90&nbsp;€ · Livraison 5,40&nbsp;€ (Belgique et France)</p></div>';
+    + '<p class="cmd-note">Le livre&nbsp;: 19,90&nbsp;€ · Les frais de livraison s’ajoutent selon le pays.</p></div>';
   var box = back.querySelector('.cmd-pays');
   pays.forEach(function(p){
-    var a = document.createElement('a'); a.className = 'cv-dl'; a.textContent = p[1];
+    var a = document.createElement('a'); a.className = 'cv-dl'; a.innerHTML = p[1] + '<small>Livraison ' + p[2] + '&nbsp;€</small>';
     a.href = L[p[0]]; a.target = '_blank'; a.rel = 'noopener';
     a.addEventListener('click', function(){ setTimeout(close, 300); });
     box.appendChild(a);
