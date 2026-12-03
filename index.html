@@ -1731,28 +1731,38 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 </div>
 
 <script>
-/* Toujours repartir du haut de la page au chargement / rafraîchissement */
+/* Au chargement / rafraîchissement : on repart du haut (l'ouverture).
+   Au retour en arrière (bouton « précédent » depuis le lexique, la carte…) : on revient là où le lecteur s'était arrêté. */
 (function(){
   window.LAERIA_HASH=location.hash;
+  var KEY='laeria-pos',saved=0,back=false;
+  try{var nv=performance.getEntriesByType('navigation')[0];back=!!nv&&nv.type==='back_forward';}catch(e){}
+  try{var v=JSON.parse(sessionStorage.getItem(KEY)||'null');if(v&&v.y>0)saved=v.y;}catch(e){}
+  var target=back&&!location.hash?saved:0;
+  window.LAERIA_RESTORING=target>0;
   try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
-  function top(){
-    try{if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  function place(){
+    if(!target){try{if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
     var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';
-    window.scrollTo(0,0);h.style.scrollBehavior=b;
+    window.scrollTo(0,target);h.style.scrollBehavior=b;
   }
-  top();
-  window.addEventListener('DOMContentLoaded',top);
-  window.addEventListener('load',function(){top();setTimeout(top,60);});
-  window.addEventListener('pageshow',function(e){if(e.persisted)top();});
-  /* Safari iOS peut restaurer l'ancienne position APRÈS le chargement : on garde la page en haut
-     tant que le visiteur n'a pas touché l'écran (4 s max), puis on relance le rendu de l'intro. */
+  place();
+  window.addEventListener('DOMContentLoaded',place);
+  window.addEventListener('load',function(){place();setTimeout(place,60);});
+  /* page gardée en mémoire par le navigateur (retour instantané) : elle est déjà à la bonne place, on n'y touche pas */
+  /* Safari iOS peut déplacer la page APRÈS le chargement : on la garde à sa place
+     tant que le visiteur n'a pas touché l'écran (4 s max) */
   var touched=false,t0=Date.now();
   ['touchstart','wheel','keydown','mousedown','pointerdown'].forEach(function(ev){window.addEventListener(ev,function(){touched=true;},{passive:true,once:true});});
   (function guard(){
-    if(touched||Date.now()-t0>4000)return;
-    if((window.pageYOffset||document.documentElement.scrollTop)>1)top();
+    if(touched||Date.now()-t0>4000){window.LAERIA_RESTORING=false;return;}
+    if(Math.abs((window.pageYOffset||document.documentElement.scrollTop)-target)>1)place();
     requestAnimationFrame(guard);
   })();
+  /* mémorise la position de lecture (pour le retour en arrière) */
+  var st=0;function save(){try{sessionStorage.setItem(KEY,JSON.stringify({y:Math.round(window.pageYOffset||0)}));}catch(e){}}
+  window.addEventListener('scroll',function(){if(Date.now()-t0<1500&&!touched)return;clearTimeout(st);st=setTimeout(save,200);},{passive:true});
+  window.addEventListener('pagehide',save);
 })();
 
 (function(){
@@ -2319,6 +2329,7 @@ window.LAERIA_LIENS_STRIPE = {
   ['wheel','touchmove'].forEach(function(t){addEventListener(t,block,{passive:false})});
   addEventListener('keydown',function(e){if(lock&&[32,33,34,35,36,38,40].indexOf(e.keyCode)>-1)e.preventDefault()});
   addEventListener('scroll',function(){
+    if(window.LAERIA_RESTORING){prevY=scrollY;return}
     var y=scrollY,sy=stopY(),now=Date.now();
     if(lock&&sy>0&&Math.abs(y-sy)>2){scrollTo(0,sy);prevY=sy;return}
     if(sy>0&&!lock&&((prevY<sy&&y>sy+2)||(prevY>sy&&y<sy-2&&prevY>sy+40))&&now-last>4000){
