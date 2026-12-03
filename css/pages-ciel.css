@@ -4,7 +4,7 @@
 :root{--parch:#f7eed8;--parch-dim:#eadfc6;--amethyst:#efe0ff;--vc:22,11,40;--va:.74;--gold:#e6b95c}
 html{background:#3a2b66;overflow-x:clip}
 body{position:relative;overflow-x:clip;background:#3a2b66!important}
-body>*:not(.ciel):not(#etoiles){position:relative;z-index:1}
+body>*:not(.ciel):not(#etoiles):not(.cv-back){position:relative;z-index:1}
 .ciel{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
  background:
   radial-gradient(110vw 20vw at 50% 1.5%,rgba(255,196,150,.20),transparent 70%),
