@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* TEMP diag barres iPhone : ?d=rfg */(function(){var q=(location.search.match(/[?&]d=([a-z]+)/)||[])[1];if(!q)return;var css='';
+if(q.indexOf('r')>-1){window.__dbgbg='#e00000';css+='html,body{background:#e00000!important}';}
+if(q.indexOf('f')>-1)css+='html,body{overflow-x:visible!important}';
+if(q.indexOf('g')>-1)css+='html{scrollbar-gutter:auto!important}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);})();</script>
+
 
 <meta name="description" content="Roman de fantasy initiatique de Charles Vanni, illustré en couleur (226 pages), avec carte et extrait. Bientôt disponible : inscris-toi pour être prévenu.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -2232,7 +2238,7 @@ window.LAERIA_LIENS_STRIPE = {
   function upd(){
     var edge=intro?intro.offsetTop+intro.offsetHeight-window.innerHeight+280:0;
     var dark=(window.scrollY||0)<edge;
-    var c='#0b0815';
+    var c=window.__dbgbg||'#0b0815';
     if(c===cur)return;cur=c;
     de.style.setProperty('background',c,'important');document.body.style.setProperty('background',c,'important');
     if(meta)meta.setAttribute('content',c);if(tint)tint.style.background=c;
