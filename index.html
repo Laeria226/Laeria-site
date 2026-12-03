@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="Laëria, Le Nouveau Monde : roman de fantasy de Charles Vanni">
 <meta name="twitter:description" content="Fantasy initiatique, magique et onirique de Charles Vanni, illustrée en couleur. Bientôt disponible.">
 <meta name="twitter:image" content="https://laeria.com/img/apercu-partage.jpg">
-<title>Laëria, Le Nouveau Monde : roman de fantasy de Charles Vanni</title>
+<title>Laëria, Le Nouveau Monde&nbsp;: roman de fantasy de Charles Vanni</title>
 <link rel="preload" href="fonts/LaeriaTitre-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/LaeriaTitre-Fin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -225,7 +225,7 @@ footer{padding-bottom:110px}
 .panel h3{font-size:clamp(1.6rem,3.4vw,2.5rem)}
 .panel p{max-width:31em}
 .epi{font-style:italic;font-size:1.22rem;color:var(--parch-dim);padding-top:1rem;border-top:1px solid var(--line);max-width:28em}
-.epi::before{content:"« ";color:var(--gold)}.epi::after{content:" »";color:var(--gold)}
+.epi::before{content:"«\00a0";color:var(--gold)}.epi::after{content:"\00a0»";color:var(--gold)}
 @media(max-width:800px){.panel .wrap{grid-template-columns:1fr}.panel:nth-of-type(even) .plate{order:0}.panel .plate{max-width:360px}}
 /* ---------- Sceaux : la cire se fend, la lumière passe ---------- */
 .sealed{overflow:hidden}
@@ -1129,6 +1129,19 @@ footer .t .lt-mot .l,.lt-mot .l,.titre-livre .lt-mot .l{-webkit-text-stroke:.02e
 @media (pointer:coarse){.medal::before{filter:none!important;animation:none!important}.medal img{filter:none!important}}
 /* mobile : l'en-tête des secrets centré au-dessus de l'image, l'alerte rouge sur une ligne, plus petite, à l'écart du rond du menu */
 @media(max-width:680px){#secrets .gate{justify-items:center;text-align:center;margin-inline:auto}#secrets .gate .eyebrow{font-size:.58rem;letter-spacing:.16em;white-space:nowrap}}
+/* ---------- Cohérence (audit) ---------- */
+/* mobile : en-têtes de section tous centrés, comme les autres */
+@media(max-width:700px){.cast-head{justify-items:center;text-align:center;margin-inline:auto}.book-body>.eyebrow,.book-body>h2{text-align:center}}
+/* mobile : voiles sombres des colonnes élargis au-delà de l'écran (plus de bords flous visibles) */
+@media(max-width:700px){html body .page::before{inset:-50px -50%!important}html body .cast::before{inset:-40px -50%!important}html body .book-body::before{inset:-3% -45%!important}}
+/* alerte rouge des secrets : lisible sur le fond clair */
+#secrets .gate .eyebrow{color:#ff9878;font-weight:700;text-shadow:0 1px 3px rgba(10,6,20,.95),0 0 10px rgba(10,6,20,.8),0 0 22px rgba(10,6,20,.6)}
+/* bloc commande : encadré arrondi et bouton en pilule, comme les fenêtres */
+html body .order .offre{border-radius:18px;border:1px solid rgba(241,213,138,.34);background:rgba(8,5,16,.42);box-shadow:inset 0 1px 6px rgba(0,0,0,.3)}
+html body .order .offre .of-mp{border-radius:4px}
+html body .order .btn.buy{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border-radius:999px!important;padding:14px 30px!important;font-family:var(--f-label);font-weight:600;font-size:.76rem!important;letter-spacing:.16em!important;text-transform:uppercase;-webkit-text-stroke:0!important;text-shadow:none!important}
+html body .order .btn.buy.lock-off{background:rgba(10,7,20,.62)!important;color:#f1d58a!important;border:1px solid rgba(241,213,138,.55)!important;box-shadow:0 8px 22px rgba(0,0,0,.3)!important;opacity:1!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html body .order .btn.buy:not(.lock-off){background:linear-gradient(180deg,#f7dc96,#d6a957)!important;color:#241406!important;border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35)!important}
 /* alerte spoil plus compacte */
 .alert{padding-block:10px!important}
 .alert .wrap{gap:14px}
@@ -1477,7 +1490,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     <p class="eyebrow">L’objet du récit</p>
     <h2>Le carnet</h2>
     <p class="lead">«&nbsp;Si j’avais su que ce carnet serait tout ce qui me resterait du monde d’avant, j’aurais écrit plus lentement.&nbsp;»</p>
-    <p class="cn-note"><b>Une source et un héritage mystérieux.</b> Ses phrases reviennent tout au long du récit comme venues d’ailleurs, et chaque chapitre s’achève sur une question laissée «&nbsp;pour celui qui me lira ».</p>
+    <p class="cn-note"><b>Une source et un héritage mystérieux.</b> Ses phrases reviennent tout au long du récit comme venues d’ailleurs, et chaque chapitre s’achève sur une question laissée «&nbsp;pour celui qui me lira&nbsp;».</p>
   </div>
 </section>
 
@@ -1686,7 +1699,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       <div class="card"><span class="role">Sous la capuche</span><h3>La Dame à la capuche noire</h3><p>Elle règne sur la Plaine de Basalte, figée dans une peur ancienne. De longs cheveux châtains, des yeux marron chargés d’une immense détresse. Ce qu’on prend d’abord pour une menace cache autre chose. Qui est-elle vraiment&nbsp;? Le livre le dira.</p></div>
       <div class="card"><span class="role">Aperçu au marché</span><h3>Elior</h3><p>Un jeune homme au sourire trop doux, qui sourit à tout le monde. Son paysage intérieur est une cité en ruine où naissent des monstres de vapeur.</p></div>
       <div class="card"><span class="role">Une amie</span><h3>Elorena</h3><p>«&nbsp;On est arrivés hier… Et nous avions des diamants.&nbsp;» Mère de Théodore, elle vit sous un couvercle, son esprit tourne sans fin, et c’est elle qui prononce le nom de Gaermorë.</p></div>
-      <div class="card"><span class="role">Le Brindoux</span><h3>Jostina &amp; Valentina</h3><p>L’une pose les mains et tient tout&nbsp;; l’autre s’occupe des chevaux et cherche toujours le soleil. Avec leurs filles Naïlie et Naëlle, «&nbsp;les deux elfes », elles vivent aux écuries.</p></div>
+      <div class="card"><span class="role">Le Brindoux</span><h3>Jostina &amp; Valentina</h3><p>L’une pose les mains et tient tout&nbsp;; l’autre s’occupe des chevaux et cherche toujours le soleil. Avec leurs filles Naïlie et Naëlle, «&nbsp;les deux elfes&nbsp;», elles vivent aux écuries.</p></div>
       <div class="card tease"><span class="role">Un halo de lumière</span><h3>La Dame à la capuche blanche</h3><p>À suivre…</p></div>
     </div>
   </div>
@@ -1774,7 +1787,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     <div class="gate">
       <p class="eyebrow">Alerte spoil · Réservé aux lecteurs</p>
       <h2>Derrière le Voile</h2>
-      <p class="lead">Une dernière illustration appartient au secret du livre&nbsp;: l’image qui précède les mots «&nbsp;À suivre… ». Elle ne porte que son titre, mais elle en dit beaucoup. Si vous n’avez pas encore lu le livre, refermez cette porte.</p>
+      <p class="lead">Une dernière illustration appartient au secret du livre&nbsp;: l’image qui précède les mots «&nbsp;À suivre…&nbsp;». Elle ne porte que son titre, mais elle en dit beaucoup. Si vous n’avez pas encore lu le livre, refermez cette porte.</p>
     </div>
     <figure class="plate sealed" data-seal data-cap="La dernière image du livre" style="--tint:rgba(240,235,214,.5)">
       <img src="img/dame-flou.webp?v=2" data-full="img/dame.webp" width="1000" height="1589" alt="Illustration scellée." data-alt="Une silhouette en cape blanche entourée d'un halo, de dos devant un grand chêne dont le tronc laisse filtrer une lumière dorée ; deux dobermans calmes à ses pieds et un carnet posé entre les racines." loading="lazy">

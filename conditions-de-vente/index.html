@@ -6,26 +6,43 @@
 <link rel="icon" href="/img/favicon.png?v=2">
 <link rel="canonical" href="https://laeria.com/conditions-de-vente/">
 <link rel="stylesheet" href="/css/fonts.css?v=1">
+<link rel="stylesheet" href="/css/pages-ciel.css?v=6">
+<link rel="stylesheet" href="/css/laeria-bronze.css?v=30">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;padding:56px 18px 72px;background:radial-gradient(ellipse at 50% 0%,#2a1f47,#110d1b 60%);background-attachment:fixed;color:#ece2c9;font-family:"EB Garamond",Georgia,serif}
-.doc{max-width:720px;margin:0 auto}
-.eb{font-family:Cinzel,serif;letter-spacing:.3em;font-size:.75rem;color:#b39ae6;text-transform:uppercase;text-align:center}
-h1{font-family:"Cinzel Decorative",serif;font-weight:400;color:#d4ae62;font-size:2rem;margin:10px 0 8px;text-align:center}
-.maj{text-align:center;color:#b7aa8e;font-size:1rem;margin-bottom:40px}
-h2{font-family:Cinzel,serif;font-weight:600;letter-spacing:.08em;font-size:1rem;text-transform:uppercase;color:#d4ae62;margin:36px 0 12px}
-p,li{font-size:1.12rem;line-height:1.6}
-p+p{margin-top:10px}
-ul{margin:10px 0 0 22px}
-li+li{margin-top:6px}
-a{color:#f3d890}
-.back{display:block;margin-top:48px;text-align:center}
+:root{--night:#110d1b;--parch:#ece2c9;--parch-dim:#b7aa8e;--gold:#d4ae62;--amethyst:#b39ae6;--line:rgba(212,174,98,.28);--f-label:'Cinzel',Georgia,serif;--f-body:'EB Garamond',Garamond,Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;display:flow-root;color:var(--parch);font-family:var(--f-body)}
+.wrap{width:min(1200px,100%);margin:0 auto;padding-inline:clamp(16px,4vw,44px)}
+.nav .wrap{display:flex;align-items:center;gap:22px;padding-block:12px;flex-wrap:wrap}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:20px;flex-wrap:wrap}
+.nav li a{font-family:var(--f-label);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--parch-dim);padding-block:6px;display:inline-block}
+@media(min-width:701px){.nav nav{margin-left:auto}}
+.brand{font-family:"Laeria Titre","Cinzel Decorative",serif;font-size:1.5rem;letter-spacing:.04em;color:var(--gold);text-decoration:none}
+html,body{overflow-x:clip}
+.doc{position:relative;max-width:780px;margin:clamp(20px,4vw,48px) auto clamp(40px,6vw,72px);padding:clamp(28px,5vw,52px) clamp(20px,5vw,56px);border-radius:24px;
+ background:radial-gradient(ellipse 70% 30% at 22% 0%,rgba(150,110,220,.24),transparent 70%),linear-gradient(180deg,rgba(30,20,54,.9),rgba(13,9,24,.93));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ border:1px solid rgba(241,213,138,.42);box-shadow:0 30px 90px rgba(4,2,12,.55),0 0 24px rgba(241,213,138,.1),inset 0 1px 0 rgba(255,240,200,.08)}
+.doc .eb{font-family:Cinzel,serif;letter-spacing:.32em;font-size:.66rem;color:#c9b4f0;text-transform:uppercase;text-align:center;margin:0}
+.doc h1{margin:.5rem 0 .2rem;text-align:center;font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15;letter-spacing:.04em;background:linear-gradient(100deg,#ffe9b0,#fff6d8 40%,#e9bd68 75%,#ffe3a0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.012em #8c5514;paint-order:stroke fill}
+.doc .trait{margin:.6rem auto .8rem}
+.maj{text-align:center;color:rgba(239,228,204,.6);font-size:.95rem;margin:0 0 30px}
+.doc h2{font-family:Cinzel,serif;font-weight:600;letter-spacing:.12em;font-size:.86rem;text-transform:uppercase;color:#f1d58a;margin:34px 0 10px;padding-top:24px;border-top:1px solid rgba(241,213,138,.18)}
+.doc h2:first-of-type{border-top:0;padding-top:0}
+.doc p,.doc li{font-size:1.08rem;line-height:1.62;color:#efe4cc;margin:0}
+.doc p+p{margin-top:10px}
+.doc ul{margin:10px 0 0;padding-left:22px}.doc li+li{margin-top:6px}.doc li::marker{color:#e6c886}
+.doc a{color:#e6c886}
+.doc .back{display:table;margin:40px auto 0}
+.trait{display:flex;align-items:center;gap:10px;width:100%;max-width:240px;color:#f1d58a}.trait i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(241,213,138,.7))}.trait i:last-child{background:linear-gradient(90deg,rgba(241,213,138,.7),transparent)}.trait svg{width:12px;height:12px;fill:currentColor;filter:drop-shadow(0 0 4px rgba(241,213,138,.6))}
+.back{padding:10px 20px;border-radius:999px;border:1px solid rgba(241,213,138,.4);background:rgba(10,7,20,.5);color:#f1d58a!important;text-decoration:none;font-family:Cinzel,serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;transition:background .25s}.back:hover{background:rgba(241,213,138,.14)}
+@media(max-width:600px){.doc{border-radius:20px;margin-inline:12px}.doc p,.doc li{font-size:1.02rem}}
 </style>
 <script src="/js/barres-ios.js?v=2" defer></script>
 </head><body>
+<header class="nav"><div class="wrap"><a class="brand" href="/">Laëria</a><nav aria-label="Navigation"><ul><li><a href="/le-livre/">Le livre</a></li><li><a href="/carte/">La carte</a></li><li><a href="/personnages/">Personnages</a></li><li><a href="/lexique/">Lexique</a></li><li><a href="/extrait/">Extrait</a></li><li><a href="/">Accueil</a></li></ul></nav></div></header>
 <main class="doc">
   <p class="eb">Laëria, Le Nouveau Monde</p>
   <h1>Conditions de vente</h1>
+  <div class="trait" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 0c.6 5.6 2.6 9.4 12 12-9.4 2.6-11.4 6.4-12 12-.6-5.6-2.6-9.4-12-12 9.4-2.6 11.4-6.4 12-12z"/></svg><i></i></div>
   <p class="maj">Dernière mise à jour&nbsp;: 3&nbsp;décembre 2026</p>
 
   <h2>1. Le vendeur</h2>
@@ -70,5 +87,7 @@ a{color:#f3d890}
 
   <a class="back" href="/">Revenir au site</a>
 </main>
+<script src="/js/pages-ciel.js?v=2" defer></script>
+<script src="/js/laeria-sweep.js?v=14" defer></script>
 <script data-goatcounter="https://laeria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

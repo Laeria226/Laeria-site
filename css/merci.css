@@ -1,5 +1,6 @@
 /* ============ Pages de remerciement : même carte que les fenêtres (nuit translucide, liseré doré) ============ */
 html,body{overflow-x:clip;max-width:100%}
+body{margin:0}
 body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:40px 18px;color:#efe4cc;font-family:"EB Garamond",Georgia,serif;text-align:center}
 .ciel{min-height:100%}
 .box{position:relative;isolation:isolate;width:100%;max-width:580px;padding:36px 40px 30px;border-radius:24px;
