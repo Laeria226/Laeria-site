@@ -571,13 +571,19 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .snav li a{font-family:var(--f-label);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--parch-dim);white-space:nowrap;padding-block:7px;display:inline-block}
 .snav li a:hover{color:var(--gold)}
 .snav li a.sec{color:var(--ember)}
+#commande{scroll-margin-top:90px}
+.snav li a.snav-cart{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(241,213,138,.5);color:#f1d58a;box-shadow:0 0 10px rgba(241,213,138,.25);transition:color .3s,box-shadow .3s,background .3s}
+.snav li a.snav-cart svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(241,213,138,.45))}
+.snav li a.snav-cart circle{fill:currentColor;stroke:none}
+.snav li a.snav-cart:hover{color:#fff3c4;background:rgba(241,213,138,.12);box-shadow:0 0 14px rgba(241,213,138,.45)}
+.snav li:has(.snav-cart){display:flex;align-items:center}
 /* bouton flottant Inscris-toi : translucide et arrondi comme le menu (ordinateur et mobile) */
 html body a.floatbuy{padding:12px 20px!important;font-size:.7rem!important;letter-spacing:.14em!important;border-radius:999px!important;color:#f1d58a!important;background:rgba(10,7,20,.62)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(241,213,138,.5);box-shadow:0 0 14px rgba(241,213,138,.25),0 4px 16px rgba(0,0,0,.35)!important}
 html body a.floatbuy::before{inset:-4px;border-radius:999px}
 html body a.floatbuy::after{border-radius:999px}
 html body a.floatbuy:hover{background:rgba(24,16,40,.75)!important;color:#fff3c4!important}
 @media(max-width:680px){html body a.floatbuy{padding:10px 16px!important;font-size:.62rem!important}}
-@media(min-width:681px) and (max-width:1020px){.snav{width:94%;gap:16px;padding:5px 18px}.snav li a{font-size:.64rem;letter-spacing:.13em}.snav-mot{font-size:.95rem}}
+@media(min-width:681px) and (max-width:1020px){.snav{width:94%;gap:12px;padding:5px 14px 5px 18px}.snav ul{gap:12px}.snav li a{font-size:.6rem;letter-spacing:.1em}.snav-mot{font-size:.92rem}}
 @media(max-width:680px){
 .snav{gap:14px;height:42px;padding:0 4px 0 13px;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s,left .55s cubic-bezier(.3,.7,.2,1),width .55s cubic-bezier(.3,.7,.2,1),padding .55s,gap .55s,box-shadow .5s,border-color .5s}
 .snav.on{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s,left .55s cubic-bezier(.3,.7,.2,1),width .55s cubic-bezier(.3,.7,.2,1),padding .55s,gap .55s,box-shadow .5s,border-color .5s}
@@ -916,8 +922,10 @@ main{background:#0c0914}
 .vault-cta .pv-t{color:#4a2a10!important;font-weight:700;text-shadow:0 0 18px rgba(255,236,190,.9)!important;letter-spacing:.26em}
 .vault-cta .pv-gift{color:#3a2210!important;font-size:1.12rem;text-shadow:0 0 16px rgba(255,236,190,.85)!important}
 .vault-cta .pv-gift b{color:#2a1608}
-.vault-cta .pv-dl{background:linear-gradient(180deg,#3a2414,#241308)!important;color:#ffe6a8!important;border:1px solid rgba(255,226,160,.7)!important;box-shadow:0 10px 34px rgba(80,40,10,.45),0 0 28px rgba(255,214,140,.55)}
-.vault-cta .pv-dl:hover{background:#4a2c18!important;color:#fff3d0!important}
+.vault-cta .pv-dl{background:rgba(14,9,26,.92)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#f1d58a!important;border:1px solid rgba(241,213,138,.55)!important;border-radius:999px!important;padding:14px 26px!important;font-size:.76rem!important;letter-spacing:.16em!important;box-shadow:0 0 16px rgba(241,213,138,.28),0 6px 20px rgba(0,0,0,.35)!important}
+.vault-cta .pv-dl:hover{background:rgba(30,20,48,.95)!important;color:#fff3c4!important}
+.vault-cta .pv-dl::before{inset:-4px!important;border-radius:999px!important}
+.vault-cta .pv-dl::after{border-radius:999px}
 .vault::before{-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(180deg,#f3c076 0,#f3c076 80px,rgba(243,192,118,.9) 200px,rgba(243,192,118,.42) 340px,rgba(243,192,118,.1) 460px,rgba(243,192,118,0) 560px),linear-gradient(180deg,rgba(12,9,20,.5),rgba(12,9,20,.8)),var(--sol,none) center/cover no-repeat!important}
 @media(max-width:700px){.vault-cta{top:60px}}
 
@@ -1325,6 +1333,7 @@ window.LAERIA_VAULT=(function(){
     <li><a href="#livre" tabindex="-1">Le livre</a></li>
     <li><a href="/lexique/" tabindex="-1">Lexique</a></li>
     <li><a class="sec" href="#secrets" tabindex="-1">Secrets</a></li>
+    <li><a class="snav-cart" href="#commande" tabindex="-1" aria-label="Commander le livre" title="Commander le livre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2l1.7-6.8H6.2"/><circle cx="9.6" cy="19.6" r="1.4"/><circle cx="17" cy="19.6" r="1.4"/></svg></a></li>
   </ul>
 </nav>
 <script>
@@ -1357,8 +1366,16 @@ function tick(){var y=scrollY,after=i.getBoundingClientRect().bottom<=60,welcome
  else if(y-anchor>360)set(false);
  last=y}
 n.addEventListener('click',function(e){if(mode==='dot'){e.preventDefault();openY=scrollY;setMode('open');return}
+ if(mode==='open'&&e.target.closest('.snav-logo')){e.preventDefault();setMode('dot');return} /* l'étoile replie le menu */
  if(mode==='open'&&e.target.closest('a'))setTimeout(function(){setMode('dot')},60)});
 document.addEventListener('click',function(e){if(mode==='open'&&!n.contains(e.target))setMode('dot')});
+/* liens du menu vers une section : on y va en douceur, puis on se recale (les images qui se chargent en chemin poussent la page) */
+n.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||mode==='dot'||e.defaultPrevented)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
+ var k=0;function off(){return parseFloat(getComputedStyle(t).scrollMarginTop)||0}
+ function go(sm){t.scrollIntoView({behavior:sm&&!reduce?'smooth':'auto',block:'start'})}
+ function wait(){var done=false;function f(){if(done)return;done=true;removeEventListener('scrollend',f);setTimeout(check,60)}addEventListener('scrollend',f);setTimeout(f,1500)}
+ function check(){var d=Math.abs(t.getBoundingClientRect().top-off());if(d>12&&k++<5){go(true);wait()}}
+ go(true);wait()});
 if(hero&&window.MutationObserver)new MutationObserver(function(){tick()}).observe(hero,{attributes:true,attributeFilter:['class']});
 u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){more();tick()});tick()})();
 </script>
@@ -1669,7 +1686,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
         <div><dt>Couverture</dt><dd>Souple, pelliculage mat soft touch</dd></div>
         <div><dt>Contenu</dt><dd>Un prologue, sept chapitres, une carte et un lexique</dd></div>
       </dl>
-      <div class="order">
+      <div class="order" id="commande">
         <div class="offre" id="offre-lancement">
           <img class="of-mp" id="of-mp-img" src="img/marque-page-v3.jpg" alt="Marque-page Laëria offert aux 10 premiers acheteurs" width="120" height="476" loading="lazy">
           <div class="of-txt">
@@ -1690,7 +1707,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
   <div class="vault-cta"><div class="prevenir">
           <p class="pv-t">Préviens-moi à l’ouverture des commandes</p>
           <p class="pv-gift">Je te préviens dès que le livre est disponible.</p>
-          <a class="pv-dl gift-trigger" href="#carnet-offert">Inscris-toi</a>
+          <a class="pv-dl gift-trigger" href="#carnet-offert">✦ Inscris-toi</a>
         </div></div>
   <div class="wrap">
     <div class="gate">
@@ -1734,15 +1751,15 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 /* Au chargement / rafraîchissement : on repart du haut (l'ouverture).
    Au retour en arrière (bouton « précédent » depuis le lexique, la carte…) : on revient là où le lecteur s'était arrêté. */
 (function(){
-  window.LAERIA_HASH=location.hash;
   var KEY='laeria-pos',saved=0,back=false;
   try{var nv=performance.getEntriesByType('navigation')[0];back=!!nv&&nv.type==='back_forward';}catch(e){}
   try{var v=JSON.parse(sessionStorage.getItem(KEY)||'null');if(v&&v.y>0)saved=v.y;}catch(e){}
-  var target=back&&!location.hash?saved:0;
+  window.LAERIA_HASH=back?'':location.hash;
+  var target=back?saved:0;
   window.LAERIA_RESTORING=target>0;
   try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
   function place(){
-    if(!target){try{if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+    if(!target||back){try{if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
     var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';
     window.scrollTo(0,target);h.style.scrollBehavior=b;
   }
