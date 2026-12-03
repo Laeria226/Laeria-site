@@ -1142,6 +1142,11 @@ html body .order .offre .of-mp{border-radius:4px}
 html body .order .btn.buy{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border-radius:999px!important;padding:14px 30px!important;font-family:var(--f-label);font-weight:600;font-size:.76rem!important;letter-spacing:.16em!important;text-transform:uppercase;-webkit-text-stroke:0!important;text-shadow:none!important}
 html body .order .btn.buy.lock-off{background:rgba(10,7,20,.62)!important;color:#f1d58a!important;border:1px solid rgba(241,213,138,.55)!important;box-shadow:0 8px 22px rgba(0,0,0,.3)!important;opacity:1!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html body .order .btn.buy:not(.lock-off){background:linear-gradient(180deg,#f7dc96,#d6a957)!important;color:#241406!important;border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35)!important}
+/* tablette en une colonne (iPad portrait) : en-têtes et blocs centrés comme sur mobile */
+@media(max-width:860px){.cast-head{justify-items:center;text-align:center;margin-inline:auto}.book-body>.eyebrow,.book-body>h2{text-align:center}#secrets .gate{justify-items:center;text-align:center;margin-inline:auto}html body .order{text-align:center}html body .order .offre{text-align:left}}
+@media(max-width:800px){.panel .wrap>.body{margin-inline:auto;width:100%;max-width:36rem}}
+/* tablette : intitulés des listes de la carte sur une ligne */
+@media(min-width:601px) and (max-width:1020px){.legend .lg summary{padding:12px 14px;gap:8px}.legend .lg summary h3{font-size:.6rem;letter-spacing:.18em;white-space:nowrap}}
 /* alerte spoil plus compacte */
 .alert{padding-block:10px!important}
 .alert .wrap{gap:14px}
