@@ -554,13 +554,12 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .mp-zoom{position:fixed;inset:0;z-index:10001;background:rgba(8,6,14,.9);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s;cursor:zoom-out}
 .mp-zoom:not(.on),.cv-back:not(.on){inset:6px 0}
 /* Safari 26 (iPhone) peint en bande pleine tout élément fixe ou collant présent 4 px sous le haut ou au-dessus du bas de l'écran : sur écran tactile, l'ouverture s'arrête à 6 px des bords */
-/* Sur téléphone, Safari n'affiche un élément maintenu immobile à l'écran qu'entre ses barres (bandes noires au-dessus et
-   au-dessous). L'ouverture n'y est donc plus maintenue : c'est un écran normal, bord à bord, dont l'animation se joue
-   d'elle-même au premier geste, puis la page défile normalement. */
-@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
-.intro{height:auto!important}
-.istage{position:relative!important;top:0!important;margin-top:0!important;height:100vh;height:100lvh;animation:none!important;transform:none!important}
-}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){.istage{top:6px;margin-top:6px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
+/* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
+   elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
+@supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+.istage{position:absolute!important;top:0!important;left:0;right:0;margin-top:0!important;height:100vh;height:100lvh;animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - 100lvh)}
+@keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - 100lvh))}}
 }}
 /* Safari (iPhone) prend un élément collant pour une barre fixe, même quand l'ouverture est passée : l'ouverture n'est plus « collante », elle est fixée par script pendant son défilement puis redevient un bloc normal */
 .istage.pa{position:absolute!important;top:0!important;bottom:auto!important;left:0;right:0}
@@ -1183,7 +1182,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
 @media(prefers-reduced-motion:reduce){.cnb>.dust,.wax>.gleam.idle,.cnb>.cnglow{animation:none}}
 </style>
 <style>.itit .titsand{position:absolute;left:-6%;width:112%;top:-130%;height:230%;pointer-events:none;z-index:1}</style>
-<script src="/js/barres-ios.js?v=3" defer></script>
+<script src="/js/barres-ios.js?v=2" defer></script>
 </head>
 <body>
 
@@ -1723,10 +1722,7 @@ window.LAERIA_VAULT=(function(){
       stage.style.setProperty('--kx',G.kx.toFixed(1)+'px');stage.style.setProperty('--ky',G.ky.toFixed(1)+'px');}
     geom();window.addEventListener('resize',geom);
     var irange=function(){return intro.offsetHeight-innerHeight;};
-    /* téléphone : l'ouverture n'est pas maintenue à l'écran (voir la feuille de style), l'animation se joue d'elle-même */
-    var auto=!reduce&&window.matchMedia('(pointer:coarse)').matches&&getComputedStyle(stage).position==='relative',autoP=0,autoRun=false;
-    if(auto)window.__introAuto=true;
-    var introP=function(){if(auto)return autoP;var g=irange();return g>0?clamp(-intro.getBoundingClientRect().top/g):1;};
+    var introP=function(){var g=irange();return g>0?clamp(-intro.getBoundingClientRect().top/g):1;};
     function introRender(){
       introEnd=intro.offsetTop+intro.offsetHeight-innerHeight;
       if(reduce)return;
@@ -1752,21 +1748,7 @@ window.LAERIA_VAULT=(function(){
       cue.classList.toggle('off',p>.03);skip.classList.toggle('off',p>.5);
       ihero.classList.toggle('show',p>.72);stage.classList.toggle('done',p>.7);stage.style.setProperty('--cueShade',(1-sm(p/.3)).toFixed(3));
     }
-    function autoFin(){autoP=1;introRender();autoRun=false;window.__introAutoDone=true;html.style.overflow='';document.body.style.overflow='';removeEventListener('touchmove',bloque,{passive:false});}
-    function bloque(e){if(autoRun&&e.cancelable)e.preventDefault();}
-    function autoPlay(){
-      if(!auto||autoRun||window.__introAutoDone)return;autoRun=true;
-      html.style.overflow='hidden';document.body.style.overflow='hidden';addEventListener('touchmove',bloque,{passive:false});
-      var t0=0,D=2800;
-      (function pas(t){if(!t0)t0=t;autoP=clamp((t-t0)/D);introRender();if(autoP<1)requestAnimationFrame(pas);else autoFin();})(0);
-    }
-    if(auto){
-      var go=function(e){if(window.__introAutoDone||autoRun)return;if(e&&e.cancelable&&e.type==='touchmove')e.preventDefault();autoPlay();};
-      addEventListener('touchmove',go,{passive:false});addEventListener('wheel',go,{passive:true});
-      addEventListener('keydown',function(e){if(/^( |ArrowDown|PageDown|Enter)$/.test(e.key))go();});
-      if(cue)cue.addEventListener('click',go);
-    }
-    skip.addEventListener('click',function(){if(auto){if(!window.__introAutoDone)autoFin();return;}window.scrollTo({top:intro.offsetTop+irange(),behavior:'auto'});});
+    skip.addEventListener('click',function(){window.scrollTo({top:intro.offsetTop+irange(),behavior:'auto'});});
   }
 
   /* Lettres de Laëria qui scintillent (titre, emblème, syllabes, menu, pied de page) */
@@ -2145,7 +2127,7 @@ window.LAERIA_LIENS_STRIPE = {
   var shows=parseInt(sget('cv_shows')||'0',10), firstTimer=null;
   function autoOpen(){ if(get('cv_inscrit')||back.classList.contains('on')||shows>=2) return; shows++; sset('cv_shows',String(shows)); whenReady(open); }
   var intro=document.querySelector('.intro');
-  function passed(){ if(!intro) return true; if(window.__introAuto) return !!window.__introAutoDone; var end=intro.offsetTop+intro.offsetHeight-innerHeight*1.05; return window.scrollY>=end; }
+  function passed(){ if(!intro) return true; var end=intro.offsetTop+intro.offsetHeight-innerHeight*1.05; return window.scrollY>=end; }
   function check(){
     if(shows===0 && !firstTimer && passed()){ firstTimer=setTimeout(autoOpen,10000); }
     if(shows===1 && closedAt && Date.now()-closedAt>40000){
