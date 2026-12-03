@@ -8,7 +8,6 @@
 <meta name="author" content="Charles Vanni">
 <link rel="alternate" hreflang="fr" href="https://laeria.com/">
 <link rel="alternate" hreflang="x-default" href="https://laeria.com/">
-<meta name="theme-color" content="#0b0815">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="book">
@@ -2221,12 +2220,12 @@ window.LAERIA_LIENS_STRIPE = {
 <script src="/js/sceau-lumiere.js?v=10" defer></script>
 <script src="/js/intro-stars.js?v=5" defer></script>
 <script>
-/* barres du téléphone : sombres sur l'écran d'ouverture, puis de la couleur du ciel */
+/* fond de page derrière les barres du téléphone : sombre sur l'écran d'ouverture, puis de la couleur du ciel */
 (function(){
   var intro=document.querySelector('.intro'),meta=document.querySelector('meta[name=theme-color]'),de=document.documentElement,cur='';
   /* couleur du ciel le long de la page (de haut en bas) : les bandes du téléphone, en haut et en bas, la suivent au lieu de rester noires */
   var R='352626 352626 352626 957c78 452f67 452f67 442e64 38285d 37285d 3f2d6b 432f6f 452f6e 48306d 543d71 5b3d6e 5c3c6e 624472 644470 674070 6d4071 6e4170 6f426d 754370 704270 704370 894c78 8a5078 905578 945478 945373 935073 9c5077 9e5277 a15375 a15473 a95973 a95a73 a85a6d a65a6a a65b68 a95c67 ac5f66 b36667 bd6c67 bd6c66 ac655c a86459 a96758 ac6a57 ae6e56 b67357 c8875c cd8a5c c08557 7f5843 815b45 d8a967 d8a967 2e2b25 0f0c13 0b0812'.split(' ');
-  var tint=null;if(window.matchMedia&&matchMedia('(pointer:coarse)').matches){tint=document.createElement('div');tint.setAttribute('aria-hidden','true');tint.style.cssText='position:fixed;top:0;left:0;right:0;height:6px;z-index:2147483000;pointer-events:none;background:#0b0815';document.body.appendChild(tint);}
+  var tint=null; /* pas de bandeau fixe ni de couleur de barre imposée : la page passe sous la barre d'état et la barre du bas */
   function upd(){
     var edge=intro?intro.offsetTop+intro.offsetHeight-window.innerHeight+280:0;
     var dark=(window.scrollY||0)<edge,c='#0b0815';
