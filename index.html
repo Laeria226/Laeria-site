@@ -555,6 +555,12 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .mp-zoom:not(.on),.cv-back:not(.on){inset:6px 0}
 /* Safari 26 (iPhone) peint en bande pleine tout élément fixe ou collant présent 4 px sous le haut ou au-dessus du bas de l'écran : sur écran tactile, l'ouverture s'arrête à 6 px des bords */
 @media (pointer:coarse) and (prefers-reduced-motion:no-preference){.istage{top:6px;margin-top:6px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
+/* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
+   elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
+@supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+.istage{position:absolute!important;top:0!important;left:0;right:0;margin-top:0!important;height:100vh;height:100lvh;animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - 100lvh)}
+@keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - 100lvh))}}
+}}
 /* Safari (iPhone) prend un élément collant pour une barre fixe, même quand l'ouverture est passée : l'ouverture n'est plus « collante », elle est fixée par script pendant son défilement puis redevient un bloc normal */
 .istage.pa{position:absolute!important;top:0!important;bottom:auto!important;left:0;right:0}
 .istage.pf{position:fixed!important;top:0!important;bottom:auto!important;left:0;right:0}
