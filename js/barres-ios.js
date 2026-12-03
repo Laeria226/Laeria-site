@@ -5,7 +5,7 @@
 (function(){
   if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))return;
   function pose(cote){
-    var d=document.createElement('div');d.setAttribute('aria-hidden','true');
+    var d=document.createElement('div');d.setAttribute('aria-hidden','true');d.setAttribute('data-pastille','');
     d.style.cssText='position:fixed;'+cote+':0;left:50%;width:28px;height:'+(cote==='top'?'calc(env(safe-area-inset-top,0px) + 6px)':'14px')+';margin-left:-14px;z-index:2147483646;background:rgba(11,8,21,.02);pointer-events:auto';
     document.body.appendChild(d);
   }
