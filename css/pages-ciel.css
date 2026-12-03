@@ -119,3 +119,17 @@ footer .t .lt-mot .l,.lt-mot .l,.titre-livre .lt-mot .l{-webkit-text-stroke:.02e
 /* boutons « Inscris-toi » : même style que sur l'accueil (translucide, arrondi, liseré doré) */
 a.btn.btn-ins{background:rgba(10,7,20,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#f1d58a;border:1px solid rgba(241,213,138,.55);border-radius:999px;padding:14px 26px;font-size:.76rem;letter-spacing:.16em;box-shadow:0 0 16px rgba(241,213,138,.28),0 6px 20px rgba(0,0,0,.35);transition:background .3s,color .3s}
 a.btn.btn-ins:hover{background:rgba(24,16,40,.78);color:#fff3c4}
+
+/* mobile : menu du haut centré (logo puis liens sur deux lignes équilibrées) */
+@media(max-width:700px){
+ .nav .wrap{justify-content:center;gap:4px 0;padding-block:14px 8px}
+ .nav .brand{flex-basis:100%;text-align:center}
+ .nav nav{width:100%}
+ .nav ul{margin:0 auto!important;justify-content:center;gap:2px 18px!important;max-width:330px}
+ .nav li a{font-size:.64rem!important;letter-spacing:.18em!important;padding-block:5px!important;line-height:1.3!important}
+}
+/* mobile : le voile sombre des colonnes déborde de l'écran (pas de bords flous visibles) */
+@media(max-width:700px){.page::before{inset:-4% -34%!important}.grid::before{inset:-4% -30%!important}.hero .wrap::before,.prose::before,.cta::before{inset:-8% -24%!important}}
+
+/* ordinateur : logo à gauche, liens à droite (comme la barre de l'accueil) */
+@media(min-width:701px){.nav nav{margin-left:auto}}
