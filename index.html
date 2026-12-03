@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* TEMP diag barres iPhone : ?d=w */if(/[?&]d=w/.test(location.search)){document.addEventListener('DOMContentLoaded',function(){var st=document.querySelector('.istage');if(!st)return;['top','bottom'].forEach(function(c,i){var d=document.createElement('div');d.style.cssText='position:absolute;left:0;right:0;'+c+':0;height:140px;z-index:50;pointer-events:none;background:'+(i?'#ff2020':'#ffffff');st.appendChild(d);});});}</script>
 
 
 <meta name="description" content="Roman de fantasy initiatique de Charles Vanni, illustré en couleur (226 pages), avec carte et extrait. Bientôt disponible : inscris-toi pour être prévenu.">
@@ -2246,30 +2247,6 @@ window.LAERIA_LIENS_STRIPE = {
     if(r.top>0)set('pa');else if(r.bottom<=st.offsetHeight+mt)set('pe');else set('pf');
   }
   upd();addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);
-})();
-</script>
-<script>
-/* iPhone : pendant l'ouverture, Safari peint une bande sous la barre d'état et sous la barre du bas (couleur de l'écran
-   d'ouverture). On lui donne la couleur du bord de l'image à cet instant (deux bandes fines, haut et bas, plus le fond de
-   l'écran d'ouverture), pour qu'elle se fonde dans l'image au lieu de faire une barre noire. Retiré après l'ouverture. */
-(function(){
-  if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))return;
-  var intro=document.querySelector('.intro'),st=intro&&intro.querySelector('.istage');if(!st)return;
-  var T='0c0917 16131d 2b3118 1d1a0f 29201a 302421 291f1d 2a2121 2c2322 382f29 352c27 e1bb79 eac07e eac07e 533b89 100a21 120b25 130c26 130c26 130c26 130c26'.split(' '),B='191115 2e2620 372c25 392f2b 160c0f 0b050a 11090d 302523 312724 3f3832 3e3631 e1bb7a eac07d eac07d 3a2b66 3a2b66 3a2b66 3b2b66 3b2b66 3b2b66 735c6c'.split(' ');
-  function mk(cote,h){var d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;left:0;right:0;'+cote+':0;height:'+h+';z-index:2147483647;pointer-events:auto;display:none';document.body.appendChild(d);return d;}
-  var top=mk('top','max(14px,env(safe-area-inset-top,0px))'),bot=mk('bottom','14px'),on=false,raf=0;
-  function col(R,q){var x=q*(R.length-1),i=Math.min(R.length-2,Math.floor(x)),f=x-i,a=R[i],b=R[i+1],o='#';
-    for(var k=0;k<6;k+=2){var v=Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f);o+=(v<16?'0':'')+v.toString(16);}return o;}
-  function upd(){raf=0;
-    if(getComputedStyle(intro).height==='auto')return;
-    var range=intro.offsetHeight-innerHeight,y=window.scrollY||0,vis=y<intro.offsetTop+range+40;
-    if(!vis){if(on){top.style.display=bot.style.display='none';st.style.removeProperty('background-color');on=false;}return;}
-    var q=Math.max(0,Math.min(1,(y-intro.offsetTop)/Math.max(1,range))),ct=col(T,q),cb=col(B,q);
-    top.style.background=ct;bot.style.background=cb;st.style.setProperty('background-color',ct,'important');
-    if(!on){top.style.display=bot.style.display='block';on=true;}
-  }
-  function req(){if(!raf)raf=requestAnimationFrame(upd);}
-  upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);
 })();
 </script>
 <script src="/js/laeria-sweep.js?v=14" defer></script>
