@@ -557,12 +557,28 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 @media (pointer:coarse) and (prefers-reduced-motion:no-preference){.istage{top:6px;margin-top:6px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
 /* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
    elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
+/* menu persistant après le voile : flottant, décollé du bord et moins de 90 % de large (n'attire pas la barre Safari) */
+.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:min(86%,980px);transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;background:rgba(17,13,27,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(200,160,90,.28);border-radius:999px;padding:4px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.snav.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s}
+.snav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.snav ul::-webkit-scrollbar{display:none}
+.snav li a{font-family:var(--f-label);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--parch-dim);white-space:nowrap;padding-block:7px;display:inline-block}
+.snav li a:hover{color:var(--gold)}
+.snav li a.sec{color:var(--ember)}
+.snav li a.navbuy{background:var(--gold);color:var(--night);padding:6px 12px;font-weight:600;border-radius:999px}
+@media(max-width:680px){.snav ul{justify-content:flex-start;gap:18px}}
+@media(prefers-reduced-motion:reduce){.snav,.snav.on{transition:none}}
 @supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
 .istage{position:absolute!important;top:-90px!important;left:0;right:0;margin-top:0!important;height:100vh;height:var(--ih,100lvh);animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - var(--ih,100lvh) + 90px)}
 /* téléphone : l'invite « Faites défiler… » remonte au début des racines (zone sombre), plus petite, hors de la barre de Safari */
 @supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
 .icue{bottom:calc(var(--ih,100lvh)*.2)!important;font-size:clamp(.62rem,2.9vw,.82rem)!important;letter-spacing:.22em;padding:10px 16px;gap:6px;text-wrap:balance}
 .icue-t{text-wrap:balance}
+}}
+/* téléphone : le cadre de l'ouverture remonte de 90 px sous la barre d'état ; le menu du haut et « Passer l'ouverture » descendent d'autant pour rester visibles */
+@supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+.ihero .nav{top:90px!important}
+.iskip{top:calc(106px + env(safe-area-inset-top,0px))!important}
 }}
 @keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - var(--ih,100lvh) + 90px))}}
 }}
@@ -1266,6 +1282,23 @@ window.LAERIA_VAULT=(function(){
   </div>
 </section>
 
+<nav class="snav" id="snav" aria-label="Sections" aria-hidden="true">
+  <ul>
+    <li><a href="#laeria" tabindex="-1">Laëria</a></li>
+    <li><a href="#chapitres" tabindex="-1">Les mondes</a></li>
+    <li><a href="#carte" tabindex="-1">La carte</a></li>
+    <li><a href="#personnages" tabindex="-1">Personnages</a></li>
+    <li><a href="#extrait" tabindex="-1">Extrait</a></li>
+    <li><a href="#livre" tabindex="-1">Le livre</a></li>
+    <li><a class="navbuy gift-trigger" href="#carnet-offert" tabindex="-1">✦ Inscris-toi</a></li>
+    <li><a class="sec" href="#secrets" tabindex="-1">Secrets</a></li>
+  </ul>
+</nav>
+<script>
+(function(){var n=document.getElementById('snav'),i=document.getElementById('haut');if(!n||!i)return;
+function on(){var show=i.getBoundingClientRect().bottom<=60;if(show===n._s)return;n._s=show;n.classList.toggle('on',show);n.setAttribute('aria-hidden',show?'false':'true');[].forEach.call(n.querySelectorAll('a'),function(a){if(show)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')})}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()})();
+</script>
 <main>
 
 <div class="ciel" aria-hidden="true"><i class="w" style="top:4%;background:radial-gradient(closest-side,rgba(255,170,120,.5),transparent)"></i><i class="w" style="top:11%;background:radial-gradient(closest-side,rgba(150,110,240,.55),transparent)"></i><i class="w" style="top:21%;background:radial-gradient(closest-side,rgba(255,140,170,.45),transparent)"></i><i class="w" style="top:30%;background:radial-gradient(closest-side,rgba(255,190,120,.4),transparent)"></i><i class="w" style="top:40%;background:radial-gradient(closest-side,rgba(170,120,240,.5),transparent)"></i><i class="w" style="top:52%;background:radial-gradient(closest-side,rgba(255,160,130,.45),transparent)"></i><i class="w" style="top:61%;background:radial-gradient(closest-side,rgba(255,200,130,.4),transparent)"></i><i class="w" style="top:70%;background:radial-gradient(closest-side,rgba(255,170,130,.5),transparent)"></i><i class="w" style="top:79%;background:radial-gradient(closest-side,rgba(255,210,140,.55),transparent)"></i><i class="w" style="top:86%;background:radial-gradient(closest-side,rgba(255,220,150,.6),transparent)"></i><img class="arch" src="img/arch3r.webp?v=2" alt="" decoding="async" fetchpriority="low"><img class="arch archm" src="img/arch3m.webp?v=1" alt="" loading="lazy" decoding="async"><img class="arch archs l" src="img/arch3r.webp?v=2" alt="" decoding="async" fetchpriority="low"><img class="arch archs r" src="img/arch3r.webp?v=2" alt="" decoding="async" fetchpriority="low"><img class="orn d flip" src="img/arbre-g2-m.webp?v=1" alt="" loading="lazy" decoding="async" style="top:33%"><img class="orn d v6" src="img/arch-v.webp?v=2" alt="" loading="lazy" decoding="async" style="top:44.2%"><img class="vallee" src="img/vallee-m.webp?v=2" alt="" loading="lazy" decoding="async" style="top:83%"></div>
