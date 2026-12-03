@@ -3,15 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>/* TEMP diag barres iPhone : ?d=i (infos) ?d=s (ouverture non épinglée) */(function(){var q=location.search;
-if(/[?&]d=[a-z]*s/.test(q)){var stl=document.createElement('style');stl.textContent='.istage{position:relative!important;animation:none!important;transform:none!important;top:0!important;margin-top:0!important}';document.head.appendChild(stl);}
-if(/[?&]d=[a-z]*j/.test(q)){var stj=document.createElement('style');stj.textContent='.istage{position:absolute!important;animation:none!important;top:0!important;left:0;right:0;margin-top:0!important;height:100vh;height:100lvh;will-change:transform}';document.head.appendChild(stj);
-document.addEventListener('DOMContentLoaded',function(){var it=document.querySelector('.intro'),st=it&&it.querySelector('.istage');if(!st)return;
-function pin(){var max=it.offsetHeight-st.offsetHeight,y=Math.max(0,Math.min(max,(window.scrollY||0)-it.offsetTop));st.style.transform='translate3d(0,'+y+'px,0)';}
-pin();addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);(function loop(){pin();requestAnimationFrame(loop);})();});}
-if(/[?&]d=[a-z]*i/.test(q)){document.addEventListener('DOMContentLoaded',function(){var st=document.querySelector('.istage'),b=document.createElement('div');b.style.cssText='position:fixed;top:40%;left:10%;right:10%;z-index:2147483647;background:#fff;color:#000;font:15px/1.4 sans-serif;padding:10px;border-radius:8px;pointer-events:none';document.body.appendChild(b);
-function u(){var cs=getComputedStyle(st);b.textContent='Animation liée au défilement : '+((window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'))?'OUI':'NON')+' | position ouverture : '+cs.position+' | animation : '+cs.animationName+' | transform : '+cs.transform.slice(0,30)+' | défilement : '+Math.round(scrollY)+' | '+navigator.userAgent.replace(/.*(OS [0-9_]+).*Version\/([0-9.]+).*/,'$1 Safari $2');}
-u();addEventListener('scroll',u,{passive:true});});}})();</script>
 
 
 <meta name="description" content="Roman de fantasy initiatique de Charles Vanni, illustré en couleur (226 pages), avec carte et extrait. Bientôt disponible : inscris-toi pour être prévenu.">
@@ -563,12 +554,13 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .mp-zoom{position:fixed;inset:0;z-index:10001;background:rgba(8,6,14,.9);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s;cursor:zoom-out}
 .mp-zoom:not(.on),.cv-back:not(.on){inset:6px 0}
 /* Safari 26 (iPhone) peint en bande pleine tout élément fixe ou collant présent 4 px sous le haut ou au-dessus du bas de l'écran : sur écran tactile, l'ouverture s'arrête à 6 px des bords */
-@media (pointer:coarse) and (prefers-reduced-motion:no-preference){.istage{top:6px;margin-top:6px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
-/* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
-   elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
-@supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
-.istage{position:absolute!important;top:0!important;left:0;right:0;margin-top:0!important;height:100vh;height:100lvh;animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - 100lvh)}
-@keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - 100lvh))}}
+/* Sur téléphone, Safari n'affiche un élément maintenu immobile à l'écran qu'entre ses barres (bandes noires au-dessus et
+   au-dessous). L'ouverture n'y est donc plus maintenue : c'est un écran normal, bord à bord, dont l'animation se joue
+   d'elle-même au premier geste, puis la page défile normalement. */
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+.intro{height:auto!important}
+.istage{position:relative!important;top:0!important;margin-top:0!important;height:100vh;height:100lvh;animation:none!important;transform:none!important}
+}
 }}
 /* Safari (iPhone) prend un élément collant pour une barre fixe, même quand l'ouverture est passée : l'ouverture n'est plus « collante », elle est fixée par script pendant son défilement puis redevient un bloc normal */
 .istage.pa{position:absolute!important;top:0!important;bottom:auto!important;left:0;right:0}
@@ -1731,7 +1723,10 @@ window.LAERIA_VAULT=(function(){
       stage.style.setProperty('--kx',G.kx.toFixed(1)+'px');stage.style.setProperty('--ky',G.ky.toFixed(1)+'px');}
     geom();window.addEventListener('resize',geom);
     var irange=function(){return intro.offsetHeight-innerHeight;};
-    var introP=function(){var g=irange();return g>0?clamp(-intro.getBoundingClientRect().top/g):1;};
+    /* téléphone : l'ouverture n'est pas maintenue à l'écran (voir la feuille de style), l'animation se joue d'elle-même */
+    var auto=!reduce&&window.matchMedia('(pointer:coarse)').matches&&getComputedStyle(stage).position==='relative',autoP=0,autoRun=false;
+    if(auto)window.__introAuto=true;
+    var introP=function(){if(auto)return autoP;var g=irange();return g>0?clamp(-intro.getBoundingClientRect().top/g):1;};
     function introRender(){
       introEnd=intro.offsetTop+intro.offsetHeight-innerHeight;
       if(reduce)return;
@@ -1757,7 +1752,21 @@ window.LAERIA_VAULT=(function(){
       cue.classList.toggle('off',p>.03);skip.classList.toggle('off',p>.5);
       ihero.classList.toggle('show',p>.72);stage.classList.toggle('done',p>.7);stage.style.setProperty('--cueShade',(1-sm(p/.3)).toFixed(3));
     }
-    skip.addEventListener('click',function(){window.scrollTo({top:intro.offsetTop+irange(),behavior:'auto'});});
+    function autoFin(){autoP=1;introRender();autoRun=false;window.__introAutoDone=true;html.style.overflow='';document.body.style.overflow='';removeEventListener('touchmove',bloque,{passive:false});}
+    function bloque(e){if(autoRun&&e.cancelable)e.preventDefault();}
+    function autoPlay(){
+      if(!auto||autoRun||window.__introAutoDone)return;autoRun=true;
+      html.style.overflow='hidden';document.body.style.overflow='hidden';addEventListener('touchmove',bloque,{passive:false});
+      var t0=0,D=2800;
+      (function pas(t){if(!t0)t0=t;autoP=clamp((t-t0)/D);introRender();if(autoP<1)requestAnimationFrame(pas);else autoFin();})(0);
+    }
+    if(auto){
+      var go=function(e){if(window.__introAutoDone||autoRun)return;if(e&&e.cancelable&&e.type==='touchmove')e.preventDefault();autoPlay();};
+      addEventListener('touchmove',go,{passive:false});addEventListener('wheel',go,{passive:true});
+      addEventListener('keydown',function(e){if(/^( |ArrowDown|PageDown|Enter)$/.test(e.key))go();});
+      if(cue)cue.addEventListener('click',go);
+    }
+    skip.addEventListener('click',function(){if(auto){if(!window.__introAutoDone)autoFin();return;}window.scrollTo({top:intro.offsetTop+irange(),behavior:'auto'});});
   }
 
   /* Lettres de Laëria qui scintillent (titre, emblème, syllabes, menu, pied de page) */
@@ -2136,7 +2145,7 @@ window.LAERIA_LIENS_STRIPE = {
   var shows=parseInt(sget('cv_shows')||'0',10), firstTimer=null;
   function autoOpen(){ if(get('cv_inscrit')||back.classList.contains('on')||shows>=2) return; shows++; sset('cv_shows',String(shows)); whenReady(open); }
   var intro=document.querySelector('.intro');
-  function passed(){ if(!intro) return true; var end=intro.offsetTop+intro.offsetHeight-innerHeight*1.05; return window.scrollY>=end; }
+  function passed(){ if(!intro) return true; if(window.__introAuto) return !!window.__introAutoDone; var end=intro.offsetTop+intro.offsetHeight-innerHeight*1.05; return window.scrollY>=end; }
   function check(){
     if(shows===0 && !firstTimer && passed()){ firstTimer=setTimeout(autoOpen,10000); }
     if(shows===1 && closedAt && Date.now()-closedAt>40000){
