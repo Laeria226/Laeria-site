@@ -557,11 +557,12 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 /* Safari 26 (iPhone) peint en bande pleine tout élément fixe ou collant présent 4 px sous le haut ou au-dessus du bas de l'écran : sur écran tactile, l'ouverture s'arrête à 6 px des bords */
 @media (pointer:coarse) and (prefers-reduced-motion:no-preference){.istage{top:6px;margin-top:6px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
 /* menu persistant après le voile : flottant, décollé du bord et moins de 90 % de large (n'attire pas la barre Safari) */
-.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:min(88%,940px);box-sizing:border-box;transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;display:flex;align-items:center;gap:26px;background:rgba(10,7,20,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(200,160,90,.22);border-radius:999px;padding:5px 24px 5px 22px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:calc(min(1200px,100vw) - 2*clamp(16px,4vw,44px));box-sizing:border-box;transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;display:flex;align-items:center;gap:26px;background:rgba(10,7,20,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(200,160,90,.22);border-radius:999px;padding:5px 24px 5px 22px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .snav.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s}
 .snav:not(.ready){display:none}
 .snav-logo{display:flex;align-items:center;gap:7px;flex:none;text-decoration:none;color:var(--gold)}
-.snav-logo .star{width:12px;height:12px;color:var(--gold);filter:drop-shadow(0 0 4px rgba(241,213,138,.5))}
+.snav-star{display:flex;align-items:center;justify-content:center;flex:none;width:22px;height:34px;margin-right:-18px;cursor:pointer;color:var(--gold)}
+.snav-star .star{width:12px;height:12px;color:var(--gold);filter:drop-shadow(0 0 4px rgba(241,213,138,.5));transition:width .45s,height .45s}
 .snav-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:1.05rem;line-height:1;letter-spacing:.04em;padding-top:.08em;
  background:linear-gradient(180deg,#f6d596 0%,#dcab62 46%,#a8713a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  -webkit-text-stroke:.02em #8c5514;paint-order:stroke fill;filter:drop-shadow(0 0 4px rgba(212,174,98,.3))}
@@ -583,22 +584,23 @@ html body a.floatbuy::before{inset:-4px;border-radius:999px}
 html body a.floatbuy::after{border-radius:999px}
 html body a.floatbuy:hover{background:rgba(24,16,40,.75)!important;color:#fff3c4!important}
 @media(max-width:680px){html body a.floatbuy{padding:10px 16px!important;font-size:.62rem!important}}
-@media(min-width:681px) and (max-width:1020px){.snav{width:94%;gap:12px;padding:5px 14px 5px 18px}.snav ul{gap:12px}.snav li a{font-size:.6rem;letter-spacing:.1em}.snav-mot{font-size:.92rem}}
+@media(min-width:681px) and (max-width:1020px){.snav{gap:12px;padding:5px 14px 5px 18px}.snav ul{gap:12px}.snav li a{font-size:.6rem;letter-spacing:.1em}.snav-mot{font-size:.92rem}}
 @media(max-width:680px){
-.snav{gap:14px;height:42px;padding:0 4px 0 13px;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s,left .55s cubic-bezier(.3,.7,.2,1),width .55s cubic-bezier(.3,.7,.2,1),padding .55s,gap .55s,box-shadow .5s,border-color .5s}
+.snav{width:88%;gap:14px;height:42px;padding:0 4px 0 13px;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s,left .55s cubic-bezier(.3,.7,.2,1),width .55s cubic-bezier(.3,.7,.2,1),padding .55s,gap .55s,box-shadow .5s,border-color .5s}
 .snav.on{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s,left .55s cubic-bezier(.3,.7,.2,1),width .55s cubic-bezier(.3,.7,.2,1),padding .55s,gap .55s,box-shadow .5s,border-color .5s}
 .snav-mot{font-size:.92rem;display:inline-block;max-width:6em;overflow:hidden;transition:max-width .45s,opacity .3s}
 .snav-logo{transition:gap .45s}
-.snav-logo .star{width:10px;height:10px;transition:width .45s,height .45s}
+.snav-star{margin-right:-12px;transition:margin .45s}.snav-star .star{width:10px;height:10px}
 .snav ul{justify-content:flex-start;gap:17px;padding:0;transition:opacity .3s}
 .snav li a{font-size:.64rem;letter-spacing:.15em;padding-block:7px}
 /* replié : un rond translucide à gauche, l'étoile au centre, cerclé d'un liseré doré */
-.snav.dot{left:12px;width:42px;padding:0;gap:0;justify-content:center;cursor:pointer;border-color:rgba(241,213,138,.55);box-shadow:0 0 14px rgba(241,213,138,.28),0 4px 16px rgba(0,0,0,.35)}
+.snav.dot{left:12px;width:42px;background:rgba(10,7,20,.34);padding:0;gap:0;justify-content:center;cursor:pointer;border-color:rgba(241,213,138,.55);box-shadow:0 0 14px rgba(241,213,138,.28),0 4px 16px rgba(0,0,0,.35)}
 .snav.dot:not(.on){transform:translate(0,-140%)}
 .snav.dot.on{transform:none}
 .snav.dot .snav-mot{max-width:0;opacity:0}
 .snav.dot .snav-logo{gap:0}
-.snav.dot .snav-logo .star{width:17px;height:17px}
+.snav.dot .snav-star{margin-right:0}
+.snav.dot .snav-star .star{width:17px;height:17px}
 .snav.dot ul{opacity:0;pointer-events:none;flex:0 0 0;width:0;overflow:hidden}
 .snav::after{content:"";position:absolute;inset:-4px;border-radius:999px;padding:2px;pointer-events:none;opacity:0;
  background:conic-gradient(from var(--ang),rgba(255,214,110,0) 0deg,rgba(255,214,110,0) 200deg,rgba(255,226,140,.6) 300deg,#fff6cf 350deg,rgba(255,226,140,.6) 360deg);
@@ -1072,6 +1074,51 @@ footer .t .lt-mot .l,.lt-mot .l,.titre-livre .lt-mot .l{-webkit-text-stroke:.02e
 .syl b .l,.brand .l,.brand.sweep>.l,.brand .sweep>.l{-webkit-text-stroke:.016em #8c5514!important;paint-order:stroke fill}
 .laeria-mot.sweep,.syl b.sweep,.brand.sweep,.lt-mot.sweep,footer .t .lt-mot.sweep{filter:drop-shadow(0 0 1.5px rgba(255,214,130,.6)) drop-shadow(0 0 6px rgba(240,170,70,.25))!important}
 .cv-h{-webkit-text-stroke:.012em #8c5514;paint-order:stroke fill}
+/* ---------- Fenêtre « Inscris-toi » : nuit translucide, liseré doré, comme le menu ---------- */
+#cv-back{background:radial-gradient(ellipse at 50% 35%,rgba(48,30,80,.55),rgba(8,5,16,.82))!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cv-back .cv-box{grid-template-columns:190px minmax(0,1fr);gap:34px;max-width:740px;padding:34px 40px 30px 34px;border-radius:24px;overflow:visible;
+ background:radial-gradient(ellipse 70% 55% at 22% 0%,rgba(150,110,220,.28),transparent 70%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(212,174,98,.16),transparent 70%),linear-gradient(180deg,rgba(30,20,54,.94),rgba(13,9,24,.96));
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(241,213,138,.42);box-shadow:0 30px 90px rgba(4,2,12,.7),0 0 46px rgba(241,213,138,.16),inset 0 1px 0 rgba(255,240,200,.08)}
+#cv-back .cv-box::before{display:none}
+#cv-back .cv-box img{border-radius:6px;transform:rotate(-2.5deg);border:1px solid rgba(255,226,160,.45);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 40px rgba(241,213,138,.22)}
+#cv-back .cv-x{top:14px;right:14px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:50%;border:1px solid rgba(241,213,138,.4);background:rgba(10,7,20,.5);color:#f1d58a;text-shadow:none;transition:background .25s,color .25s}
+#cv-back .cv-x:hover{background:rgba(241,213,138,.14);color:#fff3c4}
+#cv-back .cv-eb{font-family:var(--f-label,"Cinzel",serif);font-size:.66rem;letter-spacing:.32em;color:#c9b4f0;text-shadow:none}
+#cv-back .cv-h{margin:.4rem 0 .2rem;font-size:clamp(1.9rem,3.6vw,2.4rem)}
+#cv-back .cv-orn{display:flex;align-items:center;gap:10px;margin:.5rem 0 1rem;max-width:260px;color:#f1d58a}
+#cv-back .cv-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(241,213,138,.7))}
+#cv-back .cv-orn i:last-child{background:linear-gradient(90deg,rgba(241,213,138,.7),transparent)}
+#cv-back .cv-orn .star{width:12px;height:12px;filter:drop-shadow(0 0 4px rgba(241,213,138,.6))}
+#cv-back .cv-p{font-size:1.04rem;line-height:1.55;color:#efe4cc;text-shadow:none}
+#cv-back .cv-f{margin-top:20px}
+#cv-back .cv-row{display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(8,5,16,.55);border:1px solid rgba(241,213,138,.38);box-shadow:inset 0 1px 6px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s}
+#cv-back .cv-row:focus-within{border-color:rgba(241,213,138,.8);box-shadow:inset 0 1px 6px rgba(0,0,0,.35),0 0 0 3px rgba(241,213,138,.14),0 0 22px rgba(241,213,138,.2)}
+#cv-back .cv-field{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding-left:14px}
+#cv-back .cv-mail{flex:none;width:18px;height:18px;fill:none;stroke:#d9bd7a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+#cv-back .cv-row input{flex:1;min-width:0;padding:12px 4px;background:transparent!important;border:0!important;outline:0;color:#fbf1da;font-family:var(--f-body,inherit);font-size:1.02rem;box-shadow:none}
+#cv-back .cv-row input:focus,#cv-back .cv-row input:focus-visible{outline:0!important;box-shadow:none!important;background:transparent!important}
+#cv-back .cv-row input:-webkit-autofill{-webkit-text-fill-color:#fbf1da;-webkit-box-shadow:0 0 0 40px #120c20 inset!important;caret-color:#fbf1da}
+#cv-back .cv-row input::placeholder{color:rgba(239,228,204,.5);font-style:italic}
+#cv-back .cv-row button{flex:none;padding:13px 22px;border-radius:999px;border:0;background:linear-gradient(180deg,#f7dc96,#d6a957)!important;color:#241406!important;font-family:var(--f-label,"Cinzel",serif);font-weight:600;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35)!important;transition:filter .25s,box-shadow .25s}
+#cv-back .cv-row button:hover{filter:brightness(1.06);box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 26px rgba(241,213,138,.55)!important}
+#cv-back .cv-leg{margin-top:14px;font-size:.78rem;line-height:1.5;color:rgba(239,228,204,.72);text-shadow:none}
+#cv-back .cv-leg a{color:#e6c886}
+#cv-back .cv-ok{margin-top:6px;font-size:.78rem;color:rgba(239,228,204,.55);text-shadow:none}
+@media(max-width:600px){
+#cv-back{padding:14px}
+#cv-back .cv-box{grid-template-columns:minmax(0,1fr)!important;gap:0;padding:26px 20px 22px;border-radius:22px;text-align:center;max-height:92vh;overflow:auto}
+#cv-back .cv-box img{width:104px;margin:0 auto 16px}
+#cv-back .cv-orn{margin:.45rem auto .9rem;max-width:200px}
+#cv-back .cv-p{font-size:.98rem}
+#cv-back .cv-row{flex-direction:column;align-items:stretch;gap:10px;padding:0;border:0;background:none;box-shadow:none}
+#cv-back .cv-row:focus-within{box-shadow:none}
+#cv-back .cv-field{padding:0 16px;border-radius:999px;background:rgba(8,5,16,.55);border:1px solid rgba(241,213,138,.38);box-shadow:inset 0 1px 6px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s}
+#cv-back .cv-field:focus-within{border-color:rgba(241,213,138,.8);box-shadow:inset 0 1px 6px rgba(0,0,0,.35),0 0 0 3px rgba(241,213,138,.14)}
+#cv-back .cv-row input{padding:14px 2px;font-size:16px}
+#cv-back .cv-row button{padding:15px 20px}
+#cv-back .cv-leg,#cv-back .cv-ok{text-align:center}
+}
+
 /* emblème un peu plus petit */
 .medal{max-width:min(470px,74vw)!important}
 @media(max-width:700px){.medal{max-width:min(300px,72vw)!important}}
@@ -1324,7 +1371,7 @@ window.LAERIA_VAULT=(function(){
 </section>
 
 <nav class="snav" id="snav" aria-label="Sections" aria-hidden="true">
-  <a class="snav-logo" href="#laeria" tabindex="-1" aria-label="Laëria"><svg class="star" aria-hidden="true"><use href="#star"/></svg><span class="snav-mot">Laëria</span></a>
+  <span class="snav-star" aria-hidden="true"><svg class="star"><use href="#star"/></svg></span><a class="snav-logo" href="#laeria" tabindex="-1" aria-label="Laëria"><span class="snav-mot">Laëria</span></a>
   <ul id="snavl">
     <li><a href="#chapitres" tabindex="-1">Les mondes</a></li>
     <li><a href="#carte" tabindex="-1">La carte</a></li>
@@ -1366,16 +1413,25 @@ function tick(){var y=scrollY,after=i.getBoundingClientRect().bottom<=60,welcome
  else if(y-anchor>360)set(false);
  last=y}
 n.addEventListener('click',function(e){if(mode==='dot'){e.preventDefault();openY=scrollY;setMode('open');return}
- if(mode==='open'&&e.target.closest('.snav-logo')){e.preventDefault();setMode('dot');return} /* l'étoile replie le menu */
+ if(e.target.closest('.snav-star')){e.preventDefault();if(mode==='open'){setMode('dot');return}goTo('laeria');return} /* l'étoile : replie le menu ouvert, sinon mène à l'emblème */
  if(mode==='open'&&e.target.closest('a'))setTimeout(function(){setMode('dot')},60)});
 document.addEventListener('click',function(e){if(mode==='open'&&!n.contains(e.target))setMode('dot')});
-/* liens du menu vers une section : on y va en douceur, puis on se recale (les images qui se chargent en chemin poussent la page) */
-n.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||mode==='dot'||e.defaultPrevented)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
- var k=0;function off(){return parseFloat(getComputedStyle(t).scrollMarginTop)||0}
- function go(sm){t.scrollIntoView({behavior:sm&&!reduce?'smooth':'auto',block:'start'})}
+/* liens du menu vers une section : on y va en douceur, puis on se recale (les images qui se chargent en chemin poussent la page).
+   Cadrages : la carte arrive avec « Cartographie » à hauteur de l'étoile du menu ; les secrets avec « Derrière le Voile » en haut de l'écran */
+function starY(){return (parseFloat(getComputedStyle(n).top)||8)+n.offsetHeight/2}
+function top0(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y} /* position finale, sans les animations d'apparition */
+function aim(id,t){var nb=(parseFloat(getComputedStyle(n).top)||8)+n.offsetHeight;
+ if(id==='carte'){var e=t.querySelector('.eyebrow');if(e)return top0(e)+e.offsetHeight/2-starY()}
+ if(id==='secrets'){var g=t.querySelector('.gate .eyebrow'),h=t.querySelector('.gate h2'),sb=t.querySelector('.seal-btn');if(g&&h){var y=top0(g)-(nb+18);
+  if(sb&&sb.offsetParent){var yb=top0(sb)+sb.offsetHeight-(innerHeight-18),yh=top0(h)-(nb+8);y=Math.max(y,Math.min(yb,yh))} /* petit écran : le bouton de la serrure reste visible, « Derrière le Voile » en haut */
+  return y}}
+ return top0(t)-(parseFloat(getComputedStyle(t).scrollMarginTop)||0)}
+function goTo(id){var t=document.getElementById(id);if(!t)return;var k=0;
+ function go(){window.scrollTo({top:Math.max(0,aim(id,t)),behavior:reduce?'auto':'smooth'})}
  function wait(){var done=false;function f(){if(done)return;done=true;removeEventListener('scrollend',f);setTimeout(check,60)}addEventListener('scrollend',f);setTimeout(f,1500)}
- function check(){var d=Math.abs(t.getBoundingClientRect().top-off());if(d>12&&k++<5){go(true);wait()}}
- go(true);wait()});
+ function check(){var d=Math.abs(aim(id,t)-scrollY);if(d>4&&scrollY<document.documentElement.scrollHeight-innerHeight-2&&k++<5){go();wait()}}
+ go();wait()}
+n.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||mode==='dot'||e.defaultPrevented)return;var id=a.getAttribute('href').slice(1);if(!document.getElementById(id))return;e.preventDefault();goTo(id)});
 if(hero&&window.MutationObserver)new MutationObserver(function(){tick()}).observe(hero,{attributes:true,attributeFilter:['class']});
 u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){more();tick()});tick()})();
 </script>
@@ -2230,9 +2286,9 @@ window.LAERIA_LIENS_STRIPE = {
 
 <div class="cv-back" id="cv-back" role="dialog" aria-modal="true" aria-label="Inscris-toi"><div class="cv-box"><button class="cv-x" aria-label="Fermer">×</button>
 <img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
-<div><p class="cv-eb">Bientôt disponible</p><p class="cv-h">Inscris-toi</p>
+<div class="cv-body"><p class="cv-eb">Bientôt disponible</p><p class="cv-h">Inscris-toi</p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
 <p class="cv-p">Je te préviens dès que <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> est disponible, avec le lien pour le commander.</p>
-<form class="cv-f" method="POST" action="https://0634ca15.sibforms.com/serve/MUIFAIyBk4PqDRlL-VlWxYHRHrsA4jrj6HnW62S9Eb5woUTaNFXgcdmddwttdB6nk6f3RJ6MKTrG_jwmAJ3e7EarXscx4nHsH_LAllhiunXW2m9Q_rwYMoAODcse_S-MfBBkYg6NtKY_sG80Yno39J15iC0ysZ7SatbtzRaljXLF1j_lc4DbPotcbDTbFQ_XreAPnrtr41EMx9MCVw==" accept-charset="utf-8"><div class="cv-row"><input type="email" name="EMAIL" required autocomplete="email" placeholder="Ton adresse e-mail" aria-label="Ton adresse e-mail"><button type="submit">Inscris-toi</button></div><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple"></form><p class="cv-leg">En t’inscrivant, tu acceptes de recevoir des e-mails sur Laëria. Désinscription possible à tout moment. <a href="/conditions-de-vente/#donnees">Données personnelles</a></p><p class="cv-ok">Déjà inscrit, ou une autre adresse&nbsp;? Tu peux la saisir de nouveau ici, à tout moment.</p></div></div></div>
+<form class="cv-f" method="POST" action="https://0634ca15.sibforms.com/serve/MUIFAIyBk4PqDRlL-VlWxYHRHrsA4jrj6HnW62S9Eb5woUTaNFXgcdmddwttdB6nk6f3RJ6MKTrG_jwmAJ3e7EarXscx4nHsH_LAllhiunXW2m9Q_rwYMoAODcse_S-MfBBkYg6NtKY_sG80Yno39J15iC0ysZ7SatbtzRaljXLF1j_lc4DbPotcbDTbFQ_XreAPnrtr41EMx9MCVw==" accept-charset="utf-8"><div class="cv-row"><label class="cv-field"><svg class="cv-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.2 12 13l8.2-5.8"/></svg><input type="email" name="EMAIL" required autocomplete="email" placeholder="Ton adresse e-mail" aria-label="Ton adresse e-mail"></label><button type="submit"><span aria-hidden="true">✦</span> Inscris-toi</button></div><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple"></form><p class="cv-leg">En t’inscrivant, tu acceptes de recevoir des e-mails sur Laëria. Désinscription possible à tout moment. <a href="/conditions-de-vente/#donnees">Données personnelles</a></p><p class="cv-ok">Déjà inscrit, ou une autre adresse&nbsp;? Tu peux la saisir de nouveau ici, à tout moment.</p></div></div></div>
 <script>
 /* Pop-up « Inscris-toi » : s'ouvre une fois par visite (après 15 s ou à mi-page),
    et à chaque clic sur « Inscris-toi ». Inscription envoyée au formulaire Brevo « Inscription laeria.com »
