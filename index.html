@@ -555,13 +555,15 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .mp-zoom:not(.on),.cv-back:not(.on){inset:6px 0}
 /* Safari 26 (iPhone) peint en bande pleine tout élément fixe ou collant présent 4 px sous le haut ou au-dessus du bas de l'écran : sur écran tactile, l'ouverture s'arrête à 6 px des bords */
 @media (pointer:coarse) and (prefers-reduced-motion:no-preference){.istage{top:6px;margin-top:6px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
-/* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
-   elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
 /* menu persistant après le voile : flottant, décollé du bord et moins de 90 % de large (n'attire pas la barre Safari) */
-.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:min(88%,980px);box-sizing:border-box;transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;display:flex;align-items:center;gap:14px;background:rgba(8,5,16,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(200,160,90,.22);border-radius:999px;padding:4px 6px 4px 16px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.snav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;width:min(88%,980px);box-sizing:border-box;transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .45s;display:flex;align-items:center;gap:14px;background:#0a0712;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(200,160,90,.22);border-radius:999px;padding:4px 6px 4px 16px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .snav.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s}
-.snav .brand{display:flex;flex:none;font-size:1.1rem;gap:6px}
-.snav .brand .star{width:14px;height:14px}
+.snav:not(.ready){display:none}
+.snav-logo{display:flex;align-items:center;gap:7px;flex:none;text-decoration:none;color:var(--gold)}
+.snav-logo .star{width:13px;height:13px;color:var(--gold);filter:drop-shadow(0 0 4px rgba(241,213,138,.5))}
+.snav-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:1.3rem;line-height:1;letter-spacing:.04em;padding-top:.08em;
+ background:linear-gradient(180deg,#f6d596 0%,#dcab62 46%,#a8713a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-stroke:.02em #8c5514;paint-order:stroke fill;filter:drop-shadow(0 0 4px rgba(212,174,98,.3))}
 .snav ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:none;flex:1;min-width:0;-webkit-overflow-scrolling:touch}
 .snav ul::-webkit-scrollbar{display:none}
 .snav.more ul{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 38px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 38px),transparent)}
@@ -569,11 +571,21 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .snav li a:hover{color:var(--gold)}
 .snav li a.sec{color:var(--ember)}
 .snav>a.navbuy{flex:none;font-family:var(--f-label);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;background:var(--gold);color:var(--night);padding:8px 12px;font-weight:600;border-radius:999px}
-@media(max-width:680px){.snav{gap:10px;padding-left:12px}.snav .brand{font-size:1rem}}
+html body .snav>a.navbuy{box-shadow:0 0 12px rgba(212,174,98,.3)}
+.snav>a.navbuy::after{border-radius:999px}
+.snav>a.navbuy::before{inset:-3px;border-radius:999px}
+@media(max-width:680px){.snav{gap:10px;padding-left:12px}.snav-mot{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){.snav,.snav.on{transition:none}}
-/* téléphone : le cadre de l'ouverture remonte de 90 px sous la barre d'état ; le menu du haut et « Passer l'ouverture » descendent d'autant pour rester visibles */
+/* Sur téléphone, l'ouverture ne doit être ni fixe ni collante pendant le voile, sinon Safari peint des bandes noires sous ses barres :
+   elle reste un bloc normal, que le navigateur fait glisser au rythme du défilement (animation liée au défilement), ce qui la garde immobile à l'écran */
 @supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
-.ihero .nav{top:90px!important}
+.istage{position:absolute!important;top:-90px!important;left:0;right:0;margin-top:0!important;height:100vh;height:var(--ih,100lvh);animation:istageSuit linear both;animation-timeline:scroll(root block);animation-range:0px calc(340vh - var(--ih,100lvh) + 90px)}
+/* téléphone : l'invite « Faites défiler… » remonte au début des racines (zone sombre), plus petite, hors de la barre de Safari */
+@supports (animation-timeline:scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+.icue{bottom:calc(var(--ih,100lvh)*.2)!important;font-size:clamp(.62rem,2.9vw,.82rem)!important;letter-spacing:.22em;padding:10px 16px;gap:6px;text-wrap:balance}
+.icue-t{text-wrap:balance}
+/* téléphone : pas de menu sur l'écran d'accueil (le menu flottant prend le relais après le voile) ; « Passer l'ouverture » descend sous la barre de Safari */
+.ihero .nav{display:none!important}
 .iskip{top:calc(106px + env(safe-area-inset-top,0px))!important}
 }}
 @keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - var(--ih,100lvh) + 90px))}}
@@ -1279,9 +1291,8 @@ window.LAERIA_VAULT=(function(){
 </section>
 
 <nav class="snav" id="snav" aria-label="Sections" aria-hidden="true">
-  <a class="brand" href="#haut" tabindex="-1"><svg class="star" aria-hidden="true"><use href="#star"/></svg>Laëria</a>
+  <a class="snav-logo" href="#laeria" tabindex="-1" aria-label="Laëria"><svg class="star" aria-hidden="true"><use href="#star"/></svg><span class="snav-mot">Laëria</span></a>
   <ul id="snavl">
-    <li><a href="#laeria" tabindex="-1">Laëria</a></li>
     <li><a href="#chapitres" tabindex="-1">Les mondes</a></li>
     <li><a href="#carte" tabindex="-1">La carte</a></li>
     <li><a href="#personnages" tabindex="-1">Personnages</a></li>
@@ -1294,17 +1305,17 @@ window.LAERIA_VAULT=(function(){
 <script>
 /* menu après le voile : visible juste après, se range quand on lit vers le bas, revient quand on remonte */
 (function(){var n=document.getElementById('snav'),i=document.getElementById('haut'),u=document.getElementById('snavl');if(!n||!i)return;
-var last=scrollY,s=null,hold=0,nudged=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var last=scrollY,s=null,nudged=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function more(){n.classList.toggle('more',u.scrollLeft+u.clientWidth<u.scrollWidth-4)}
-function set(show){if(show===s)return;s=show;n.classList.toggle('on',show);n.setAttribute('aria-hidden',show?'false':'true');[].forEach.call(n.querySelectorAll('a'),function(a){if(show)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')});
+function set(show){if(show===s)return;s=show;if(show&&!n.classList.contains('ready')){n.classList.add('ready');void n.offsetWidth}n.classList.toggle('on',show);n.setAttribute('aria-hidden',show?'false':'true');[].forEach.call(n.querySelectorAll('a'),function(a){if(show)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')});
  if(show){more();if(!nudged&&!reduce&&u.scrollWidth>u.clientWidth+8){nudged=true;setTimeout(function(){try{u.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){u.scrollTo({left:0,behavior:'smooth'})},700)}catch(e){}},500)}}}
-function on(){var y=scrollY,past=i.getBoundingClientRect().bottom<=60,d=y-last;last=y;
- if(!past){hold=0;set(false);return}
- if(s===null||s===false&&d<=0&&hold===0){} 
- if(d>0){hold+=d;if(hold>360)set(false)}else if(d<0){hold=0;set(true)}else if(s===null){set(true)}
- if(s===null)set(true)}
-var wasPast=false;
-function tick(){var past=i.getBoundingClientRect().bottom<=60;if(past&&!wasPast){hold=0;last=scrollY;set(true);wasPast=true;return}wasPast=past;on()}
+var anchor=0,wasPast=false;
+function tick(){var y=scrollY,past=i.getBoundingClientRect().bottom<=60;
+ if(!past){wasPast=false;set(false);last=y;return}
+ if(!wasPast){wasPast=true;anchor=y;set(true)}
+ else if(y<last){anchor=y;set(true)}
+ else if(y-anchor>360)set(false);
+ last=y}
 u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){more();tick()});tick()})();
 </script>
 <main>
