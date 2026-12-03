@@ -3,13 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>/* TEMP diag barres iPhone : ?d=fghij */(function(){var q=(location.search.match(/[?&]d=([f-j]+)/)||[])[1];if(!q)return;var css='',all=q.indexOf('j')>-1;
-if(all||q.indexOf('f')>-1)css+='html,body{overflow-x:visible!important}';
-if(all||q.indexOf('g')>-1)css+='html{scrollbar-gutter:auto!important}';
-if(all||q.indexOf('h')>-1)css+='body>*{transform:none!important;transition:none!important;opacity:1!important}';
-if(all||q.indexOf('i')>-1)css+='.istage{position:relative!important}';
-var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-})();</script>
 
 <meta name="description" content="Roman de fantasy initiatique de Charles Vanni, illustré en couleur (226 pages), avec carte et extrait. Bientôt disponible : inscris-toi pour être prévenu.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -136,7 +129,7 @@ footer{padding-bottom:110px}
 
 /* ---------- Ouverture : passer le Voile par la serrure du chêne ---------- */
 .intro{position:relative;height:340vh;background:#0c0914}
-.istage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#0c0914}
+.istage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate;background:#0c0914}
 .istage.done .icam,.istage.done .iglow,.istage.done .ivig,.istage.done .ilight,.istage.done .iflood{visibility:hidden}
 .istage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26vh;z-index:5;pointer-events:none;background:linear-gradient(transparent,rgba(12,9,20,.82));opacity:var(--cueShade,1)}
 .icam{position:absolute;inset:0;overflow:hidden;transform-origin:var(--kx,52%) var(--ky,45%);will-change:transform;background:#0c0914}
@@ -154,7 +147,7 @@ footer{padding-bottom:110px}
 .iworld::before{content:"";position:absolute;inset:0;background:radial-gradient(80vw 46vh at 12% 8%,rgba(150,104,226,.38),transparent 70%),radial-gradient(90vw 40vh at 50% 38%,rgba(255,196,150,.22),transparent 70%),radial-gradient(64vw 44vh at 86% 24%,rgba(178,128,240,.30),transparent 70%),linear-gradient(180deg,#47337a 0,#5e3d85 40%,#533a80 78%,#3a2b66 100%)}
 .iworld::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 51% 40%,rgba(255,226,150,.22),rgba(255,226,150,0) 70%)}
 #motes{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
-.icue{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:6;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font-family:var(--f-label);font-weight:600;font-size:clamp(.86rem,2vw,1.4rem);letter-spacing:.26em;text-transform:uppercase;text-align:center;padding:18px 26px;width:max-content;max-width:94vw;transition:opacity .5s,transform .5s}
+.icue{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px) + 100lvh - 100svh);z-index:6;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font-family:var(--f-label);font-weight:600;font-size:clamp(.86rem,2vw,1.4rem);letter-spacing:.26em;text-transform:uppercase;text-align:center;padding:18px 26px;width:max-content;max-width:94vw;transition:opacity .5s,transform .5s}
 .icue-t{display:block;line-height:1.7}
 .icue-t .w{display:inline-block;white-space:nowrap}
 .icue-t .l{display:inline-block;color:#fff3c4;animation:itw 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
@@ -1175,6 +1168,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
 @media(prefers-reduced-motion:reduce){.cnb>.dust,.wax>.gleam.idle,.cnb>.cnglow{animation:none}}
 </style>
 <style>.itit .titsand{position:absolute;left:-6%;width:112%;top:-130%;height:230%;pointer-events:none;z-index:1}</style>
+<script src="/js/barres-ios.js?v=1" defer></script>
 </head>
 <body>
 
@@ -2232,7 +2226,7 @@ window.LAERIA_LIENS_STRIPE = {
 /* barre d'état du téléphone : sombre sur l'écran d'ouverture (plus de bande violette), violette ensuite */
 (function(){
   var intro=document.querySelector('.intro'),meta=document.querySelector('meta[name=theme-color]'),de=document.documentElement,cur='';
-  var tint=null;if(window.matchMedia&&matchMedia('(pointer:coarse)').matches){tint=document.createElement('div');tint.setAttribute('aria-hidden','true');tint.style.cssText='position:fixed;top:0;left:0;right:0;height:6px;z-index:2147483000;pointer-events:none;background:#0b0815';document.body.appendChild(tint);}
+  var tint=null; /* plus de bandeau fixe en haut : Safari en faisait une bande pleine */
   function upd(){
     var edge=intro?intro.offsetTop+intro.offsetHeight-window.innerHeight+280:0;
     var dark=(window.scrollY||0)<edge;
