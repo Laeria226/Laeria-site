@@ -11,8 +11,8 @@
 <link rel="alternate" hreflang="fr" href="https://laeria.com/">
 <link rel="alternate" hreflang="x-default" href="https://laeria.com/">
 <meta name="theme-color" content="#0b0815">
-<link rel="icon" type="image/png" href="img/favicon.png?v=2">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="img/favicon.png?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <meta property="og:type" content="book">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Laeria.com">
@@ -2328,7 +2328,7 @@ window.LAERIA_LIENS_STRIPE = {
   back.addEventListener('click',function(e){ if(e.target===back) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.gift-trigger,a[href="#carnet-offert"]'); if(t){ e.preventDefault(); open(); } });
-  /* Ouverture automatique : 3 s après le passage du Voile, puis une 2e fois (si pas inscrit)
+  /* Ouverture automatique : 20 s après le passage du Voile, puis une 2e fois (si pas inscrit)
      en arrivant à la section du livre, au moins 40 s après la fermeture. Au plus 2 fois par visite. */
   function sget(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
   function sset(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
@@ -2340,7 +2340,7 @@ window.LAERIA_LIENS_STRIPE = {
   var intro=document.querySelector('.intro');
   function passed(){ if(!intro) return true; var end=intro.offsetTop+intro.offsetHeight-innerHeight*1.05; return window.scrollY>=end; }
   function check(){
-    if(shows===0 && !firstTimer && passed()){ firstTimer=setTimeout(autoOpen,10000); }
+    if(shows===0 && !firstTimer && passed()){ firstTimer=setTimeout(autoOpen,20000); }
     if(shows===1 && closedAt && Date.now()-closedAt>40000){
       var livre=document.getElementById('livre');
       if(livre && livre.getBoundingClientRect().top<innerHeight*0.6) autoOpen();
