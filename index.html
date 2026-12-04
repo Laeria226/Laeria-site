@@ -2771,61 +2771,6 @@ setTimeout(go,260)});</script>
 <img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
 <div class="cv-body"><p class="cv-eb" id="merci-eb"></p><p class="cv-h" id="merci-h"></p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
 <div id="merci-txt"></div></div></div></div>
-<script>
-/* Remerciement : pop-up « poussière d'or » à l'arrivée sur /#merci (inscription) ou /#merci-commande (commande) */
-(function(){
-  var h=(window.LAERIA_HASH||location.hash||'').replace('#','');
-  if(h!=='merci'&&h!=='merci-commande')return;
-  var back=document.getElementById('merci-back');if(!back)return;
-  var cmd=h==='merci-commande';
-  try{ localStorage.setItem('cv_inscrit','1'); }catch(e){}
-  ['cv-back','cmd-back'].forEach(function(id){var x=document.getElementById(id);if(x)x.classList.remove('on')});
-  document.getElementById('merci-eb').textContent=cmd?'Commande confirmée':'Inscription confirmée';
-  document.getElementById('merci-h').textContent=cmd?'Merci pour ta commande':'Merci de ton inscription';
-  document.getElementById('merci-txt').innerHTML=cmd
-   ? '<p class="cv-p">Ton exemplaire de <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> sera expédié très prochainement. Un reçu t’a été envoyé par e-mail.</p>'
-    +'<div class="cv-st" role="status"><b>Livraison Mondial Relay</b>Si tu as indiqué ton point relais, le colis y sera envoyé. Sinon, Mondial Relay t’enverra un e-mail pour le choisir&nbsp;: clique sur «&nbsp;Compléter mes coordonnées&nbsp;».<small>Pense à vérifier tes courriers indésirables. Une question&nbsp;? <a href="mailto:contact@laeria.com">contact@laeria.com</a></small></div>'
-    +'<div class="mc-act"><button type="button" class="mc-dl mc-close"><span aria-hidden="true">✦</span> Revenir au site</button></div>'
-   : '<p class="cv-p">Ton inscription est bien enregistrée.</p>'
-    +'<div class="cv-st" role="status"><b>Je te préviens dès la sortie</b>Tu recevras un e-mail avec le lien pour commander <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em>.</div>'
-    +'<p class="cv-p" style="margin-top:16px">En attendant, voici un petit carnet pour entrer dans les mondes de <span class="mot-laeria">Laëria</span>.</p>'
-    +'<div class="mc-act"><a class="mc-dl" href="/carnet-du-voile.pdf" download><span aria-hidden="true">✦</span> Ouvrir le petit carnet</a><button type="button" class="mc-ok mc-close">Revenir au site</button></div>';
-  var img=back.querySelector('img[data-src]');img.src=img.getAttribute('data-src');img.removeAttribute('data-src');
-  back.hidden=false;
-
-  /* poussière d'or et étoiles */
-  var cv=document.getElementById('merci-fx'),cx=cv.getContext('2d'),P=[],raf=0,t0=0,W=0,H=0,dpr=1;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-  function star(x,y,r,a){cx.globalAlpha=a;cx.beginPath();cx.moveTo(x,y-r);cx.quadraticCurveTo(x,y,x+r,y);cx.quadraticCurveTo(x,y,x,y+r);cx.quadraticCurveTo(x,y,x-r,y);cx.quadraticCurveTo(x,y,x,y-r);cx.fill()}
-  function burst(){var b=back.querySelector('.cv-box').getBoundingClientRect(),ox=b.left+b.width/2,oy=b.top+b.height*.42,n=Math.round(Math.min(220,W*.28)),i;
-    for(i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=(Math.random()**.5)*(Math.max(W,H)*.022)+2,st=Math.random()<.16,e=.3+Math.random()*.25;
-      P.push({x:ox+Math.cos(a)*b.width*e,y:oy+Math.sin(a)*b.height*e,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.8,r:st?2.6+Math.random()*4:.7+Math.random()*1.8,st:st,life:0,max:110+Math.random()*120,tw:Math.random()*6.3,hue:Math.random()})}}
-  function rain(){if(P.length>260)return;P.push({x:Math.random()*W,y:-10,vx:(Math.random()-.5)*.3,vy:.35+Math.random()*.6,r:Math.random()<.2?2+Math.random()*2.5:.6+Math.random()*1.3,st:Math.random()<.2,life:0,max:260+Math.random()*200,tw:Math.random()*6.3,hue:Math.random(),rain:1})}
-  function frame(t){if(!t0)t0=t;var el=t-t0;cx.clearRect(0,0,W,H);
-    if(el<7000&&Math.random()<.5)rain();
-    for(var i=P.length-1;i>=0;i--){var p=P[i];p.life++;
-      if(!p.rain){p.vx*=.965;p.vy=p.vy*.965+.035}
-      p.x+=p.vx;p.y+=p.vy;
-      var k=p.life/p.max,a=(k<.1?k/.1:1-Math.max(0,(k-.55)/.45))*(.55+.45*Math.sin(p.tw+p.life*.12));
-      if(k>=1||p.y>H+20){P.splice(i,1);continue}
-      cx.fillStyle=p.hue<.5?'#ffe7a8':(p.hue<.85?'#f1c96a':'#fff8e6');
-      if(p.st){cx.shadowColor='rgba(255,220,140,.9)';cx.shadowBlur=8;star(p.x,p.y,p.r,Math.max(0,a))}
-      else{cx.shadowBlur=0;cx.globalAlpha=Math.max(0,a);cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
-    cx.globalAlpha=1;cx.shadowBlur=0;
-    if(back.classList.contains('on')&&(P.length||el<7000))raf=requestAnimationFrame(frame);else{cx.clearRect(0,0,W,H);raf=0}}
-  var last=null;
-  function open(){last=document.activeElement;back.classList.add('on');
-    if(!reduce){size();setTimeout(function(){burst();if(!raf)raf=requestAnimationFrame(frame)},cmd?120:220);if(cmd)setTimeout(burst,900)}
-    var f=back.querySelector('.mc-dl');if(f&&!matchMedia('(pointer:coarse)').matches)setTimeout(function(){f.focus({preventScroll:true})},500)}
-  function close(){back.classList.remove('on');if(raf){cancelAnimationFrame(raf);raf=0}P=[];cx.clearRect(0,0,W,H);setTimeout(function(){back.hidden=true},500);if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
-  back.querySelector('.cv-x').addEventListener('click',close);
-  [].forEach.call(back.querySelectorAll('.mc-close'),function(b){b.addEventListener('click',close)});
-  back.addEventListener('click',function(e){if(e.target===back||e.target===cv)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&back.classList.contains('on'))close()});
-  addEventListener('resize',function(){if(raf)size()});
-  if(document.readyState==='complete')setTimeout(open,400);else addEventListener('load',function(){setTimeout(open,400)});
-})();
-</script>
+<script src="/js/merci-pop.js?v=1"></script>
 </body>
 </html>
