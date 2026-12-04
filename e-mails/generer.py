@@ -290,6 +290,25 @@ EMAILS["commande-confirmee"] = dict(
     ),
 )
 
+# 7. Déjà inscrit (réinscription avec une adresse déjà dans la liste)
+EMAILS["deja-inscrit"] = dict(
+    sujet="✦ Ton inscription était déjà enregistrée",
+    html=page(
+        "✦ Ton inscription était déjà enregistrée",
+        "Ton adresse est déjà dans ma liste : rien à refaire, tu seras parmi les premiers informés.",
+        entete()
+        + titre("Inscription déjà enregistrée", "Tu es déjà des nôtres")
+        + texte("Tu viens de t'inscrire de nouveau, mais ton adresse est déjà dans ma liste&nbsp;: il n'y a rien à refaire.")
+        + encadre("Rien ne change",
+                  "Tu continues de recevoir les nouvelles de Laëria, et tu seras parmi les premiers informés. "
+                  "Si cette demande ne vient pas de toi, tu peux simplement ignorer cet e-mail.")
+        + texte("Si tu as égaré ton petit carnet, le voici de nouveau&nbsp;: le <b>Carnet du Voile</b>, pour entrer dans les mondes de Laëria.", haut=26)
+        + bouton("Ouvrir le Carnet du Voile", CARNET, haut=6)
+        + bouton_discret("Découvrir le site", SITE)
+        + signature("Avec magie, respect et amour,")
+    ),
+)
+
 
 if __name__ == "__main__":
     for nom, e in EMAILS.items():
