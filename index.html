@@ -2625,7 +2625,7 @@ window.LAERIA_LIENS_STRIPE = {
   /* positions de mise en page (sans les animations d'apparition, qui décalaient l'arbre vers le bas) */
   function fit(){var pb=off(bd),pc=off(c),b={left:pb.x,top:pb.y,width:bd.offsetWidth,height:bd.offsetHeight},cr={left:pc.x,top:pc.y};
     /* ordinateur : l'arbre est ancré au centre du texte (et non à un % de la hauteur de page, sensible aux polices et aux images) */
-    if(mq.matches){var s=o.offsetWidth/765,K=195*s,X=255*s;o.style.top=(b.top+b.height/2-cr.top-K).toFixed(0)+'px';o.style.right='auto';o.style.left=(b.left+b.width/2-cr.left-X).toFixed(0)+'px'}else{o.style.top='';o.style.left='';o.style.right=''}
+    if(mq.matches){var s=o.offsetWidth/765,K=305*s,X=255*s;o.style.top=(b.top+b.height/2-cr.top-K).toFixed(0)+'px';o.style.right='auto';o.style.left=(b.left+b.width/2-cr.left-X).toFixed(0)+'px'}else{o.style.top='';o.style.left='';o.style.right=''}
     o.style.setProperty('--ox',(b.left+b.width/2-cr.left-o.offsetLeft).toFixed(0)+'px');
     o.style.setProperty('--oy',(b.top+b.height/2-cr.top-o.offsetTop).toFixed(0)+'px');
     o.style.setProperty('--rx',(b.width*.7).toFixed(0)+'px');o.style.setProperty('--ry',(b.height*.66).toFixed(0)+'px')}
