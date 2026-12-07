@@ -38,9 +38,9 @@ function carte(){
   var fond=s?"#1a1430":"#ffffff", txt=s?"#efe4cc":"#241a40", lien=s?"#f1d58a":"#7d5a1c", lis=s?"#7d6a45":"#c9a24f";
   var h=s?IMG.hs:IMG.hc, b=s?IMG.bs:IMG.bc;
   var f="Georgia,'Times New Roman',serif";
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="'+fond+'" style="max-width:600px;width:100%;margin:0 auto;background-color:'+fond+';border:0;border-collapse:collapse;">'
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="'+fond+'" style="max-width:600px;width:100%;margin:0 auto;background-color:'+fond+';border:1px solid '+fond+';border-collapse:collapse;">'
   +(entete?'<tr><td style="padding:0;background-color:'+fond+';"><img src="'+h+'" width="600" alt="Laëria" style="display:block;width:100%;height:auto;border:0;"></td></tr>':'')
-  +'<tr><td bgcolor="'+fond+'" style="background-color:'+fond+';padding:'+(entete?'26px':'30px')+' 28px 14px 28px;font-family:'+f+';font-size:19px;line-height:1.6;color:'+txt+';"><div id="texte" contenteditable="true" style="color:'+txt+';">'+esc(texteSaisi)+'</div></td></tr>'
+  +'<tr><td bgcolor="'+fond+'" style="background-color:'+fond+';padding:'+(entete?'26px':'30px')+' 28px 14px 28px;font-family:'+f+';font-size:19px;line-height:1.6;color:'+txt+';"><div id="texte" contenteditable="true" style="color:'+txt+';background-color:'+fond+';">'+esc(texteSaisi)+'</div></td></tr>'
   +'<tr><td style="padding:0;background-color:'+fond+';"><img src="'+b+'" width="600" alt="Charles Vanni" style="display:block;width:100%;height:auto;border:0;"></td></tr>'
   +'<tr><td align="center" bgcolor="'+fond+'" style="background-color:'+fond+';padding:2px 20px 24px 20px;font-family:'+f+';font-size:17px;line-height:1.5;color:'+txt+';text-align:center;"><a href="mailto:contact@laeria.com" style="color:'+lien+';text-decoration:none;">contact@laeria.com</a> &nbsp;&middot;&nbsp; <a href="https://laeria.com" style="color:'+lien+';text-decoration:none;">laeria.com</a></td></tr></table>';
 }
