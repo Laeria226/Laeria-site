@@ -2343,8 +2343,9 @@ window.LAERIA_LIENS_STRIPE = {
     + '<b>Dédicace offerte</b> aux 50 premiers acheteurs <span class="c" data-of-ded></span><br>'
     + '<b>Marque-page offert</b> aux 10 premiers acheteurs <span class="c" data-of-mp></span></div>'
     + '<p class="cmd-q">Où te livrer&nbsp;?</p>'
+    + '<p class="cmd-mr" style="margin:6px 0 0;font-size:.72rem;line-height:1.4;color:rgba(239,228,204,.68)">Expédié par Mondial Relay, en point relais ou en locker</p>'
     + '<div class="cmd-pays"></div>'
-    + '<p class="cmd-note">Paiement sécurisé. Retour possible sous 14&nbsp;jours. <a href="/conditions-de-vente/">Conditions de vente</a></p></div>';
+    + '<p class="cmd-note">Paiement sécurisé · <a href="/conditions-de-vente/">Conditions de vente</a></p></div>';
   var box = back.querySelector('.cmd-pays');
   pays.forEach(function(p){
     var a = document.createElement('a'); a.className = 'cv-dl'; a.innerHTML = p[1] + '<small>Livraison ' + p[2] + '&nbsp;€ · Total ' + p[3] + '&nbsp;€</small>';
