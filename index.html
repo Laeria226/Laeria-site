@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script src="/js/ouverture.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
@@ -2299,19 +2300,12 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 /* ============================================================================
    OUVERTURE DES COMMANDES (mode d'emploi)
    Pré-lancement : tout reste verrouillé (« Bientôt disponible » / « Inscris-toi »).
-   Le jour de l'ouverture :
-     1. coller ci-dessous les deux liens de paiement Stripe (France et Belgique) ;
-     2. passer LAERIA_COMMANDES_OUVERTES à true ;
-     3. redéployer.
+   L'interrupteur et les deux liens Stripe sont dans /js/ouverture.js (un seul
+   endroit pour tout le site) : c'est là qu'on ouvre, voir son mode d'emploi.
    Alors « Inscris-toi » devient « Commander » : un pop-up demande « France » ou « Belgique »
    et envoie vers le lien de paiement correspondant. Si les deux liens sont vides, le site
    reste verrouillé quoi qu'il arrive.
    ============================================================================ */
-window.LAERIA_COMMANDES_OUVERTES = false;
-window.LAERIA_LIENS_STRIPE = {
-  FR: '',   /* lien de paiement Stripe : livraison en France   (https://buy.stripe.com/...) */
-  BE: ''    /* lien de paiement Stripe : livraison en Belgique (https://buy.stripe.com/...) */
-};
 (function(){
   var L = window.LAERIA_LIENS_STRIPE || {};
   var pays = [['FR','France','4,60','24,50'],['BE','Belgique','3,80','23,70']].filter(function(p){ return /^https:\/\/buy\.stripe\.com\//.test(L[p[0]]||''); });
@@ -2361,7 +2355,8 @@ window.LAERIA_LIENS_STRIPE = {
   back.addEventListener('click', function(e){ if(e.target === back) close(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && back.classList.contains('on')) close(); });
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('.order-trigger'); if(t){ e.preventDefault(); open(t); } });
-  if((window.LAERIA_HASH || location.hash) === '#commander') open(null);
+  var h = window.LAERIA_HASH || location.hash;
+  if(h === '#commander' || h === '#carnet-offert' || /[?&]commander(=|&|$)/.test(location.search)) open(null);
 })();
 </script>
 <script>

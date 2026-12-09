@@ -42,6 +42,7 @@
 
 /* pop-up « Inscris-toi » sur les pages annexes : s'ouvre sur place au lieu de renvoyer à l'accueil */
 (function(){
+  if(window.LAERIA_COMMANDES_OUVERTES)return; /* à l'ouverture des commandes : plus d'inscription */
   var links=document.querySelectorAll('a[href="/#carnet-offert"],a[href="#carnet-offert"]');
   if(!links.length&&location.hash!=='#carnet-offert')return;
   var l=document.createElement('link');l.rel='stylesheet';l.href='/css/inscription.css?v=3';document.head.appendChild(l);
