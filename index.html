@@ -2361,7 +2361,7 @@ window.LAERIA_LIENS_STRIPE = {
   back.addEventListener('click', function(e){ if(e.target === back) close(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && back.classList.contains('on')) close(); });
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('.order-trigger'); if(t){ e.preventDefault(); open(t); } });
-  if((window.LAERIA_HASH || location.hash) === '#commander') open(null);
+  if((window.LAERIA_HASH || location.hash) === '#commander' || /[?&]commander(=|&|$)/.test(location.search)) open(null);
 })();
 </script>
 <script>
