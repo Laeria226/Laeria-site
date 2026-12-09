@@ -550,6 +550,14 @@ footer .t .lt-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;f
 .offre .of-cta{grid-row:2;grid-column:2;align-self:end}
 html body .order .offre .of-cta .btn.buy{display:flex;width:100%;box-sizing:border-box;padding-inline:14px!important;text-align:center}
 .order .offre .of-cta .note{margin:12px 0 0;font-size:.9rem;line-height:1.4;text-align:center}
+/* couverture + prix + stock dans la carte : visibles seulement quand les commandes sont ouvertes */
+.offre .of-book{display:none;align-items:center;gap:14px;margin:0 0 14px}
+html.commandes-ouvertes .offre .of-book{display:flex}
+.offre .of-book img{width:56px;height:auto;flex:none;border-radius:3px;border:1px solid rgba(241,213,138,.4);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.offre .of-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:0 0 4px}
+.offre .of-price b{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:1.7rem;line-height:1;letter-spacing:.03em;color:#ffe9b0;text-shadow:0 1px 3px rgba(20,8,36,.9),0 0 16px rgba(241,213,138,.35)}
+.offre .of-price span{font-family:var(--f-label);font-weight:600;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#d9c9f2}
+.offre .of-stock{margin:0;font-family:var(--f-label);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#f1d58a}
 @media(max-width:560px){.offre .of-mp{grid-row:1}.offre .of-cta{grid-column:1 / -1;margin-top:4px}}
 @media(min-width:561px){.offre{grid-template-columns:88px minmax(0,1fr)}.offre .of-mp{width:88px}}
 </style>
@@ -1859,6 +1867,13 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
             <p class="of-l"><b>Marque-page offert</b> aux 10 premiers acheteurs<br><span class="of-c" id="of-mp">Bientôt disponible</span></p>
           </div>
           <div class="of-cta">
+            <div class="of-book">
+              <img src="img/cover-s.webp?v=1" width="260" height="390" alt="Couverture de Laëria, Le Nouveau Monde" loading="lazy" decoding="async">
+              <div>
+                <p class="of-price"><b>19,90&nbsp;€</b><span>Roman · Charles Vanni</span></p>
+                <p class="of-stock" data-stock hidden></p>
+              </div>
+            </div>
             <a class="btn solid buy lock-off" aria-disabled="true" role="link">Bientôt disponible</a>
             <p class="note" hidden>Paiement sécurisé · Livraison 4,60&nbsp;€ en France, 3,80&nbsp;€ en Belgique</p>
           </div>
