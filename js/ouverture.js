@@ -10,10 +10,10 @@
    Si un lien manque ou n'est pas un lien https://buy.stripe.com/..., tout le site
    reste verrouillé (« Bientôt disponible » / « Inscris-toi »).
    ============================================================================ */
-window.LAERIA_COMMANDES_OUVERTES = false;
+window.LAERIA_COMMANDES_OUVERTES = true;
 window.LAERIA_LIENS_STRIPE = {
-  FR: '',   /* lien de paiement Stripe : livraison en France   (https://buy.stripe.com/...) */
-  BE: ''    /* lien de paiement Stripe : livraison en Belgique (https://buy.stripe.com/...) */
+  FR: 'https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05',   /* lien de paiement Stripe : livraison en France   (https://buy.stripe.com/...) */
+  BE: 'https://buy.stripe.com/7sYeVffbB1Da2P53XiabK04'    /* lien de paiement Stripe : livraison en Belgique (https://buy.stripe.com/...) */
 };
 
 (function(){
