@@ -558,7 +558,8 @@ html.commandes-ouvertes .offre .of-book{display:flex}
 .offre .of-price b{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:1.7rem;line-height:1;letter-spacing:.03em;color:#ffe9b0;text-shadow:0 1px 3px rgba(20,8,36,.9),0 0 16px rgba(241,213,138,.35)}
 .offre .of-price span{font-family:var(--f-label);font-weight:600;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#d9c9f2}
 .offre .of-stock{margin:0;font-family:var(--f-label);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#f1d58a}
-@media(max-width:560px){.offre .of-mp{grid-row:1}.offre .of-cta{grid-column:1 / -1;margin-top:4px}}
+@media(max-width:560px){.offre{grid-template-columns:46px minmax(0,1fr);gap:14px}.offre .of-mp{width:46px;grid-row:1}.offre .of-cta{grid-column:1 / -1;margin-top:4px}}
+@media(min-width:421px) and (max-width:560px){.offre{grid-template-columns:41px minmax(0,1fr)}.offre .of-mp{width:41px}}
 @media(min-width:561px){.offre{grid-template-columns:88px minmax(0,1fr)}.offre .of-mp{width:88px}}
 </style>
 <style>
