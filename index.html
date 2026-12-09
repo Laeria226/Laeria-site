@@ -2332,6 +2332,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     + '<p class="cv-eb">Commander</p><p class="cv-h" id="cmd-h">Laëria, Le Nouveau Monde</p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>'
     + '<div class="cmd-top"><img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800"><div>'
     + '<p class="cmd-prix">19,90&nbsp;€</p>'
+    + '<p class="cmd-stock" data-stock hidden style="margin:6px 0 0;font-family:var(--f-label,Cinzel,serif);font-size:.62rem;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:#f1d58a"></p>'
     + '</div></div>'
     + '<div class="cmd-offre"><span class="t">Offre de lancement</span>'
     + '<b>Dédicace offerte</b> aux 50 premiers acheteurs <span class="c" data-of-ded></span><br>'
@@ -2369,6 +2370,12 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       ded.textContent = rd>0 ? rd+(rd>1?' restantes':' restante')+' sur '+MAXD : 'Toutes offertes';
       mp.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur '+MAXM : 'Tous offerts';
       ded.classList.toggle('out',rd===0); mp.classList.toggle('out',rm===0);
+      var tot=+j.exemplaires_total||0, rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
+      [].forEach.call(document.querySelectorAll('[data-stock]'),function(e){
+        if(rest<0||!tot){ e.hidden=true; return; }
+        e.textContent = rest>1 ? 'Il reste '+rest+' exemplaires sur '+tot : (rest===1 ? 'Dernier exemplaire' : 'Épuisé');
+        e.hidden=false;
+      });
       [].forEach.call(document.querySelectorAll('[data-of-ded]'),function(e){ e.textContent='('+(rd>0?rd+(rd>1?' restantes':' restante'):'toutes offertes')+')'; });
       [].forEach.call(document.querySelectorAll('[data-of-mp]'),function(e){ e.textContent='('+(rm>0?rm+(rm>1?' restants':' restant'):'tous offerts')+')'; });
     }).catch(function(){});
