@@ -1208,6 +1208,11 @@ background:linear-gradient(0deg,rgba(11,8,21,0) 0%,rgba(11,8,21,.18) 25%,rgba(11
 @media(max-width:700px){.ciel .orn.emb{width:50vw;opacity:.95}}
 /* numéros de chapitre toujours lisibles devant les branches */
 .roman{-webkit-text-stroke:1.4px #ffe6b0!important;opacity:1!important;filter:drop-shadow(0 0 5px rgba(18,8,36,.95)) drop-shadow(0 0 14px rgba(18,8,36,.7)) drop-shadow(0 0 10px rgba(255,214,130,.4))!important}
+/* commandes ouvertes : plus de bloc « Préviens-moi », on resserre l'espace entre la carte de l'offre et « Derrière le Voile », avec un fondu plus long et plus doux */
+.vault.vault-open{padding-top:clamp(60px,6vw,90px);background:linear-gradient(180deg,rgba(12,9,20,0) 0,rgba(12,9,20,.2) 35px,rgba(12,9,20,.5) 90px,rgba(12,9,20,.8) 150px,rgba(12,9,20,.95) 200px,#0c0914 240px)!important}
+@media(max-width:700px){.vault.vault-open{padding-top:150px!important}}
+.vault.vault-open::before{background:linear-gradient(180deg,#f3c076 0,#f3c076 20px,rgba(243,192,118,.82) 70px,rgba(243,192,118,.5) 120px,rgba(243,192,118,.2) 170px,rgba(243,192,118,0) 220px),linear-gradient(180deg,rgba(12,9,20,.5),rgba(12,9,20,.8)),var(--sol,none) center/cover no-repeat!important}
+@media(max-width:700px){.vault.vault-open::before{background:linear-gradient(180deg,#f3c076 0,#f3c076 15px,rgba(243,192,118,.8) 55px,rgba(243,192,118,.48) 95px,rgba(243,192,118,.18) 135px,rgba(243,192,118,0) 175px),linear-gradient(180deg,rgba(12,9,20,.5),rgba(12,9,20,.8)),var(--sol,none) center/cover no-repeat!important}}
 /* fondu doux du bas de la section « Derrière le voile » vers le pied de page */
 .vault::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(300px,40vw);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(12,9,20,0),#0c0914)}
 /* plus de reflet balayant les illustrations */
@@ -2420,7 +2425,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
    et à chaque clic sur « Inscris-toi ». Inscription envoyée au formulaire Brevo « Inscription laeria.com »
    (liste contact@laeria.com), puis redirection vers /merci/. */
 (function(){
-  if(window.LAERIA_COMMANDES_OUVERTES){ ['cv-back'].forEach(function(id){ var x=document.getElementById(id); if(x) x.remove(); }); var pv=document.querySelector('.prevenir'); if(pv) pv.remove(); return; }
+  if(window.LAERIA_COMMANDES_OUVERTES){ ['cv-back'].forEach(function(id){ var x=document.getElementById(id); if(x) x.remove(); }); var pv=document.querySelector('.prevenir'); if(pv) pv.remove(); var vt=document.querySelector('.vault'); if(vt) vt.classList.add('vault-open'); return; }
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   var back=document.getElementById('cv-back'); if(!back) return;
