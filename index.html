@@ -2175,9 +2175,15 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
         if(d&&swapState===0){
           if(calm||willBeside()){swapState=2;}
           else{swapState=1;snd.classList.add('swap');
-            setTimeout(function(){swapState=2;snd.classList.add('nomove');layout();void snd.offsetWidth;
-              snd.classList.remove('nomove');snd.classList.add('fadein');snd.classList.remove('swap');
-              setTimeout(function(){snd.classList.remove('fadein');},1200);},340);
+            /* il reste invisible jusqu'à ce que le menu ait fini de se mettre en place, puis réapparaît directement à sa place définitive */
+            var t0=performance.now(),onAt=0;
+            (function wait(){var now=performance.now(),el=now-t0;
+              if(!onAt&&menu&&menu.classList.contains('on'))onAt=now;
+              if(el>=340&&((onAt&&now-onAt>=560)||el>=3200)){
+                swapState=2;snd.classList.add('nomove');layout();void snd.offsetWidth;
+                snd.classList.remove('nomove');snd.classList.add('fadein');snd.classList.remove('swap');
+                setTimeout(function(){snd.classList.remove('fadein');},1200);return;}
+              setTimeout(wait,80);})();
             return;}}
         if(swapState===1)return;
         snd.classList.toggle('dock',d);
