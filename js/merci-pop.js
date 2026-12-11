@@ -15,7 +15,7 @@ function setup(h){
   document.getElementById('merci-eb').textContent=cmd?'Commande confirmée':'Inscription confirmée';
   document.getElementById('merci-h').textContent=cmd?'Merci pour ta commande':'Merci de ton inscription';
   document.getElementById('merci-txt').innerHTML=cmd
-   ? '<p class="cv-p">Ton exemplaire de <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> sera expédié très prochainement. Un reçu t’a été envoyé par e-mail.</p>'
+   ? '<p class="cv-p">Ton exemplaire de <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> sera expédié rapidement après ton paiement. Un reçu t’a été envoyé par e-mail.</p>'
     +'<div class="cv-st" role="status"><b>Livraison Mondial Relay</b>Si tu as indiqué ton point relais, le colis y sera envoyé. Sinon, Mondial Relay t’enverra un e-mail pour le choisir&nbsp;: clique sur «&nbsp;Compléter mes coordonnées&nbsp;».<small>Pense à vérifier tes courriers indésirables. Une question&nbsp;? <a href="mailto:contact@laeria.com">contact@laeria.com</a></small></div>'
     +'<div class="mc-act"><button type="button" class="mc-dl mc-close"><span aria-hidden="true">✦</span> Revenir au site</button></div>'
    : '<p class="cv-p">Ton inscription est bien enregistrée.</p>'
