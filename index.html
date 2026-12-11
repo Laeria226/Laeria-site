@@ -162,13 +162,14 @@ footer{padding-bottom:110px}
 .iskip{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:6;font-family:var(--f-label);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--parch-dim);background:none;border:0;padding:8px 6px;cursor:pointer;transition:opacity .4s,color .2s}
 .iskip:hover{color:var(--gold)}
 .iskip.off{opacity:0;pointer-events:none}
-.isnd{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px;z-index:6;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-label);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--parch-dim);background:none;border:0;padding:8px 6px;cursor:pointer;transition:opacity .4s,color .2s}
+.isnd{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:16px;z-index:45;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-label);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--parch-dim);background:none;border:0;padding:8px 6px;cursor:pointer;transition:opacity .4s,color .2s,top .5s,bottom .5s}
 .isnd:hover,.isnd[aria-pressed="true"]{color:var(--gold)}
 .isnd-i{font-size:1rem;letter-spacing:0;line-height:1}
 .isnd[aria-pressed="false"] .isnd-i{animation:isndp 2.6s ease-in-out infinite}
 @keyframes isndp{0%,100%{opacity:.55}50%{opacity:1;text-shadow:0 0 10px rgba(253,226,140,.85)}}
 .isnd[aria-pressed="true"] .isnd-t::after{content:" activé"}
-.isnd.off{opacity:0;pointer-events:none}
+.isnd.dock .isnd-t::after{content:none!important}
+.isnd.dock{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);padding:9px 14px;border-radius:999px;background:rgba(14,10,22,.72);border:1px solid rgba(220,180,90,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .ihero{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:90px 20px 70px;pointer-events:none}
 .ihero.show{pointer-events:auto}
 .ihero .nav{position:absolute;top:0;left:0;right:0;display:none}
@@ -503,7 +504,7 @@ footer p{color:var(--parch-dim);font-style:italic;margin-top:.4rem}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   #motes,.amb{display:none}
-  .intro{height:auto}.istage{position:relative;height:auto;min-height:100vh}.ivig,.ilight,.iflood,.irays,.icue,.iskip,.isnd,.iglow,.itit{display:none}.icam{transform:none!important}.icam::after{content:"";position:absolute;inset:0;background:rgba(12,9,20,.64)}.iworld{opacity:1}
+  .intro{height:auto}.istage{position:relative;height:auto;min-height:100vh}.ivig,.ilight,.iflood,.irays,.icue,.iskip,.iglow,.itit{display:none}.icam{transform:none!important}.icam::after{content:"";position:absolute;inset:0;background:rgba(12,9,20,.64)}.iworld{opacity:1}
   .ihero{position:relative;min-height:100vh}.ihero .nav,.ihero .hero-in>*{opacity:1;transform:none}
 }
 
@@ -638,7 +639,6 @@ html body a.floatbuy:hover{background:rgba(24,16,40,.75)!important;color:#fff3c4
 /* téléphone : pas de menu sur l'écran d'accueil (le menu flottant prend le relais après le voile) ; « Passer l'ouverture » descend sous la barre de Safari */
 .ihero .nav{display:none!important}
 .iskip{top:calc(106px + env(safe-area-inset-top,0px))!important}
-.isnd{top:calc(106px + env(safe-area-inset-top,0px))!important}
 }}
 @keyframes istageSuit{from{transform:translateY(0)}to{transform:translateY(calc(340vh - var(--ih,100lvh) + 90px))}}
 }}
@@ -1394,6 +1394,8 @@ html body .hero-buy::before{display:none!important}
 <script src="/js/barres-ios.js?v=2" defer></script>
 </head>
 <body>
+<button type="button" class="isnd" id="isnd" aria-pressed="false" aria-label="Activer la musique"><span class="isnd-i" aria-hidden="true">♪</span><span class="isnd-t">Son</span></button>
+    <audio id="itheme" src="audio/laeria-theme.mp3" preload="none" playsinline></audio>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="star" viewBox="0 0 100 100"><path d="M50 0 L57 37 L85 15 L63 43 L100 50 L63 57 L85 85 L57 63 L50 100 L43 63 L15 85 L37 57 L0 50 L37 43 L15 15 L43 37 Z" fill="currentColor"/></symbol>
@@ -1440,8 +1442,6 @@ window.LAERIA_VAULT=(function(){
     <p class="itit" aria-label="Laëria"><span class="l" aria-hidden="true" style="--d:0.00s">L</span><span class="l" aria-hidden="true" style="--d:0.42s">a</span><span class="l" aria-hidden="true" style="--d:0.84s">ë</span><span class="l" aria-hidden="true" style="--d:1.26s">r</span><span class="l" aria-hidden="true" style="--d:1.68s">i</span><span class="l" aria-hidden="true" style="--d:2.10s">a</span></p>
     <canvas id="motes" aria-hidden="true"></canvas>
     <button type="button" class="iskip">Passer l’ouverture</button>
-    <button type="button" class="isnd" id="isnd" aria-pressed="false" aria-label="Activer la musique d’ouverture"><span class="isnd-i" aria-hidden="true">♪</span><span class="isnd-t">Son</span></button>
-    <audio id="itheme" src="audio/laeria-theme-debut.mp3" preload="none" playsinline></audio>
     <div class="icue"><i class="spk" style="left:-14px;top:-10px;animation-delay:0s"></i><i class="spk" style="right:-12px;top:-16px;animation-delay:.9s"></i><i class="spk" style="left:48%;bottom:-18px;animation-delay:1.7s"></i><span class="icue-t" aria-label="Faites défiler pour entrer dans le Voile">Faites défiler pour entrer dans le Voile</span></div>
     <div class="ihero">
     <header class="nav">
@@ -2079,29 +2079,26 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     }
     skip.addEventListener('click',function(){window.scrollTo({top:intro.offsetTop+irange(),behavior:'auto'});});
 
-    /* ---------- Musique d'ouverture : le tout début du thème, déclenchée par un toucher sur « Son » ---------- */
+    /* ---------- Musique : le thème complet, lancé au toucher du bouton « Son », qui reste ensuite en bas à gauche ---------- */
     (function(){
       var snd=document.getElementById('isnd'),au=document.getElementById('itheme');
       if(!snd||!au)return;
-      var VOL=.7,fadeRaf=0,on=false;
+      var VOL=.7,fadeRaf=0,on=false,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
       function ramp(to,ms,end){cancelAnimationFrame(fadeRaf);var from=au.volume,t0=performance.now();
         (function step(now){var k=Math.min(1,(now-t0)/ms);try{au.volume=Math.max(0,Math.min(1,from+(to-from)*k));}catch(e){}
           if(k<1)fadeRaf=requestAnimationFrame(step);else if(end)end();})(t0);}
-      function setUi(v){on=v;snd.setAttribute('aria-pressed',v?'true':'false');snd.setAttribute('aria-label',v?'Couper la musique d’ouverture':'Activer la musique d’ouverture');}
+      function setUi(v){on=v;snd.setAttribute('aria-pressed',v?'true':'false');snd.setAttribute('aria-label',v?'Couper la musique':'Activer la musique');}
       function stop(ms){if(!on&&au.paused)return;setUi(false);ramp(0,ms||900,function(){au.pause();});}
-      function start(){try{au.currentTime=0;au.volume=0;}catch(e){}
+      function start(){try{if(au.ended||(au.duration&&au.currentTime>au.duration-3))au.currentTime=0;au.volume=0;}catch(e){}
         var pr=au.play();
         var go=function(){setUi(true);ramp(VOL,1600);};
         if(pr&&pr.then)pr.then(go).catch(function(){setUi(false);});else go();}
       snd.addEventListener('click',function(e){e.stopPropagation();if(on)stop(700);else start();});
       au.addEventListener('ended',function(){setUi(false);});
-      /* le son s'éteint quand le voile est passé ou que l'onglet est caché */
-      var lastDone=false;
-      function check(){var d=stage.classList.contains('done');snd.classList.toggle('off',d);if(d&&!lastDone)stop(1200);lastDone=d;}
+      /* pendant l'ouverture le bouton est en haut ; une fois le voile passé, il se range en bas à gauche */
+      function check(){snd.classList.toggle('dock',calm||stage.classList.contains('done'));}
       addEventListener('scroll',check,{passive:true});check();
       document.addEventListener('visibilitychange',function(){if(document.hidden)stop(300);});
-      /* le fichier est léger : on le prépare une fois la page chargée */
-      addEventListener('load',function(){setTimeout(function(){try{au.preload='auto';au.load();}catch(e){}},1500);});
     })();
   }
 
