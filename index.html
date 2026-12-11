@@ -162,13 +162,16 @@ footer{padding-bottom:110px}
 .iskip{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:6;font-family:var(--f-label);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--parch-dim);background:none;border:0;padding:8px 6px;cursor:pointer;transition:opacity .4s,color .2s}
 .iskip:hover{color:var(--gold)}
 .iskip.off{opacity:0;pointer-events:none}
-.isnd{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:16px;z-index:45;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-label);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--parch-dim);background:none;border:0;padding:8px 6px;cursor:pointer;transition:opacity .4s,color .2s,top .5s,bottom .5s}
-.isnd:hover,.isnd[aria-pressed="true"]{color:var(--gold)}
-.isnd-i{font-size:1rem;letter-spacing:0;line-height:1}
-.isnd[aria-pressed="false"] .isnd-i{animation:isndp 2.6s ease-in-out infinite}
-@keyframes isndp{0%,100%{opacity:.55}50%{opacity:1;text-shadow:0 0 10px rgba(253,226,140,.85)}}
-.isnd[aria-pressed="true"] .isnd-t::after{content:" activé"}
-.isnd.dock .isnd-t::after{content:none!important}
+.isnd{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:45;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;color:rgba(241,213,138,.78);background:rgba(20,14,34,.42);border:1px solid rgba(241,213,138,.38);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 0 14px rgba(241,213,138,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,background .25s,border-color .25s,box-shadow .25s,top .5s,bottom .5s,opacity .4s}
+.isnd:hover{color:#f6dd96;background:rgba(20,14,34,.6)}
+.isnd:focus-visible{outline:2px solid #f6dd96;outline-offset:3px}
+.isnd-bar{transition:opacity .25s}
+.isnd[aria-pressed="true"] .isnd-bar{opacity:0}
+.isnd[aria-pressed="true"]{color:#f6dd96;border-color:rgba(241,213,138,.75);box-shadow:0 0 18px rgba(241,213,138,.42)}
+.isnd[aria-pressed="false"]{animation:isndp 2.8s ease-in-out infinite}
+@keyframes isndp{0%,100%{box-shadow:0 0 10px rgba(241,213,138,.12)}50%{box-shadow:0 0 20px rgba(241,213,138,.45)}}
+.isnd.dock{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);left:16px;width:40px;height:40px;background:rgba(20,14,34,.5)}
+.isnd.dock[aria-pressed="false"]{animation:none;opacity:.78}
 .isnd.dock{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);padding:9px 14px;border-radius:999px;background:rgba(14,10,22,.72);border:1px solid rgba(220,180,90,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .ihero{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:90px 20px 70px;pointer-events:none}
 .ihero.show{pointer-events:auto}
@@ -1394,7 +1397,7 @@ html body .hero-buy::before{display:none!important}
 <script src="/js/barres-ios.js?v=2" defer></script>
 </head>
 <body>
-<button type="button" class="isnd" id="isnd" aria-pressed="false" aria-label="Activer la musique"><span class="isnd-i" aria-hidden="true">♪</span><span class="isnd-t">Son</span></button>
+<button type="button" class="isnd" id="isnd" aria-pressed="false" aria-label="Activer la musique" title="Musique"><svg class="isnd-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="isnd-note" d="M9 18V6.5l10-2V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.8" cy="18" rx="2.6" ry="2.1" fill="currentColor"/><ellipse cx="16.8" cy="16" rx="2.6" ry="2.1" fill="currentColor"/><line class="isnd-bar" x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <audio id="itheme" src="audio/laeria-theme.mp3" preload="none" playsinline></audio>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
