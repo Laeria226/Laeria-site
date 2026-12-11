@@ -184,6 +184,14 @@ footer{padding-bottom:110px}
 .isnd.inbar .isnd-svg{width:16px;height:16px}
 .isnd.inbar[aria-pressed="true"]{box-shadow:0 0 10px rgba(241,213,138,.3)}
 .snav li.snav-snd{display:flex;align-items:center;flex:none}
+/* ordinateur : rond séparé, à gauche de la barre flottante, centré sur sa hauteur */
+.isnd.dock.beside{width:44px;height:44px;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:color .25s,background .25s,border-color .25s,box-shadow .25s,opacity .4s}
+.isnd.dock.beside::after{inset:-4px}
+.isnd.dock.beside .isnd-svg{width:20px;height:20px}
+.isnd.dock.beside{background:rgba(10,7,20,.62);border:1px solid rgba(200,160,90,.22);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#f1d58a}
+.isnd.dock.beside:hover{color:#fff3c4;border-color:rgba(200,160,90,.45)}
+.isnd.dock.beside[aria-pressed="false"]{opacity:1}
+.isnd.dock.beside[aria-pressed="true"]{box-shadow:0 6px 24px rgba(0,0,0,.35),0 0 14px rgba(241,213,138,.3)}
 .ihero{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:90px 20px 70px;pointer-events:none}
 .ihero.show{pointer-events:auto}
 .ihero .nav{position:absolute;top:0;left:0;right:0;display:none}
@@ -2121,10 +2129,12 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       function layout(){
         var d=calm||stage.classList.contains('done');
         snd.classList.toggle('dock',d);
-        if(!d){toBody();snd.classList.remove('inbar');snd.style.left=snd.style.top='';return;}
+        if(!d){toBody();snd.classList.remove('inbar','beside');snd.style.left=snd.style.top='';return;}
         var on=!!(menu&&menu.classList.contains('on')),dot=!!(menu&&menu.classList.contains('dot')),wide=innerWidth>=681;
-        if(on&&!dot&&wide&&toBar()){snd.classList.add('inbar');snd.style.left=snd.style.top='';return;}
-        snd.classList.remove('inbar');toBody();
+        if(on&&!dot&&wide){var br=menu.getBoundingClientRect(),sz=44,bl=Math.round(br.left-sz-12);
+          if(bl>=6){snd.classList.remove('inbar');snd.classList.add('beside');toBody();
+            snd.style.left=bl+'px';snd.style.top=Math.round(br.top+(br.height-sz)/2)+'px';return;}}
+        snd.classList.remove('inbar','beside');toBody();
         var w=snd.offsetWidth||22,st=menu&&menu.querySelector('.snav-star');
         if(on&&st){var r=menu.getBoundingClientRect(),q=st.getBoundingClientRect();
           snd.style.left=Math.max(6,Math.round(q.left+q.width/2-w/2))+'px';snd.style.top=Math.round(r.bottom+6)+'px';}
