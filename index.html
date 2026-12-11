@@ -2124,23 +2124,32 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       function wire(){if(ctx||!AC)return;
         try{ctx=new AC();var src=ctx.createMediaElementSource(au);gain=ctx.createGain();gain.gain.value=0;src.connect(gain);gain.connect(ctx.destination);}
         catch(e){ctx=null;gain=null;}}
+      /* fondu : sur le gain Web Audio (part toujours de la valeur réelle du moment, sans saut), sinon sur le volume du lecteur */
       function ramp(to,ms,end){cancelAnimationFrame(fadeRaf);clearTimeout(endTimer);
         if(gain){var g=gain.gain,t=ctx.currentTime;
-          try{g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to,t+ms/1000);}catch(e){g.value=to;}
+          try{if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t);else{var v=g.value;g.cancelScheduledValues(t);g.setValueAtTime(v,t);}
+            g.linearRampToValueAtTime(to,t+ms/1000);}catch(e){try{g.value=to;}catch(e2){}}
           if(end)endTimer=setTimeout(end,ms);return;}
         var from=au.volume,t0=performance.now();
         (function step(now){var k=Math.min(1,(now-t0)/ms);try{au.volume=Math.max(0,Math.min(1,from+(to-from)*k));}catch(e){}
           if(k<1)fadeRaf=requestAnimationFrame(step);else if(end)end();})(t0);}
+      function setGain0(){try{if(gain){var g=gain.gain;g.cancelScheduledValues(0);g.value=0;}else au.volume=0;}catch(e){}}
       function setUi(v){on=v;snd.setAttribute('aria-pressed',v?'true':'false');snd.setAttribute('aria-label',v?'Couper la musique':'Activer la musique');}
-      function stop(ms){if(!on&&au.paused)return;setUi(false);ramp(0,ms||900,function(){au.pause();});}
-      function start(){wire();clearTimeout(endTimer);
-        try{if(au.ended||(au.duration&&au.currentTime>au.duration-3))au.currentTime=0;}catch(e){}
-        try{if(gain){au.volume=1;gain.gain.cancelScheduledValues(0);gain.gain.value=0;if(ctx.state==='suspended')ctx.resume();}else au.volume=0;}catch(e){}
-        var pr=au.play();
-        var go=function(){setUi(true);ramp(VOL,1600);};
-        if(pr&&pr.then)pr.then(go).catch(function(){setUi(false);});else go();}
+      /* « on » = ce que la personne a demandé, affiché tout de suite. « gen » périme les réponses tardives (chargement, fin de fondu) d'un appui précédent */
+      var gen=0;
+      function stop(ms){gen++;var my=gen;setUi(false);
+        if(au.paused){setGain0();clearTimeout(endTimer);return;}
+        ramp(0,ms||900,function(){if(my===gen&&!on){try{au.pause();}catch(e){}}});}
+      function start(){gen++;var my=gen;setUi(true);wire();clearTimeout(endTimer);
+        try{if(ctx&&ctx.state!=='running')ctx.resume();}catch(e){}
+        var wasPlaying=!au.paused;
+        if(!wasPlaying){try{if(au.ended||(au.duration&&au.currentTime>au.duration-3))au.currentTime=0;}catch(e){}
+          try{if(gain)au.volume=1;}catch(e){} setGain0();}
+        var go=function(){if(my!==gen)return;if(!on){try{au.pause();}catch(e){}return;}ramp(VOL,wasPlaying?900:1600);};
+        var pr;try{pr=au.play();}catch(e){pr=null;}
+        if(pr&&pr.then)pr.then(go).catch(function(){if(my===gen){setUi(false);setGain0();}});else go();}
       snd.addEventListener('click',function(e){e.stopPropagation();if(on)stop(700);else start();});
-      au.addEventListener('ended',function(){setUi(false);});
+      au.addEventListener('ended',function(){gen++;setUi(false);setGain0();});
       /* pendant l'ouverture : en haut à gauche. Ensuite : un petit rond, dans la barre sur ordinateur, sous l'étoile sur mobile */
       var menu=document.getElementById('snav'),li=null,follow=0;
       function toBody(){if(snd.parentNode!==document.body){document.body.insertBefore(snd,document.body.firstChild);}}
@@ -2203,7 +2212,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       addEventListener('resize',run);
       if(menu&&window.MutationObserver)new MutationObserver(run).observe(menu,{attributes:true,attributeFilter:['class']});
       addEventListener('scroll',check,{passive:true});layout();
-      document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(endTimer);setUi(false);try{au.pause();if(gain)gain.gain.value=0;}catch(e){}}});
+      document.addEventListener('visibilitychange',function(){if(document.hidden&&(on||!au.paused)){gen++;clearTimeout(endTimer);cancelAnimationFrame(fadeRaf);setUi(false);try{au.pause();}catch(e){}setGain0();}});
     })();
   }
 
