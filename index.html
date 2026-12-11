@@ -190,6 +190,15 @@ footer{padding-bottom:110px}
 .isnd.dock.beside .isnd-svg{width:20px;height:20px}
 .isnd.dock.beside{background:rgba(10,7,20,.62);border:1px solid rgba(200,160,90,.22);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#f1d58a}
 .isnd.dock.beside:hover{color:#fff3c4;border-color:rgba(200,160,90,.45)}
+/* ordinateur : le panier sort de la barre et devient un rond à droite, symétrique du bouton Son */
+.snav-cart-out{position:fixed;z-index:61;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:0;border-radius:50%;color:#f1d58a;background:rgba(10,7,20,.62);border:1px solid rgba(200,160,90,.22);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 6px 24px rgba(0,0,0,.35);text-decoration:none;opacity:0;visibility:hidden;transition:color .25s,border-color .25s,opacity .3s,visibility 0s .3s;-webkit-tap-highlight-color:transparent}
+.snav-cart-out.show{opacity:1;visibility:visible;transition:color .25s,border-color .25s,opacity .3s,visibility 0s}
+.snav-cart-out:hover{color:#fff3c4;border-color:rgba(200,160,90,.45)}
+.snav-cart-out:focus-visible{outline:2px solid #f6dd96;outline-offset:3px}
+.snav-cart-out::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+.snav-cart-out svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(241,213,138,.45))}
+.snav-cart-out circle{fill:currentColor;stroke:none}
+.snav li.cart-out-on{display:none!important}
 .isnd.dock.beside[aria-pressed="false"]{opacity:1}
 .isnd.dock.beside[aria-pressed="true"]{box-shadow:0 6px 24px rgba(0,0,0,.35),0 0 14px rgba(241,213,138,.3)}
 .ihero{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:90px 20px 70px;pointer-events:none}
@@ -2126,8 +2135,24 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
         if(snd.parentNode!==li)li.appendChild(snd);
         if(li.parentNode!==cart.parentNode.parentNode)cart.parentNode.parentNode.insertBefore(li,cart.parentNode);
         return true;}
+      /* panier : sur ordinateur, un rond à droite de la barre (symétrique du bouton Son) ; la barre garde son lien panier sinon */
+      var cartIn=menu&&menu.querySelector('.snav-cart'),cartOut=null;
+      function cartLayout(d){
+        if(!cartIn)return;
+        var o=!!(menu&&menu.classList.contains('on')),dt=!!(menu&&menu.classList.contains('dot')),show=false,br=null;
+        if(d&&o&&!dt&&innerWidth>=681){br=menu.getBoundingClientRect();show=(innerWidth-br.right)>=44+12+6;}
+        if(show&&!cartOut){cartOut=document.createElement('a');cartOut.className='snav-cart-out';cartOut.href='#commande';
+          cartOut.setAttribute('aria-label','Commander le livre');cartOut.title='Commander le livre';
+          cartOut.innerHTML=cartIn.innerHTML;
+          cartOut.addEventListener('click',function(e){e.preventDefault();cartIn.click();});
+          document.body.appendChild(cartOut);}
+        if(cartOut){
+          if(show){cartOut.style.left=Math.round(br.right+12)+'px';cartOut.style.top=Math.round(br.top+(br.height-44)/2)+'px';cartOut.classList.add('show');cartOut.tabIndex=0;}
+          else{cartOut.classList.remove('show');cartOut.tabIndex=-1;}}
+        if(cartIn.parentNode)cartIn.parentNode.classList.toggle('cart-out-on',show);}
       function layout(){
         var d=calm||stage.classList.contains('done');
+        cartLayout(d);
         snd.classList.toggle('dock',d);
         if(!d){toBody();snd.classList.remove('inbar','beside');snd.style.left=snd.style.top='';return;}
         var on=!!(menu&&menu.classList.contains('on')),dot=!!(menu&&menu.classList.contains('dot')),wide=innerWidth>=681;
