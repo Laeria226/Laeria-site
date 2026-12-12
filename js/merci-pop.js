@@ -18,6 +18,10 @@ function setup(h){
    ? '<p class="cv-p">Ton exemplaire de <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> sera expédié rapidement après ton paiement. Un reçu t’a été envoyé par e-mail.</p>'
     +'<div class="cv-st" role="status"><b>Livraison Mondial Relay</b>Si tu as indiqué ton point relais, le colis y sera envoyé. Sinon, Mondial Relay t’enverra un e-mail pour le choisir&nbsp;: clique sur «&nbsp;Compléter mes coordonnées&nbsp;».<small>Pense à vérifier tes courriers indésirables. Une question&nbsp;? <a href="mailto:contact@laeria.com">contact@laeria.com</a></small></div>'
     +'<div class="mc-act"><button type="button" class="mc-dl mc-close"><span aria-hidden="true">✦</span> Revenir au site</button></div>'
+   : window.LAERIA_COMMANDES_OUVERTES
+   ? '<p class="cv-p">Ton inscription est bien enregistrée&nbsp;: tu recevras les nouvelles de <span class="mot-laeria">Laëria</span>.</p>'
+    +'<div class="cv-st" role="status"><b>Le livre est disponible</b><em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> est disponible dès maintenant.</div>'
+    +'<div class="mc-act"><a class="mc-dl" href="/?commander=1"><span aria-hidden="true">✦</span> Commander le livre</a><button type="button" class="mc-ok mc-close">Revenir au site</button></div>'
    : '<p class="cv-p">Ton inscription est bien enregistrée.</p>'
     +'<div class="cv-st" role="status"><b>Je te préviens dès la sortie</b>Tu recevras un e-mail avec le lien pour commander <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em>.</div>'
     +'<p class="cv-p" style="margin-top:16px">En attendant, voici un petit carnet pour entrer dans les mondes de <span class="mot-laeria">Laëria</span>.</p>'
