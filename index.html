@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<script src="/js/ouverture.js?v=2"></script>
+<script src="/js/ouverture.js?v=3"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
@@ -632,7 +632,7 @@ html.commandes-ouvertes .offre .of-book{display:flex}
 .snav li a.snav-cart circle{fill:currentColor;stroke:none}
 .snav li a.snav-cart:hover{color:#fff3c4;background:rgba(241,213,138,.12);box-shadow:0 0 14px rgba(241,213,138,.45)}
 .snav li:has(.snav-cart){display:flex;align-items:center}
-/* bouton flottant Inscris-toi : translucide et arrondi comme le menu (ordinateur et mobile) */
+/* bouton flottant Commander : translucide et arrondi comme le menu (ordinateur et mobile) */
 html body a.floatbuy{padding:12px 20px!important;font-size:.7rem!important;letter-spacing:.14em!important;border-radius:999px!important;color:#f1d58a!important;background:rgba(10,7,20,.62)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(241,213,138,.5);box-shadow:0 0 14px rgba(241,213,138,.25),0 4px 16px rgba(0,0,0,.35)!important}
 html body a.floatbuy::before{inset:-4px;border-radius:999px}
 html body a.floatbuy::after{border-radius:999px}
@@ -685,15 +685,15 @@ html body a.floatbuy:hover{background:rgba(24,16,40,.75)!important;color:#fff3c4
 .mp-zoom img{max-height:92vh;max-width:90vw;width:auto;height:auto;border:1px solid rgba(212,174,98,.6);box-shadow:0 20px 70px rgba(0,0,0,.7)}
 </style>
 <style>
-.prevenir{margin:24px 0 0;max-width:540px;text-align:left;padding-top:22px;border-top:1px solid var(--line,rgba(212,174,98,.28))}
-.prevenir .pv-t{display:block;font-family:var(--f-label,"Cinzel",serif);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold,#d4ae62);margin:0 0 10px}
-.prevenir .pv-gift{margin:0 0 18px;font-size:1.02rem;line-height:1.55;color:var(--parch-dim,#b7aa8e)}
-.prevenir .pv-dl{display:inline-block;font-family:var(--f-label,"Cinzel",serif);font-weight:600;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:16px 26px;background:var(--gold,#d4ae62);color:var(--night,#110d1b);border:1px solid var(--gold,#d4ae62)}
-.prevenir .pv-dl:hover{background:var(--parch,#ece2c9);border-color:var(--parch,#ece2c9)}
+
+
+
+
+
 .order .note{margin-top:16px}
-.lock-off{cursor:not-allowed;pointer-events:none}
-.order .btn.lock-off{background:transparent!important;color:var(--gold,#d4ae62)!important;border:1px solid rgba(212,174,98,.5)!important;box-shadow:none!important;opacity:.85}
-@media(max-width:860px){.prevenir{margin-inline:auto;text-align:center}}
+
+
+
 </style>
 <style>
 .cv-back{position:fixed;inset:0;z-index:10000;background:rgba(8,6,14,.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
@@ -706,19 +706,18 @@ html body a.floatbuy:hover{background:rgba(24,16,40,.75)!important;color:#fff3c4
 .cv-h{font-family:"Cinzel",serif;font-weight:600;color:var(--gold,#d4ae62);font-size:1.55rem;margin:.35rem 0 .6rem;letter-spacing:.04em}
 .cv-p{color:var(--parch,#ece2c9);font-size:1.02rem;line-height:1.5}
 .cv-p b{color:var(--gold,#d4ae62);font-weight:600}
-.cv-f{margin-top:16px}
-.cv-row{display:flex;gap:8px}
-.cv-row input{flex:1;min-width:0;padding:12px;background:#110d1b;border:1px solid rgba(212,174,98,.35);color:var(--parch,#ece2c9);font:inherit}
-.cv-row button{padding:12px 16px;border:0;background:linear-gradient(180deg,#f0cf86,#d4ae62);color:#110d1b;font-family:"Cinzel",serif;font-weight:600;letter-spacing:.05em;cursor:pointer}
-.cv-leg{margin-top:10px;font-size:.8rem;line-height:1.4;color:#f6e6c4}.cv-leg a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.cv-ok{display:block;margin-top:8px;font-size:.85rem;color:var(--parch-dim,#b7aa8e)}
+
+
+
+
+
+
 .cv-embed{margin-top:14px;min-height:60px}
-.pv-embed{min-height:60px}
+
 .cv-msg{margin-top:10px;color:var(--gold,#d4ae62);min-height:1em}
 .cv-dl{display:inline-block;margin-top:8px;padding:11px 16px;background:linear-gradient(180deg,#f0cf86,#d4ae62);color:#110d1b;text-decoration:none;font-family:"Cinzel",serif;font-weight:600}
-.gift-trigger{animation:giftglow 2.6s ease-in-out infinite}
-@keyframes giftglow{0%,100%{box-shadow:0 10px 34px rgba(0,0,0,.6),0 0 18px rgba(212,174,98,.35)}50%{box-shadow:0 10px 34px rgba(0,0,0,.6),0 0 38px rgba(212,174,98,.85)}}
-@media(max-width:600px){.cv-box{grid-template-columns:1fr;gap:14px;padding:22px 18px;max-height:92vh;overflow:auto}.cv-box img{width:120px;margin:0 auto}.cv-h{font-size:1.3rem}.cv-row{flex-direction:column}}
+
+@media(max-width:600px){.cv-box{grid-template-columns:1fr;gap:14px;padding:22px 18px;max-height:92vh;overflow:auto}.cv-box img{width:120px;margin:0 auto}.cv-h{font-size:1.3rem}}
 </style>
 <style>
 /* Titre d'accueil : Laëria en Laeria Titre Regular, lettres étincelantes (comme l'ouverture) */
@@ -825,9 +824,9 @@ h2,h3{background:linear-gradient(100deg,transparent 38%,#fff7d8 50%,transparent 
 @keyframes ornstar{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.18)}}
 .ornament svg{filter:drop-shadow(0 0 6px rgba(255,220,150,.8))}
 .laeria-mot .l,.syl b .l,.brand .l,footer .t .l{display:inline-block;color:#fff3c4;animation:itt 3.4s ease-in-out infinite;animation-delay:var(--d)}
-.btn.buy,.navbuy,.pv-dl,.gift-trigger,.btn.solid{position:relative;overflow:hidden}
-.btn.buy::after,.navbuy::after,.pv-dl::after,.gift-trigger::after,.btn.solid::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,250,225,.8) 50%,transparent 65%);background-size:260% 100%;animation:ishine 3.6s linear infinite;mix-blend-mode:soft-light;pointer-events:none}
-.btn.lock-off::after,.btn[disabled]::after{display:none!important}
+.btn.buy,.navbuy,.btn.solid{position:relative;overflow:hidden}
+.btn.buy::after,.navbuy::after,.btn.solid::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,250,225,.8) 50%,transparent 65%);background-size:260% 100%;animation:ishine 3.6s linear infinite;mix-blend-mode:soft-light;pointer-events:none}
+.btn[disabled]::after{display:none!important}
 .brand{filter:drop-shadow(0 0 6px rgba(241,213,138,.45))}
 .nav{background:linear-gradient(180deg,rgba(24,15,46,.78),rgba(24,15,46,0))!important;border-bottom:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
@@ -941,7 +940,7 @@ main .back-hook{color:#ffe7ae!important;text-shadow:0 1px 2px rgba(16,7,30,.9),0
 .book-body::before{inset:-8% -26% -12% -26%!important;background:radial-gradient(closest-side,rgba(44,20,42,.88) 0%,rgba(44,20,42,.74) 62%,transparent 100%)!important}
 .book .btn[disabled],.book .btn.off,.book [aria-disabled="true"],.book .soon{color:#ffe2a0!important;border-color:rgba(255,226,160,.7)!important}
 
-.book .lock-off{opacity:1!important;color:#ffe9b8!important;border-color:rgba(255,230,170,.75)!important;background:rgba(40,18,40,.5)!important}
+
 
 .cn-in::before{inset:-8% -26%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%)}
 
@@ -973,21 +972,21 @@ main{background:#0c0914}
 
 
 /* Réserver : dans la lueur dorée au sommet des racines */
-.vault-cta{position:absolute;left:50%;top:clamp(70px,9vw,130px);transform:translateX(-50%);width:min(620px,88vw);text-align:center;z-index:2}
-.vault-cta .prevenir{margin:0 auto;max-width:none;border-top:0;padding-top:0;text-align:center}
-.vault-cta .pv-t{color:#4a2a10!important;font-weight:700;text-shadow:0 0 18px rgba(255,236,190,.9)!important;letter-spacing:.26em}
-.vault-cta .pv-gift{color:#3a2210!important;font-size:1.12rem;text-shadow:0 0 16px rgba(255,236,190,.85)!important}
-.vault-cta .pv-gift b{color:#2a1608}
-.vault-cta .pv-dl{background:rgba(14,9,26,.92)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#f1d58a!important;border:1px solid rgba(241,213,138,.55)!important;border-radius:999px!important;padding:14px 26px!important;font-size:.76rem!important;letter-spacing:.16em!important;box-shadow:0 0 16px rgba(241,213,138,.28),0 6px 20px rgba(0,0,0,.35)!important}
-.vault-cta .pv-dl:hover{background:rgba(30,20,48,.95)!important;color:#fff3c4!important}
-.vault-cta .pv-dl::before{inset:-4px!important;border-radius:999px!important}
-.vault-cta .pv-dl::after{border-radius:999px}
+
+
+
+
+
+
+
+
+
 .vault::before{-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(180deg,#f3c076 0,#f3c076 80px,rgba(243,192,118,.9) 200px,rgba(243,192,118,.42) 340px,rgba(243,192,118,.1) 460px,rgba(243,192,118,0) 560px),linear-gradient(180deg,rgba(12,9,20,.5),rgba(12,9,20,.8)),var(--sol,none) center/cover no-repeat!important}
-@media(max-width:700px){.vault-cta{top:60px}}
+
 
 .vault .vorn{display:none!important}
 
-/* Pop-up « Inscris-toi » : même ciel que le site */
+/* Fenêtres (commande, remerciement) : même ciel que le site */
 .cv-back{background:radial-gradient(ellipse at 50% 40%,rgba(58,36,92,.72),rgba(14,8,26,.9));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cv-box{background:
  radial-gradient(ellipse 70% 40% at 20% 0%,rgba(180,130,245,.38),transparent 70%),
@@ -1003,9 +1002,9 @@ main{background:#0c0914}
 .cv-h{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3.4vw,2.2rem);letter-spacing:.04em;background:linear-gradient(100deg,#ffe9b0,#fff6d8 40%,#f0c870 70%,#ffe9b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(20,8,36,.7))}
 .cv-p{color:#fbf1da;text-shadow:0 1px 3px rgba(20,8,36,.85),0 0 14px rgba(20,8,36,.6)}
 .cv-p b{color:#ffe08f}
-.cv-row input{background:rgba(24,12,40,.72);border:1px solid rgba(255,226,160,.5);color:#fbf1da}
-.cv-row button,.cv-dl{background:linear-gradient(180deg,#f7dc96,#d9ae5c);color:#2a1608;box-shadow:0 8px 24px rgba(40,18,10,.4),0 0 20px rgba(255,214,140,.4)}
-.cv-ok{color:#f6e6c4;text-shadow:0 1px 3px rgba(20,8,36,.85)}
+
+.cv-dl{background:linear-gradient(180deg,#f7dc96,#d9ae5c);color:#2a1608;box-shadow:0 8px 24px rgba(40,18,10,.4),0 0 20px rgba(255,214,140,.4)}
+
 .cv-msg{color:#ffe08f}
 
 .cv-box{box-sizing:border-box}.cv-box>*{min-width:0}
@@ -1083,9 +1082,7 @@ h2,h3{filter:drop-shadow(0 1px 3px rgba(16,7,30,.85)) drop-shadow(0 0 7px rgba(2
 @media(max-width:700px){.carnet .cn-in{margin-top:34px!important}}
 /* le mot Laëria du résumé en titre fin */
 .mot-laeria{font-family:"Laeria Titre Fin","Laeria Titre",Georgia,serif!important;font-size:1.2em;-webkit-text-stroke:.085em #5a2f05!important;paint-order:stroke fill;letter-spacing:.07em}
-/* « Bientôt disponible » : effet translucide doré d'origine */
-.order .btn.lock-off,.book .order .btn.lock-off{background:transparent!important;color:var(--gold,#d4ae62)!important;border:1px solid rgba(212,174,98,.5)!important;box-shadow:none!important;opacity:.85!important}
-.lock-off.btn::after,a.lock-off::after{display:none!important}
+/* compteurs de l'offre de lancement */
 .offre .of-c{color:var(--gold,#d4ae62)}
 .offre .of-c.out{color:var(--parch-dim,#b7aa8e)}
 /* espacement : moins de vide entre le bouton du livre et la réservation */
@@ -1108,8 +1105,8 @@ animation:istw 4.6s ease-in-out infinite}
 .plate.sealed[data-seal] .seal-cover{padding-bottom:13%!important;gap:6px!important}.plate.sealed[data-seal] .seal-cover>.seal-tag{top:calc(14% - 40px)!important}}
 /* paysage discret en fond de la section Livre : bords fondus */
 html body .ciel .vallee{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%),linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%),linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
-.order .btn.lock-off,.offre .of-c{-webkit-text-stroke:.8px #b87a1a;paint-order:stroke fill}
-.book .order .btn.lock-off{color:#fff1c9!important}
+.offre .of-c{-webkit-text-stroke:.8px #b87a1a;paint-order:stroke fill}
+
 .offre .of-c:not(.out){color:#fff1c9}
 .laeria h2.laeria-mot .l,.laeria h2.laeria-mot.sweep .l,.laeria-mot.sweep .l{-webkit-text-stroke:.012em #d9962c!important}
 /* contour plus foncé du titre d'ouverture (avant le voile) */
@@ -1128,52 +1125,52 @@ footer .t .lt-mot .l,.lt-mot .l,.titre-livre .lt-mot .l{-webkit-text-stroke:.02e
 .syl b .l,.brand .l,.brand.sweep>.l,.brand .sweep>.l{-webkit-text-stroke:.016em #8c5514!important;paint-order:stroke fill}
 .laeria-mot.sweep,.syl b.sweep,.brand.sweep,.lt-mot.sweep,footer .t .lt-mot.sweep{filter:drop-shadow(0 0 1.5px rgba(255,214,130,.6)) drop-shadow(0 0 6px rgba(240,170,70,.25))!important}
 .cv-h{-webkit-text-stroke:.012em #8c5514;paint-order:stroke fill}
-/* ---------- Fenêtre « Inscris-toi » : nuit translucide, liseré doré, comme le menu ---------- */
-#cv-back,#cmd-back,#merci-back{background:rgba(7,5,15,.76)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ---------- Fenêtres : nuit translucide, liseré doré, comme le menu ---------- */
+#cmd-back,#merci-back{background:rgba(7,5,15,.76)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #cmd-back .cv-box{padding:34px 38px 28px;border-radius:24px;
  background:radial-gradient(ellipse 70% 55% at 22% 0%,rgba(150,110,220,.28),transparent 70%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(212,174,98,.16),transparent 70%),linear-gradient(180deg,rgba(30,20,54,.94),rgba(13,9,24,.96));
  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(241,213,138,.42);box-shadow:0 30px 90px rgba(4,2,12,.7),0 0 24px rgba(241,213,138,.1),inset 0 1px 0 rgba(255,240,200,.08)}
-#cv-back .cv-box,#merci-back .cv-box{grid-template-columns:190px minmax(0,1fr);gap:34px;max-width:740px;padding:34px 40px 30px 34px;border-radius:24px;overflow:visible;
+#merci-back .cv-box{grid-template-columns:190px minmax(0,1fr);gap:34px;max-width:740px;padding:34px 40px 30px 34px;border-radius:24px;overflow:visible;
  background:radial-gradient(ellipse 70% 55% at 22% 0%,rgba(150,110,220,.28),transparent 70%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(212,174,98,.16),transparent 70%),linear-gradient(180deg,rgba(30,20,54,.94),rgba(13,9,24,.96));
  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(241,213,138,.42);box-shadow:0 30px 90px rgba(4,2,12,.7),0 0 24px rgba(241,213,138,.1),inset 0 1px 0 rgba(255,240,200,.08)}
-#cv-back .cv-box::before,#cmd-back .cv-box::before,#merci-back .cv-box::before{display:none}
-#cv-back .cv-box img,#merci-back .cv-box img{border-radius:6px;transform:rotate(-2.5deg);border:1px solid rgba(255,226,160,.45);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 40px rgba(241,213,138,.22)}
-#cv-back .cv-x,#cmd-back .cv-x,#merci-back .cv-x{top:14px;right:14px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:50%;border:1px solid rgba(241,213,138,.4);background:rgba(10,7,20,.5);color:#f1d58a;text-shadow:none;transition:background .25s,color .25s}
-#cv-back .cv-x:hover,#cmd-back .cv-x:hover,#merci-back .cv-x:hover{background:rgba(241,213,138,.14);color:#fff3c4}
-#cv-back .cv-eb,#cmd-back .cv-eb,#merci-back .cv-eb{font-family:var(--f-label,"Cinzel",serif);font-size:.66rem;letter-spacing:.32em;color:#c9b4f0;text-shadow:none}
-#cv-back .cv-h,#merci-back .cv-h{margin:.4rem 0 .2rem;font-size:clamp(1.9rem,3.6vw,2.4rem)}
-#cv-back .cv-orn,#cmd-back .cv-orn,#merci-back .cv-orn{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;margin:.5rem 0 1rem;max-width:260px;color:#f1d58a}
-#cv-back .cv-orn i,#cmd-back .cv-orn i,#merci-back .cv-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(241,213,138,.7))}
-#cv-back .cv-orn i:last-child,#cmd-back .cv-orn i:last-child,#merci-back .cv-orn i:last-child{background:linear-gradient(90deg,rgba(241,213,138,.7),transparent)}
-#cv-back .cv-orn .star,#cmd-back .cv-orn .star,#merci-back .cv-orn .star{width:12px;height:12px;filter:drop-shadow(0 0 4px rgba(241,213,138,.6))}
-#cv-back .cv-p,#merci-back .cv-p{font-size:1.04rem;line-height:1.55;color:#efe4cc;text-shadow:none}
-#cv-back .cv-f,#merci-back .cv-f{margin-top:20px}
-#cv-back .cv-row,#merci-back .cv-row{display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(8,5,16,.55);border:1px solid rgba(241,213,138,.38);box-shadow:inset 0 1px 6px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s}
-#cv-back .cv-row:focus-within,#merci-back .cv-row:focus-within{border-color:rgba(241,213,138,.8);box-shadow:inset 0 1px 6px rgba(0,0,0,.35),0 0 0 3px rgba(241,213,138,.14),0 0 22px rgba(241,213,138,.2)}
-#cv-back .cv-field,#merci-back .cv-field{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding-left:14px}
-#cv-back .cv-mail,#merci-back .cv-mail{flex:none;width:18px;height:18px;fill:none;stroke:#d9bd7a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-#cv-back .cv-row input,#merci-back .cv-row input{flex:1;min-width:0;padding:12px 4px;background:transparent!important;border:0!important;outline:0;color:#fbf1da;font-family:var(--f-body,inherit);font-size:1.02rem;box-shadow:none}
-#cv-back .cv-row input:focus,#cv-back .cv-row input:focus-visible,#merci-back .cv-row input:focus,#merci-back .cv-row input:focus-visible{outline:0!important;box-shadow:none!important;background:transparent!important}
-#cv-back .cv-row input:-webkit-autofill,#merci-back .cv-row input:-webkit-autofill{-webkit-text-fill-color:#fbf1da;-webkit-box-shadow:0 0 0 40px #120c20 inset!important;caret-color:#fbf1da}
-#cv-back .cv-row input::placeholder,#merci-back .cv-row input::placeholder{color:rgba(239,228,204,.5);font-style:italic}
-#cv-back .cv-row button,#merci-back .cv-row button{flex:none;padding:13px 22px;border-radius:999px;border:0;background:linear-gradient(180deg,#f7dc96,#d6a957)!important;color:#241406!important;font-family:var(--f-label,"Cinzel",serif);font-weight:600;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35)!important;transition:filter .25s,box-shadow .25s}
-#cv-back .cv-row button:hover,#merci-back .cv-row button:hover{filter:brightness(1.06);box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 26px rgba(241,213,138,.55)!important}
-#cv-back .cv-leg,#merci-back .cv-leg{margin-top:14px;font-size:.78rem;line-height:1.5;color:rgba(239,228,204,.72);text-shadow:none}
-#cv-back .cv-leg a,#merci-back .cv-leg a{color:#e6c886}
-#cv-back .cv-ok,#merci-back .cv-ok{margin-top:6px;font-size:.78rem;color:rgba(239,228,204,.55);text-shadow:none}
+#cmd-back .cv-box::before,#merci-back .cv-box::before{display:none}
+#merci-back .cv-box img{border-radius:6px;transform:rotate(-2.5deg);border:1px solid rgba(255,226,160,.45);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 40px rgba(241,213,138,.22)}
+#cmd-back .cv-x,#merci-back .cv-x{top:14px;right:14px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:50%;border:1px solid rgba(241,213,138,.4);background:rgba(10,7,20,.5);color:#f1d58a;text-shadow:none;transition:background .25s,color .25s}
+#cmd-back .cv-x:hover,#merci-back .cv-x:hover{background:rgba(241,213,138,.14);color:#fff3c4}
+#cmd-back .cv-eb,#merci-back .cv-eb{font-family:var(--f-label,"Cinzel",serif);font-size:.66rem;letter-spacing:.32em;color:#c9b4f0;text-shadow:none}
+#merci-back .cv-h{margin:.4rem 0 .2rem;font-size:clamp(1.9rem,3.6vw,2.4rem)}
+#cmd-back .cv-orn,#merci-back .cv-orn{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;margin:.5rem 0 1rem;max-width:260px;color:#f1d58a}
+#cmd-back .cv-orn i,#merci-back .cv-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(241,213,138,.7))}
+#cmd-back .cv-orn i:last-child,#merci-back .cv-orn i:last-child{background:linear-gradient(90deg,rgba(241,213,138,.7),transparent)}
+#cmd-back .cv-orn .star,#merci-back .cv-orn .star{width:12px;height:12px;filter:drop-shadow(0 0 4px rgba(241,213,138,.6))}
+#merci-back .cv-p{font-size:1.04rem;line-height:1.55;color:#efe4cc;text-shadow:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @media(max-width:600px){
-#cv-back,#merci-back{padding:14px}
-#cv-back .cv-box,#merci-back .cv-box{grid-template-columns:minmax(0,1fr)!important;gap:0;padding:26px 20px 22px;border-radius:22px;text-align:center;max-height:92vh;overflow:auto}
-#cv-back .cv-box img,#merci-back .cv-box img{width:104px;margin:0 auto 16px}
-#cv-back .cv-orn,#merci-back .cv-orn{margin:.45rem auto .9rem;max-width:200px}
-#cv-back .cv-p,#merci-back .cv-p{font-size:.98rem}
-#cv-back .cv-row,#merci-back .cv-row{flex-direction:column;align-items:stretch;gap:10px;padding:0;border:0;background:none;box-shadow:none}
-#cv-back .cv-row:focus-within,#merci-back .cv-row:focus-within{box-shadow:none}
-#cv-back .cv-field,#merci-back .cv-field{padding:0 16px;border-radius:999px;background:rgba(8,5,16,.55);border:1px solid rgba(241,213,138,.38);box-shadow:inset 0 1px 6px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s}
-#cv-back .cv-field:focus-within,#merci-back .cv-field:focus-within{border-color:rgba(241,213,138,.8);box-shadow:inset 0 1px 6px rgba(0,0,0,.35),0 0 0 3px rgba(241,213,138,.14)}
-#cv-back .cv-row input,#merci-back .cv-row input{padding:14px 2px;font-size:16px}
-#cv-back .cv-row button,#merci-back .cv-row button{padding:15px 20px}
-#cv-back .cv-leg,#cv-back .cv-ok,#merci-back .cv-leg,#merci-back .cv-ok{text-align:center}
+#merci-back{padding:14px}
+#merci-back .cv-box{grid-template-columns:minmax(0,1fr)!important;gap:0;padding:26px 20px 22px;border-radius:22px;text-align:center;max-height:92vh;overflow:auto}
+#merci-back .cv-box img{width:104px;margin:0 auto 16px}
+#merci-back .cv-orn{margin:.45rem auto .9rem;max-width:200px}
+#merci-back .cv-p{font-size:.98rem}
+
+
+
+
+
+
+
 }
 
 /* emblème un peu plus petit */
@@ -1194,8 +1191,8 @@ footer .t .lt-mot .l,.lt-mot .l,.titre-livre .lt-mot .l{-webkit-text-stroke:.02e
 html body .order .offre{border-radius:18px;border:1px solid rgba(241,213,138,.34);background:rgba(8,5,16,.42);box-shadow:inset 0 1px 6px rgba(0,0,0,.3)}
 html body .order .offre .of-mp{border-radius:4px}
 html body .order .btn.buy{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border-radius:999px!important;padding:14px 30px!important;font-family:var(--f-label);font-weight:600;font-size:.76rem!important;letter-spacing:.16em!important;text-transform:uppercase;-webkit-text-stroke:0!important;text-shadow:none!important}
-html body .order .btn.buy.lock-off{background:rgba(10,7,20,.62)!important;color:#f1d58a!important;border:1px solid rgba(241,213,138,.55)!important;box-shadow:0 8px 22px rgba(0,0,0,.3)!important;opacity:1!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html body .order .btn.buy:not(.lock-off){background:linear-gradient(180deg,#f7dc96,#d6a957)!important;color:#241406!important;border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35)!important}
+
+html body .order .btn.buy.order-trigger{background:linear-gradient(180deg,#f7dc96,#d6a957)!important;color:#241406!important;border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35)!important}
 /* tablette en une colonne (iPad portrait) : en-têtes et blocs centrés comme sur mobile */
 @media(max-width:860px){.cast-head{justify-items:center;text-align:center;margin-inline:auto}.book-body>.eyebrow,.book-body>h2{text-align:center}#secrets .gate{justify-items:center;text-align:center;margin-inline:auto}html body .order{text-align:center}html body .order .offre{text-align:left}}
 @media(max-width:800px){.panel .wrap>.body{margin-inline:auto;width:100%;max-width:36rem}}
@@ -1251,7 +1248,7 @@ background:linear-gradient(0deg,rgba(11,8,21,0) 0%,rgba(11,8,21,.18) 25%,rgba(11
 @media(max-width:700px){.ciel .orn.emb{width:50vw;opacity:.95}}
 /* numéros de chapitre toujours lisibles devant les branches */
 .roman{-webkit-text-stroke:1.4px #ffe6b0!important;opacity:1!important;filter:drop-shadow(0 0 5px rgba(18,8,36,.95)) drop-shadow(0 0 14px rgba(18,8,36,.7)) drop-shadow(0 0 10px rgba(255,214,130,.4))!important}
-/* commandes ouvertes : plus de bloc « Préviens-moi », on resserre l'espace entre la carte de l'offre et « Derrière le Voile », avec un fondu plus long et plus doux */
+/* on resserre l'espace entre la carte de l'offre et « Derrière le Voile », avec un fondu plus long et plus doux */
 .vault.vault-open{padding-top:clamp(60px,6vw,90px);background:linear-gradient(180deg,rgba(12,9,20,0) 0,rgba(12,9,20,.2) 35px,rgba(12,9,20,.5) 90px,rgba(12,9,20,.8) 150px,rgba(12,9,20,.95) 200px,#0c0914 240px)!important}
 @media(max-width:700px){.vault.vault-open{padding-top:150px!important}}
 .vault.vault-open::before{background:linear-gradient(180deg,#f3c076 0,#f3c076 20px,rgba(243,192,118,.82) 70px,rgba(243,192,118,.5) 120px,rgba(243,192,118,.2) 170px,rgba(243,192,118,0) 220px),linear-gradient(180deg,rgba(12,9,20,.5),rgba(12,9,20,.8)),var(--sol,none) center/cover no-repeat!important}
@@ -1363,13 +1360,13 @@ html body .itit.sweep::after{filter:blur(8px)!important;opacity:.55}
 /* « Réserver » : une fois sur deux le trait doré fait le tour du cadre, une fois sur deux une brève vibration (cycle de 15 s) */
 @keyframes cadreOr2{0%{--ang:0deg;opacity:0}2.5%{opacity:1}16%{--ang:360deg;opacity:1}19%{--ang:360deg;opacity:0}100%{--ang:360deg;opacity:0}}
 @keyframes cadreVibre2{0%,50%,57.2%,100%{translate:0 0;rotate:0deg}50.8%{translate:-2.5px 0;rotate:-.6deg}51.6%{translate:2.5px 0;rotate:.6deg}52.4%{translate:-2.5px 0;rotate:-.5deg}53.2%{translate:2px 0;rotate:.5deg}54%{translate:-1.5px 0;rotate:-.3deg}54.8%{translate:1.5px 0;rotate:.3deg}55.6%{translate:-.8px 0;rotate:-.15deg}56.4%{translate:.8px 0;rotate:.1deg}57.2%{translate:0 0;rotate:0deg}}
-html body .gift-trigger{animation:cadreVibre2 15s ease-in-out infinite!important;box-shadow:0 10px 34px rgba(0,0,0,.6),0 0 18px rgba(212,174,98,.35)}
-html body .gift-trigger::before{animation:cadreOr2 15s ease-in-out infinite!important}
+
+
 html body .floatbuy{animation:cadreVibre2 15s ease-in-out 2.5s infinite!important}
 html body .floatbuy::before{animation:cadreOr2 15s ease-in-out 2.5s infinite!important}
 html body .navbuy{animation:cadreVibre2 15s ease-in-out 5s infinite!important}
 html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!important}
-@media(prefers-reduced-motion:reduce){html body .gift-trigger,html body .floatbuy,html body .navbuy,html body .gift-trigger::before,html body .floatbuy::before,html body .navbuy::before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html body .floatbuy,html body .navbuy,html body .floatbuy::before,html body .navbuy::before{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.cnb>.dust,.wax>.gleam.idle,.cnb>.cnglow{animation:none}}
 </style>
 <style>.itit .titsand{position:absolute;left:-6%;width:112%;top:-130%;height:230%;pointer-events:none;z-index:1}</style>
@@ -1400,7 +1397,7 @@ html body .navbuy::before{animation:cadreOr2 15s ease-in-out 5s infinite!importa
 .hb-spec{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:.98rem;line-height:1.35;color:#efe4cc}
 .hb-spec li{position:relative;padding-left:15px}.hb-spec li::before{content:"✦";position:absolute;left:0;top:.18em;font-size:.6em;color:#e6c886}
 .hb-cta{display:grid;justify-items:center;gap:7px}
-.hb-soon{font-family:var(--f-label);font-weight:600;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:#d9c9f2;white-space:nowrap}
+
 .hero-buy{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:14px 26px;border-radius:999px;font-family:var(--f-label);font-weight:600;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#241406!important;text-shadow:none!important;background:linear-gradient(180deg,#f7dc96,#d6a957);box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 22px rgba(241,213,138,.4);transition:filter .2s,box-shadow .2s,transform .2s}
 html body .hero-buy{animation:none!important;position:relative;overflow:hidden!important}
 html body .hero-buy::after{border-radius:999px}
@@ -1414,14 +1411,14 @@ html body .hero-buy::before{display:none!important}
  .hb-price b{font-size:1.6rem}.hb-price span{font-size:.56rem;letter-spacing:.16em}
  .hb-spec{font-size:.9rem;gap:4px}.hb-spec li:nth-child(4){display:none}
  .hb-cta{grid-column:1/-1;grid-template-columns:1fr;justify-items:stretch;gap:10px;padding-top:4px}
- .hb-soon{font-size:.6rem;letter-spacing:.24em;text-align:center}
+ 
  .hero-buy{padding:13px 18px;font-size:.72rem}
  .hero-in .down{margin-top:2rem}
 }
 @media(max-width:680px) and (max-height:760px){.hero-in .hook{display:none}}
 @media(min-width:681px) and (max-height:820px){.hero-in .hook{display:none}.hbook{margin-top:1.1rem}.hb-spec li:nth-child(3){display:none}}
 @media(min-width:681px) and (min-height:821px){.hbook{--hw:92px}.hb-kind{font-size:.84rem}}
-@media(max-width:680px) and (max-height:620px){.hero-in .tag,.hero-in .eyebrow,.hero-in .author{display:none}.hb-spec li:nth-child(3){display:none}.hb-soon{display:none}.hbook{margin-top:1.2rem;padding:12px 14px 12px 8px;gap:8px 10px}.hero-in .down{margin-top:1rem}.hero-in h1{margin-top:.4rem}}
+@media(max-width:680px) and (max-height:620px){.hero-in .tag,.hero-in .eyebrow,.hero-in .author{display:none}.hb-spec li:nth-child(3){display:none}.hbook{margin-top:1.2rem;padding:12px 14px 12px 8px;gap:8px 10px}.hero-in .down{margin-top:1rem}.hero-in h1{margin-top:.4rem}}
 @media(max-height:560px){.hbook{display:none}}
 @media(prefers-reduced-motion:reduce){.hb-sway{animation:none}.hb-bk{transition:none}}
 </style>
@@ -1489,7 +1486,7 @@ window.LAERIA_VAULT=(function(){
           <li><a href="#personnages">Personnages</a></li>
           <li><a href="#extrait">Extrait</a></li>
           <li><a href="#livre">Le livre</a></li>
-          <li><a class="navbuy gift-trigger" href="#carnet-offert">✦ Inscris-toi</a></li>
+          <li><a class="navbuy order-trigger" href="#commander" role="button">Commander · 19,90&nbsp;€</a></li>
           <li><a class="sec" href="#secrets">Secrets</a></li>
         </ul>
       </div>
@@ -1515,8 +1512,7 @@ window.LAERIA_VAULT=(function(){
             <ul class="hb-spec"><li>Grand format 16&nbsp;×&nbsp;24&nbsp;cm</li><li>226 pages, 15 illustrations</li><li>Une carte en double page</li><li>Couverture souple soft touch</li></ul>
           </div>
           <div class="hb-cta">
-            <span class="hb-soon">Bientôt disponible</span>
-            <a class="hero-buy gift-trigger" href="#carnet-offert">✦ Inscris-toi</a>
+            <a class="hero-buy order-trigger" href="#commander" role="button">Commander · 19,90&nbsp;€</a>
           </div>
         </div>
         <a class="down" href="#laeria">Entrer</a>
@@ -1913,8 +1909,8 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
           <img class="of-mp" id="of-mp-img" src="img/marque-page-v3.jpg" alt="Marque-page Laëria offert aux 10 premiers acheteurs" width="120" height="476" loading="lazy">
           <div class="of-txt">
             <p class="of-t">Offre de lancement</p>
-            <p class="of-l"><b>Dédicace offerte</b> aux 50 premiers acheteurs<br><span class="of-c" id="of-ded">Bientôt disponible</span></p>
-            <p class="of-l"><b>Marque-page offert</b> aux 10 premiers acheteurs<br><span class="of-c" id="of-mp">Bientôt disponible</span></p>
+            <p class="of-l"><b>Dédicace offerte</b> aux 50 premiers acheteurs<br><span class="of-c" id="of-ded">&nbsp;</span></p>
+            <p class="of-l"><b>Marque-page offert</b> aux 10 premiers acheteurs<br><span class="of-c" id="of-mp">&nbsp;</span></p>
           </div>
           <div class="of-cta">
             <div class="of-book">
@@ -1924,7 +1920,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
                 <p class="of-stock" data-stock hidden></p>
               </div>
             </div>
-            <a class="btn solid buy lock-off" aria-disabled="true" role="link">Bientôt disponible</a>
+            <a class="btn solid buy order-trigger" href="#commander" role="button">Commander le livre · 19,90&nbsp;€</a>
           </div>
         </div>
       </div>
@@ -1932,12 +1928,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
   </div>
 </section>
 
-<section class="vault" id="secrets">
-  <div class="vault-cta"><div class="prevenir">
-          <p class="pv-t">Préviens-moi à l’ouverture des commandes</p>
-          <p class="pv-gift">Je te préviens dès que le livre est disponible.</p>
-          <a class="pv-dl gift-trigger" href="#carnet-offert">✦ Inscris-toi</a>
-        </div></div>
+<section class="vault vault-open" id="secrets">
   <div class="wrap">
     <div class="gate">
       <p class="eyebrow">Alerte spoil · Réservé aux lecteurs</p>
@@ -1969,7 +1960,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
   </div>
 </footer>
 
-<a class="floatbuy gift-trigger hide" href="#carnet-offert">✦ Inscris-toi</a>
+<a class="floatbuy order-trigger hide" href="#commander" role="button">Commander · 19,90&nbsp;€</a>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Illustration agrandie">
   <div class="lb-bar"><span class="lb-hint"></span><button type="button" class="lb-x" id="lbx" aria-label="Fermer">×</button></div>
@@ -2472,30 +2463,16 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 </script>
 <script>
 /* ============================================================================
-   OUVERTURE DES COMMANDES (mode d'emploi)
-   Pré-lancement : tout reste verrouillé (« Bientôt disponible » / « Inscris-toi »).
-   L'interrupteur et les deux liens Stripe sont dans /js/ouverture.js (un seul
-   endroit pour tout le site) : c'est là qu'on ouvre, voir son mode d'emploi.
-   Alors « Inscris-toi » devient « Commander » : un pop-up demande « France » ou « Belgique »
-   et envoie vers le lien de paiement correspondant. Si les deux liens sont vides, le site
-   reste verrouillé quoi qu'il arrive.
+   COMMANDES : les boutons « Commander » (classe order-trigger) ouvrent la fenêtre
+   « Où te livrer ? » (France ou Belgique), qui mène au lien de paiement Stripe.
+   Les deux liens Stripe sont dans /js/ouverture.js.
    ============================================================================ */
 (function(){
   var L = window.LAERIA_LIENS_STRIPE || {};
   var pays = [['FR','France','4,60','24,50'],['BE','Belgique','3,80','23,70']].filter(function(p){ return /^https:\/\/buy\.stripe\.com\//.test(L[p[0]]||''); });
   if(!window.LAERIA_COMMANDES_OUVERTES || !pays.length){ window.LAERIA_COMMANDES_OUVERTES = false; return; }
 
-  /* 1) boutons : « Inscris-toi » / « Bientôt disponible » deviennent « Commander » */
-  document.querySelectorAll('.order .note').forEach(function(n){ n.hidden = false; });
-  document.querySelectorAll('.hb-soon').forEach(function(n){ n.hidden = true; });
-  [].slice.call(document.querySelectorAll('.navbuy,.floatbuy,.order .buy,.hero-buy')).forEach(function(a){
-    a.classList.remove('lock-off','gift-trigger'); a.classList.add('order-trigger');
-    a.removeAttribute('aria-disabled'); a.setAttribute('role','button'); a.setAttribute('href','#commander');
-    a.removeAttribute('target');
-    a.innerHTML = a.classList.contains('buy') ? 'Commander le livre · 19,90&nbsp;€' : 'Commander · 19,90&nbsp;€';
-  });
-
-  /* 2) pop-up de choix du pays */
+  /* fenêtre de choix du pays */
   var st = document.createElement('style');
   st.textContent = '#cmd-back .cv-box.cmd-box{grid-template-columns:minmax(0,1fr)!important;max-width:580px;gap:0;max-height:92vh;overflow:auto;text-align:center;scrollbar-width:thin;scrollbar-color:rgba(241,213,138,.35) transparent}#cmd-back .cv-h{margin:.4rem 0 .2rem;font-size:clamp(1.7rem,3.4vw,2.2rem)}#cmd-back .cv-orn{margin:.5rem auto 1.1rem;max-width:240px}.cmd-top{display:grid;grid-template-columns:112px auto;justify-content:center;gap:24px;align-items:center;margin:0 0 18px;text-align:left}.cmd-top img{width:112px;height:auto;border-radius:6px;transform:rotate(-2.5deg);border:1px solid rgba(255,226,160,.45);box-shadow:0 14px 32px rgba(0,0,0,.6),0 0 30px rgba(241,213,138,.2)}.cmd-prix{font-family:var(--f-label,"Cinzel",serif);font-weight:600;font-size:1.6rem;margin:0;letter-spacing:.04em;background:linear-gradient(100deg,#ffe9b0,#fff6d8 45%,#e2b35c);-webkit-background-clip:text;background-clip:text;color:transparent}.cmd-fiche{list-style:none;margin:.45rem 0 0;padding:0;font-size:.97rem;line-height:1.55;color:#efe4cc}.cmd-fiche li::before{content:"\\2726";color:#e6c886;margin-right:.55em;font-size:.7em;vertical-align:.12em}.cmd-offre{margin:0 0 20px;padding:14px 18px;border-radius:18px;border:1px solid rgba(241,213,138,.32);background:rgba(8,5,16,.45);box-shadow:inset 0 1px 6px rgba(0,0,0,.3);font-size:.96rem;line-height:1.55;color:#efe4cc}.cmd-offre b{color:#fbe7b4;font-weight:600}.cmd-offre .t{display:block;font-family:var(--f-label,"Cinzel",serif);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:#c9b4f0;margin-bottom:6px}.cmd-offre .c{color:#e6c886;font-style:italic}.cmd-q{font-family:var(--f-label,"Cinzel",serif);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:#f1d58a;margin:0}.cmd-pays{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}#cmd-back .cmd-pays a{flex:1 1 200px;min-width:160px;margin:0;padding:12px 22px 13px;border-radius:999px;border:0;text-align:center;text-decoration:none;background:linear-gradient(180deg,#f7dc96,#d6a957);color:#241406;font-family:var(--f-label,"Cinzel",serif);font-weight:600;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35);transition:filter .25s,box-shadow .25s}#cmd-back .cmd-pays a small{display:block;margin-top:2px;font-family:var(--f-body,"EB Garamond",serif);font-weight:500;letter-spacing:0;text-transform:none;font-size:.86rem;line-height:1.3;color:#4a2c0c}#cmd-back .cmd-pays a:hover,#cmd-back .cmd-pays a:focus-visible{filter:brightness(1.06);box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 26px rgba(241,213,138,.55);outline:0}.cmd-note{margin:16px 0 0;font-size:.8rem;line-height:1.5;color:rgba(239,228,204,.72)}.cmd-note a{color:#e6c886}@media(max-width:600px){#cmd-back{padding:12px}#cmd-back .cv-box.cmd-box{padding:22px 18px 18px;border-radius:22px}#cmd-back .cv-x{top:10px;right:10px;width:32px;height:32px}#cmd-back .cv-h{font-size:1.32rem;letter-spacing:.01em;margin-top:.3rem;padding:0 22px}#cmd-back .cv-orn{margin:.35rem auto .8rem;max-width:180px}.cmd-top{grid-template-columns:78px auto;gap:18px;margin-bottom:14px}.cmd-top img{width:70px}.cmd-prix{font-size:1.25rem}.cmd-fiche{font-size:.84rem;line-height:1.42;margin-top:.25rem}.cmd-fiche li{padding-left:1.1em;text-indent:-1.1em}.cmd-offre{padding:10px 12px;margin-bottom:14px;font-size:.86rem;line-height:1.45;border-radius:16px}.cmd-offre .t{font-size:.58rem;margin-bottom:4px}.cmd-q{font-size:.64rem}.cmd-pays{gap:8px;margin-top:9px}#cmd-back .cmd-pays a{flex-basis:100%;padding:9px 18px 10px;font-size:.78rem}#cmd-back .cmd-pays a small{font-size:.8rem}.cmd-note{margin-top:11px;font-size:.74rem}}';
   document.head.appendChild(st);
@@ -2568,48 +2545,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 })();
 </script>
 
-<div class="cv-back" id="cv-back" role="dialog" aria-modal="true" aria-label="Inscris-toi"><div class="cv-box"><button class="cv-x" aria-label="Fermer">×</button>
-<img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
-<div class="cv-body"><p class="cv-eb">Bientôt disponible</p><p class="cv-h">Inscris-toi</p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
-<p class="cv-p">Je te préviens dès que <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> est disponible, avec le lien pour le commander.</p>
-<form class="cv-f" method="POST" action="https://0634ca15.sibforms.com/serve/MUIFAIyBk4PqDRlL-VlWxYHRHrsA4jrj6HnW62S9Eb5woUTaNFXgcdmddwttdB6nk6f3RJ6MKTrG_jwmAJ3e7EarXscx4nHsH_LAllhiunXW2m9Q_rwYMoAODcse_S-MfBBkYg6NtKY_sG80Yno39J15iC0ysZ7SatbtzRaljXLF1j_lc4DbPotcbDTbFQ_XreAPnrtr41EMx9MCVw==" accept-charset="utf-8"><div class="cv-row"><label class="cv-field"><svg class="cv-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.2 12 13l8.2-5.8"/></svg><input type="email" name="EMAIL" required autocomplete="email" placeholder="Ton adresse e-mail" aria-label="Ton adresse e-mail"></label><button type="submit"><span aria-hidden="true">✦</span> Inscris-toi</button></div><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple"></form><p class="cv-leg">En t’inscrivant, tu acceptes de recevoir des e-mails sur Laëria. Désinscription possible à tout moment. <a href="/conditions-de-vente/#donnees">Données personnelles</a></p><p class="cv-ok">Déjà inscrit, ou une autre adresse&nbsp;? Tu peux la saisir de nouveau ici, à tout moment.</p></div></div></div>
-<script>
-/* Pop-up « Inscris-toi » : s'ouvre une fois par visite (après 15 s ou à mi-page),
-   et à chaque clic sur « Inscris-toi ». Inscription envoyée au formulaire Brevo « Inscription laeria.com »
-   (liste contact@laeria.com), puis redirection vers /merci/. */
-(function(){
-  if(window.LAERIA_COMMANDES_OUVERTES){ ['cv-back'].forEach(function(id){ var x=document.getElementById(id); if(x) x.remove(); }); var pv=document.querySelector('.prevenir'); if(pv) pv.remove(); var vt=document.querySelector('.vault'); if(vt) vt.classList.add('vault-open'); return; }
-  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-  var back=document.getElementById('cv-back'); if(!back) return;
-  var opened=false, closedAt=0;
-  function open(){ var ci=back.querySelector('img[data-src]'); if(ci){ ci.src=ci.getAttribute('data-src'); ci.removeAttribute('data-src'); } back.classList.add('on'); opened=true; var i=back.querySelector('input[type=email]'); if(i) setTimeout(function(){ i.focus({preventScroll:true}); },350); }
-  function close(){ back.classList.remove('on'); closedAt=Date.now(); }
-  back.querySelector('.cv-x').addEventListener('click',close);
-  back.addEventListener('click',function(e){ if(e.target===back) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.gift-trigger,a[href="#carnet-offert"]'); if(t){ e.preventDefault(); open(); } });
-  /* Ouverture automatique : 20 s après le passage du Voile, puis une 2e fois (si pas inscrit)
-     en arrivant à la section du livre, au moins 40 s après la fermeture. Au plus 2 fois par visite. */
-  function sget(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
-  function sset(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
-  function whenReady(cb){ cb(); }
-  if((window.LAERIA_HASH||location.hash)==='#carnet-offert'){ whenReady(open); }
-  if(get('cv_inscrit')) return;
-  var shows=parseInt(sget('cv_shows')||'0',10), firstTimer=null;
-  function autoOpen(){ if(get('cv_inscrit')||back.classList.contains('on')||shows>=2) return; shows++; sset('cv_shows',String(shows)); whenReady(open); }
-  var intro=document.querySelector('.intro');
-  function passed(){ if(!intro) return true; var end=intro.offsetTop+intro.offsetHeight-innerHeight*1.05; return window.scrollY>=end; }
-  function check(){
-    if(shows===0 && !firstTimer && passed()){ firstTimer=setTimeout(autoOpen,20000); }
-    if(shows===1 && closedAt && Date.now()-closedAt>40000){
-      var livre=document.getElementById('livre');
-      if(livre && livre.getBoundingClientRect().top<innerHeight*0.6) autoOpen();
-    }
-  }
-  window.addEventListener('scroll',check,{passive:true}); check();
-})();
-</script>
+
 
 
 
@@ -2996,8 +2932,8 @@ setTimeout(go,260)});</script>
   if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(fit)}).observe(bx);
 })();
 </script>
-<!-- Pop-up de remerciement (après l'inscription : /#merci ; après la commande : /#merci-commande).
-     Les pages /merci/ et /merci-commande/ y renvoient ; elles restent lisibles sans JavaScript. -->
+<!-- Pop-up de remerciement après la commande (/#merci-commande).
+     La page /merci-commande/ y renvoie ; elle reste lisible sans JavaScript. -->
 <style>
 #merci-back .cv-box{animation:none}
 #merci-back.on .cv-box{animation:merciIn 1.1s cubic-bezier(.16,1,.3,1) both}
@@ -3032,6 +2968,6 @@ setTimeout(go,260)});</script>
 <img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
 <div class="cv-body"><p class="cv-eb" id="merci-eb"></p><p class="cv-h" id="merci-h"></p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
 <div id="merci-txt"></div></div></div></div>
-<script src="/js/merci-pop.js?v=3"></script>
+<script src="/js/merci-pop.js?v=4"></script>
 </body>
 </html>
