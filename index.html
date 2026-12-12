@@ -2127,11 +2127,17 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       /* fondu : sur le gain Web Audio (part toujours de la valeur réelle du moment, sans saut), sinon sur le volume du lecteur */
       function ramp(to,ms,end){cancelAnimationFrame(fadeRaf);clearTimeout(endTimer);
         if(gain){var g=gain.gain,t=ctx.currentTime;
-          try{if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t);else{var v=g.value;g.cancelScheduledValues(t);g.setValueAtTime(v,t);}
-            g.linearRampToValueAtTime(to,t+ms/1000);}catch(e){try{g.value=to;}catch(e2){}}
+          var v0=g.value;
+          try{g.cancelScheduledValues(t);g.setValueAtTime(v0,t);
+            if(to>v0){/* montée : courbe douce (lente au début, comme l'oreille l'attend), au lieu d'une ligne droite qui paraît brusque */
+              var n=64,c=new Float32Array(n);for(var i=0;i<n;i++){var k=i/(n-1);c[i]=v0+(to-v0)*k*k*(3-2*k)*(0.35+0.65*k);}c[n-1]=to;
+              g.setValueCurveAtTime(c,t+0.01,ms/1000);}
+            else{/* descente : courbe régulière à l'oreille (le volume baisse au même rythme du début à la fin), sans « trou » brusque à la fin */
+              var m=64,d=new Float32Array(m);for(var j=0;j<m;j++){var q=j/(m-1);d[j]=to+(v0-to)*Math.pow(1-q,2.2);}d[m-1]=to;
+              g.setValueCurveAtTime(d,t+0.01,ms/1000);}}catch(e){try{g.cancelScheduledValues(0);g.value=v0;g.linearRampToValueAtTime(to,ctx.currentTime+ms/1000);}catch(e2){try{g.value=to;}catch(e3){}}}
           if(end)endTimer=setTimeout(end,ms);return;}
         var from=au.volume,t0=performance.now();
-        (function step(now){var k=Math.min(1,(now-t0)/ms);try{au.volume=Math.max(0,Math.min(1,from+(to-from)*k));}catch(e){}
+        (function step(now){var k=Math.min(1,(now-t0)/ms),e2=to>from?k*k*(3-2*k)*(0.35+0.65*k):1-Math.pow(1-k,2.2);try{au.volume=Math.max(0,Math.min(1,from+(to-from)*e2));}catch(e){}
           if(k<1)fadeRaf=requestAnimationFrame(step);else if(end)end();})(t0);}
       function setGain0(){try{if(gain){var g=gain.gain;g.cancelScheduledValues(0);g.value=0;}else au.volume=0;}catch(e){}}
       function setUi(v){on=v;snd.setAttribute('aria-pressed',v?'true':'false');snd.setAttribute('aria-label',v?'Couper la musique':'Activer la musique');}
@@ -2146,10 +2152,10 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
         var wasPlaying=!au.paused;
         if(!wasPlaying){try{if(au.ended||(au.duration&&au.currentTime>au.duration-3))au.currentTime=0;}catch(e){}
           try{if(gain)au.volume=1;}catch(e){} setGain0();}
-        var go=function(){if(my!==gen)return;if(!on){try{au.pause();}catch(e){}return;}ramp(VOL,wasPlaying?900:1600);};
+        var go=function(){if(my!==gen)return;if(!on){try{au.pause();}catch(e){}return;}ramp(VOL,wasPlaying?1800:2600);};
         var pr;try{pr=au.play();}catch(e){pr=null;}
         if(pr&&pr.then)pr.then(go).catch(function(){if(my===gen){setUi(false);setGain0();}});else go();}
-      snd.addEventListener('click',function(e){e.stopPropagation();if(on)stop(700);else start();});
+      snd.addEventListener('click',function(e){e.stopPropagation();if(on)stop(1300);else start();});
       au.addEventListener('ended',function(){gen++;setUi(false);setGain0();});
       /* pendant l'ouverture : en haut à gauche. Ensuite : un petit rond, dans la barre sur ordinateur, sous l'étoile sur mobile */
       var menu=document.getElementById('snav'),li=null,follow=0;
