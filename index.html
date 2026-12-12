@@ -223,7 +223,7 @@ footer{padding-bottom:110px}
 .hero-in .hook{font-style:italic;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.4;color:var(--gold);margin-top:1.8rem;max-width:26em}
 .hero-in .down{margin-top:2.2rem;font-family:var(--f-label);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--parch-dim);text-decoration:none;display:grid;justify-items:center;gap:8px}
 .hero-in .down::after{content:"";width:1px;height:30px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
-@media(max-width:680px){.hero-in .eyebrow{letter-spacing:.2em;font-size:.68rem}.ihero{padding:70px 16px 40px}.hero-in .hook{margin-top:1.3rem}}
+@media(max-width:680px){.hero-in .eyebrow{letter-spacing:.2em;font-size:.68rem}.ihero{padding:70px 16px 40px}.ihero>.hero-in{top:30px}.hero-in .hook{margin-top:1.3rem}}
 @media(max-height:620px){.hero-in .hook{display:none}}
 
 .bg-art{position:absolute;inset:-14% -6%;z-index:-2;background-position:center;background-size:cover;opacity:.42}
@@ -2139,7 +2139,8 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       var gen=0;
       function stop(ms){gen++;var my=gen;setUi(false);
         if(au.paused){setGain0();clearTimeout(endTimer);return;}
-        ramp(0,ms||900,function(){if(my===gen&&!on){try{au.pause();}catch(e){}}});}
+        /* la musique continue quelques secondes en silence avant la vraie pause : un rallumage rapide reprend sans couper le lecteur (évite l'effet « avance rapide » de Safari) */
+        ramp(0,ms||900,function(){endTimer=setTimeout(function(){if(my===gen&&!on){try{au.pause();}catch(e){}}},8000);});}
       function start(){gen++;var my=gen;setUi(true);wire();clearTimeout(endTimer);
         try{if(ctx&&ctx.state!=='running')ctx.resume();}catch(e){}
         var wasPlaying=!au.paused;
