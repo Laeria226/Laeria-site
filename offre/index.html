@@ -37,13 +37,13 @@ h1{margin:.5rem 0 .2rem;font-family:"Laeria Titre","Cinzel Decorative",serif;fon
 .px .pl{display:block;font-family:"EB Garamond",serif;font-weight:500;font-size:1.05rem;letter-spacing:0;color:#efe4cc;margin-top:4px}
 .px small{display:block;font-family:"EB Garamond",serif;font-weight:400;font-size:.95rem;letter-spacing:0;color:rgba(239,228,204,.75);margin-top:2px}
 .btns{display:grid;gap:12px;margin:1.1rem 0 0}
-.btn{display:block;text-decoration:none;padding:15px 18px 13px;border-radius:12px;border:1px solid rgba(241,213,138,.7);
- background:linear-gradient(180deg,#f3d78e,#d9a24f);color:#2a1408;font-family:Cinzel,serif;font-weight:600;font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;
- box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 22px rgba(255,190,90,.28);-webkit-tap-highlight-color:transparent}
-.btn small{display:block;margin-top:3px;font-family:"EB Garamond",serif;font-weight:500;text-transform:none;letter-spacing:0;font-size:.95rem;color:#4a2a10}
+.btn{display:block;text-align:center;text-decoration:none;padding:13px 22px 14px;border-radius:999px;border:0;
+ background:linear-gradient(180deg,#f7dc96,#d6a957);color:#241406;font-family:Cinzel,serif;font-weight:600;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;
+ box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(241,213,138,.35);transition:filter .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.btn small{display:block;margin-top:2px;font-family:"EB Garamond",serif;font-weight:500;text-transform:none;letter-spacing:0;font-size:.92rem;line-height:1.3;color:#4a2c0c}
+.btn small b{font-weight:700}
+.btn:hover,.btn:focus-visible{filter:brightness(1.06);box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 26px rgba(241,213,138,.55);outline:0}
 .btn:active{transform:scale(.985)}
-.btn.alt{background:linear-gradient(180deg,#2a1b44,#1a1030);color:var(--or);border-color:rgba(241,213,138,.55);box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.btn.alt small{color:rgba(239,228,204,.75)}
 .of{margin:1.3rem auto 0;border:1px solid rgba(241,213,138,.35);border-radius:12px;padding:.9rem 1rem;background:rgba(255,255,255,.035)}
 .of .t{display:block;font-family:Cinzel,serif;font-weight:600;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-bottom:.35rem}
 .of b{color:#fff0cc;font-weight:500}
@@ -89,8 +89,8 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
   <p class="px">19,90&nbsp;€<small>226 pages · 15 illustrations en couleur · grand format 16 × 24 cm</small></p>
 
   <div class="btns" id="cmd">
+    <a class="btn" id="b-fr" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
     <a class="btn" id="b-be" href="https://buy.stripe.com/7sYeVffbB1Da2P53XiabK04" rel="noopener">Commander · Belgique<small><b>23,70&nbsp;€</b> · livraison incluse</small></a>
-    <a class="btn alt" id="b-fr" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
   </div>
 
   <div class="of" id="of" hidden>
@@ -127,8 +127,8 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
   <div class="fin">
     <p class="q">Prêt à franchir le Voile&nbsp;?</p>
     <div class="btns">
+      <a class="btn" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
       <a class="btn" href="https://buy.stripe.com/7sYeVffbB1Da2P53XiabK04" rel="noopener">Commander · Belgique<small><b>23,70&nbsp;€</b> · livraison incluse</small></a>
-      <a class="btn alt" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
     </div>
   </div>
 
