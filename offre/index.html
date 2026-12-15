@@ -135,8 +135,8 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
       d.textContent = rd>0 ? '('+rd+(rd>1?' restantes':' restante')+' sur 50)' : '(toutes offertes)';
       m.textContent = rm>0 ? '('+rm+(rm>1?' restants':' restant')+' sur 10)' : '(tous offerts)';
       if(rd<=15) of.classList.add('low');
-      var tot=+j.exemplaires_total||0, rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
-      if(rest>0 && tot){ s.textContent = rest>1 ? 'Il reste '+rest+' exemplaires sur '+tot : 'Dernier exemplaire'; s.hidden=false; }
+      var rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
+      if(rest>0){ s.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : 'Dernier exemplaire'; s.hidden=false; }
       of.hidden=false;
     }).catch(function(){});
   }catch(e){}
