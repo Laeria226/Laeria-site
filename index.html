@@ -1909,7 +1909,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
           <img class="of-mp" id="of-mp-img" src="img/marque-page-v3.jpg" alt="Marque-page Laëria offert aux 10 premiers acheteurs" width="120" height="476" loading="lazy">
           <div class="of-txt">
             <p class="of-t">Offre de lancement</p>
-            <p class="of-l"><b>Dédicace offerte</b> aux 50 premiers acheteurs<br><span class="of-c" id="of-ded">&nbsp;</span></p>
+            <p class="of-l"><b>Dédicace personnalisée offerte</b></p>
             <p class="of-l"><b>Marque-page offert</b> aux 10 premiers acheteurs<br><span class="of-c" id="of-mp">&nbsp;</span></p>
           </div>
           <div class="of-cta">
@@ -2486,7 +2486,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     + '<p class="cmd-stock" data-stock hidden style="margin:6px 0 0;font-family:var(--f-label,Cinzel,serif);font-size:.62rem;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:#f1d58a"></p>'
     + '</div></div>'
     + '<div class="cmd-offre"><span class="t">Offre de lancement</span>'
-    + '<b>Dédicace offerte</b> aux 50 premiers acheteurs <span class="c" data-of-ded></span><br>'
+    + '<b>Dédicace personnalisée offerte</b><br>'
     + '<b>Marque-page offert</b> aux 10 premiers acheteurs <span class="c" data-of-mp></span></div>'
     + '<p class="cmd-q">Où te livrer&nbsp;?</p>'
     + '<p class="cmd-mr" style="margin:6px 0 0;font-size:.72rem;line-height:1.4;color:rgba(239,228,204,.68)">Livraison par Mondial Relay, en point relais ou en locker</p>'
@@ -2513,22 +2513,20 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 </script>
 <script>
 (function(){
-  var MAXD=50, MAXM=10, ded=document.getElementById('of-ded'), mp=document.getElementById('of-mp');
-  if(!ded || !mp || !window.LAERIA_COMMANDES_OUVERTES) return;
+  var MAXM=10, mp=document.getElementById('of-mp');
+  if(!mp || !window.LAERIA_COMMANDES_OUVERTES) return;
   try{
     fetch('/stock.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-      var rd=Math.max(0,MAXD-(+j.dedicaces_prises||0)), rm=Math.max(0,MAXM-(+j.marquepages_pris||0));
-      ded.textContent = rd>0 ? rd+(rd>1?' restantes':' restante')+' sur '+MAXD : 'Toutes offertes';
-      mp.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur '+MAXM : 'Tous offerts';
-      ded.classList.toggle('out',rd===0); mp.classList.toggle('out',rm===0);
+      var rm=Math.max(0,MAXM-(+j.marquepages_pris||0));
+      mp.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur '+MAXM : 'Épuisés';
+      mp.classList.toggle('out',rm===0);
       var rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
       [].forEach.call(document.querySelectorAll('[data-stock]'),function(e){
         if(rest<0){ e.hidden=true; return; }
         e.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : (rest===1 ? 'Dernier exemplaire' : 'Épuisé');
         e.hidden=false;
       });
-      [].forEach.call(document.querySelectorAll('[data-of-ded]'),function(e){ e.textContent='('+(rd>0?rd+(rd>1?' restantes':' restante'):'toutes offertes')+')'; });
-      [].forEach.call(document.querySelectorAll('[data-of-mp]'),function(e){ e.textContent='('+(rm>0?rm+(rm>1?' restants':' restant'):'tous offerts')+')'; });
+      [].forEach.call(document.querySelectorAll('[data-of-mp]'),function(e){ e.textContent='('+(rm>0?rm+(rm>1?' restants':' restant'):'épuisés')+')'; });
     }).catch(function(){});
   }catch(e){}
 })();

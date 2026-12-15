@@ -48,7 +48,6 @@ h1{margin:.5rem 0 .2rem;font-family:"Laeria Titre","Cinzel Decorative",serif;fon
 .of .t{display:block;font-family:Cinzel,serif;font-weight:600;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-bottom:.35rem}
 .of b{color:#fff0cc;font-weight:500}
 .of .c{color:var(--or);white-space:nowrap}
-.of.low .c{color:#ffb98a}
 .rass{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.35rem;font-size:1rem;color:rgba(239,228,204,.82)}
 .rass li::before{content:"✦ ";color:var(--or2)}
 h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin:2.2rem 0 .8rem}
@@ -88,7 +87,7 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 
   <div class="of" id="of" hidden>
     <span class="t">Offre de lancement</span>
-    <b>Dédicace offerte</b> aux 50 premiers acheteurs <span class="c" id="of-d"></span><br>
+    <b>Dédicace personnalisée offerte</b><br>
     <b>Marque-page offert</b> aux 10 premiers <span class="c" id="of-m"></span>
     <div id="of-s" style="margin-top:.3rem;font-size:.95rem;color:rgba(239,228,204,.75)" hidden></div>
   </div>
@@ -129,12 +128,9 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 (function(){
   try{
     fetch('/stock.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-      var rd=Math.max(0,50-(+j.dedicaces_prises||0)), rm=Math.max(0,10-(+j.marquepages_pris||0));
-      var of=document.getElementById('of'), d=document.getElementById('of-d'), m=document.getElementById('of-m'), s=document.getElementById('of-s');
-      if(rd<=0 && rm<=0){ of.hidden=true; return; }
-      d.textContent = rd>0 ? '('+rd+(rd>1?' restantes':' restante')+' sur 50)' : '(toutes offertes)';
-      m.textContent = rm>0 ? '('+rm+(rm>1?' restants':' restant')+' sur 10)' : '(tous offerts)';
-      if(rd<=15) of.classList.add('low');
+      var rm=Math.max(0,10-(+j.marquepages_pris||0));
+      var of=document.getElementById('of'), m=document.getElementById('of-m'), s=document.getElementById('of-s');
+      m.textContent = rm>0 ? '('+rm+(rm>1?' restants':' restant')+' sur 10)' : '(épuisés)';
       var rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
       if(rest>0){ s.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : 'Dernier exemplaire'; s.hidden=false; }
       of.hidden=false;
