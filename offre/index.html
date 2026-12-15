@@ -47,7 +47,15 @@ h1{margin:.5rem 0 .2rem;font-family:"Laeria Titre","Cinzel Decorative",serif;fon
 .of{margin:1.3rem auto 0;border:1px solid rgba(241,213,138,.35);border-radius:12px;padding:.9rem 1rem;background:rgba(255,255,255,.035)}
 .of .t{display:block;font-family:Cinzel,serif;font-weight:600;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-bottom:.35rem}
 .of b{color:#fff0cc;font-weight:500}
-.of .c{color:var(--or);white-space:nowrap}
+.perks{list-style:none;margin:.2rem 0 0;padding:0;text-align:left}
+.perks li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:10px;align-items:baseline;padding:.5rem 0;line-height:1.4;color:#fbf3e1}
+.perks li+li{border-top:1px solid rgba(241,213,138,.18)}
+.perks li:last-child{padding-bottom:.1rem}
+.perks .pk{color:var(--or2);font-size:.8rem;line-height:1}
+.of .perks b{color:#fdf7ea;font-weight:600}
+.perks em{font-style:normal;color:#e2c27a}
+.perks .pill{display:inline-block;margin-left:4px;padding:3px 11px 2px;border:1px solid rgba(241,213,138,.5);border-radius:999px;background:rgba(241,213,138,.07);font-family:Cinzel,serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--or);white-space:nowrap;vertical-align:1px}
+.perks .pill:empty{display:none}
 .rass{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.35rem;font-size:1rem;color:rgba(239,228,204,.82)}
 .rass li::before{content:"✦ ";color:var(--or2)}
 h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin:2.2rem 0 .8rem}
@@ -87,9 +95,11 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 
   <div class="of" id="of" hidden>
     <span class="t">Offre de lancement</span>
-    <b>Dédicace personnalisée offerte</b><br>
-    <b>Marque-page offert</b> aux 10 premiers <span class="c" id="of-m"></span>
-    <div id="of-s" style="margin-top:.3rem;font-size:.95rem;color:rgba(239,228,204,.75)" hidden></div>
+    <ul class="perks">
+      <li><span class="pk" aria-hidden="true">✦</span><span><b>Dédicace personnalisée</b> <em>offerte</em></span></li>
+      <li><span class="pk" aria-hidden="true">✦</span><span><b>Marque-page</b> <em>offert aux 10 premiers</em> <span class="pill" id="of-m"></span></span></li>
+    </ul>
+    <div id="of-s" style="margin-top:.55rem;padding-top:.5rem;border-top:1px solid rgba(241,213,138,.18);font-size:.95rem;color:rgba(239,228,204,.75)" hidden></div>
   </div>
 
   <ul class="rass">
@@ -130,7 +140,7 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
     fetch('/stock.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
       var rm=Math.max(0,10-(+j.marquepages_pris||0));
       var of=document.getElementById('of'), m=document.getElementById('of-m'), s=document.getElementById('of-s');
-      m.textContent = rm>0 ? '('+rm+(rm>1?' restants':' restant')+' sur 10)' : '(épuisés)';
+      m.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur 10' : 'Épuisés';
       var rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
       if(rest>0){ s.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : 'Dernier exemplaire'; s.hidden=false; }
       of.hidden=false;
