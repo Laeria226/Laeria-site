@@ -115,6 +115,10 @@ html,body{overscroll-behavior-y:contain}
 .days{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px}.days .dcol{background:none;opacity:1;min-height:0;border-radius:0}.dcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center}.dcol span{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px}.dcol div{flex:none;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#8b5cf6,#4f6bed);min-height:2px}
 .fhead{margin:2px 0 12px}.fhead h1{font-size:22px;margin:2px 0 6px}.fst{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fst .tags{margin-top:0}
 .ios .wrap{padding-top:52px}.ios .tabs{top:46px}.ios .mhead{top:0;padding-top:52px}.ios #ptr{margin-top:46px}
+:root{--c-prep:#e8871e;--c-pret:#3b6fe0;--c-route:#8b5cf6;--c-rem:#d4a106;--c-enc:#e0453a;--c-ok:#1f9d55;--c-res:#94a0b4}
+.card.tap{border-left:4px solid var(--sc,transparent)}
+.rs{border-left:4px solid var(--sc,var(--line))}
+.kpi.k2{border-top:4px solid var(--k);padding-top:10px}.kpi.k2 .v{color:var(--k)}
 </style></head>
 <body><div id="ptr"></div><div id="modal"></div><div class="wrap" id="app">
 <header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><div style="display:flex;gap:8px"><button class="icon-btn" id="thm" onclick="theme(1)" title="Thème clair / sombre">◐</button><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></div></header>
@@ -149,10 +153,10 @@ function rendre(){var O=D.orders;
  var du=O.filter(function(o){return o.statut!=='Réservation'&&aEncaisser(o)}).reduce(function(s,o){return s+o.montant},0);
  var st=Number(D.stock)||0,cls=st<20?'low':st<50?'mid':'';
  document.getElementById('kpis').innerHTML=
- '<div class="kpi stock '+cls+'"><div class="l">Restants</div><div class="v">'+st+'</div><div class="gauge" style="color:inherit"><i style="width:'+Math.min(100,st/150*100)+'%;background:currentColor"></i></div></div>'+
- '<div class="kpi money"><div class="l">À encaisser (total)</div><div class="v">'+eur(du)+'</div></div>'+
- '<div class="kpi"><div class="l">Colis à faire</div><div class="v">'+env.length+'</div></div>'+
- '<div class="kpi"><div class="l">À remettre</div><div class="v">'+rem.length+'</div></div>';
+ '<div class="kpi k2 stock '+cls+'" style="--k:'+(st<20?'var(--c-enc)':st<50?'var(--c-prep)':'var(--c-ok)')+'"><div class="l">Restants</div><div class="v">'+st+'</div><div class="gauge" style="color:inherit"><i style="width:'+Math.min(100,st/150*100)+'%;background:currentColor"></i></div></div>'+
+ '<div class="kpi k2" style="--k:var(--c-enc)"><div class="l">À encaisser</div><div class="v">'+eur(du)+'</div></div>'+
+ '<div class="kpi k2" style="--k:var(--c-prep)"><div class="l">Colis en cours</div><div class="v">'+env.length+'</div></div>'+
+ '<div class="kpi k2" style="--k:var(--c-rem)"><div class="l">À remettre</div><div class="v">'+rem.length+'</div></div>';
  document.querySelector('.kpi.stock .gauge').style.color=getComputedStyle(document.querySelector('.kpi.stock .v')).color;
  var nbAl=env.filter(function(o){return alerte(o)}).length;
  document.getElementById('banner').innerHTML=nbAl?'<div class="banner warn">⚠ '+nbAl+' adresse(s) à vérifier avant l\'envoi</div>':'<div class="banner ok">✓ Tout est en ordre · mis à jour à '+esc(D.maj)+'</div>';
@@ -164,8 +168,10 @@ function rendre(){var O=D.orders;
  else{v.innerHTML='<div class="searchbox"><input id="q" class="search" type="text" enterkeyhint="search" autocomplete="off" placeholder="🔍 Rechercher un nom, une ville, un e-mail…" value="'+esc(Q)+'" oninput="Q=this.value;remplir()"><button class="clear" title="Effacer" onclick="Q=\'\';document.getElementById(\'q\').value=\'\';remplir()">✕</button></div><div id="liste"></div>';remplir()}
  document.getElementById('kpis').style.display=document.getElementById('banner').style.display=(TAB==='resume'?'':'none');el('fab').className='fab'+(TAB==='ajout'?' off':'');
  document.getElementById('titre').textContent={resume:"Aujourd'hui",faire:'À faire',envois:'Colis Mondial Relay',tout:'Toutes les commandes',stats:'Chiffres',ajout:'Nouvelle vente'}[TAB]}
+var SC={'À préparer':'var(--c-prep)','Préparé':'var(--c-pret)','Envoyé':'var(--c-route)','À remettre':'var(--c-rem)','À encaisser':'var(--c-enc)','Terminé':'var(--c-ok)','Réservation':'var(--c-res)'};
 function idx(o){return D.orders.indexOf(o)}
 function resume(){var O=D.orders,f=function(t){return O.filter(t)};
+ var GC={'📦':'var(--c-prep)','🏷':'var(--c-pret)','📮':'var(--c-pret)','🎁':'var(--c-rem)','🤝':'var(--c-rem)','💶':'var(--c-enc)','🚚':'var(--c-route)','❓':'var(--c-res)'};
  var G=[['📦','Colis à préparer',f(function(o){return o.statut==='À préparer'}),'Préparer · encoder'],
   ['🏷','Livraison à encoder',f(function(o){return o.statut==='Préparé'&&!o.colis}),'Créer l\'étiquette'],
   ['📮','À déposer',f(function(o){return o.statut==='Préparé'&&!!o.colis}),'Déposer en point relais'],
@@ -178,7 +184,7 @@ function resume(){var O=D.orders,f=function(t){return O.filter(t)};
  G.forEach(function(g){if(!g[2].length)return;if(g[0]!=='❓'&&g[0]!=='🚚')rien=false;
   var tot=somme(g[2].filter(aEncaisser),function(o){return o.montant});
   var ferme=g[0]==='❓'&&!RES_OUV;
-  h+='<div class="rs"><h4'+(g[0]==='❓'?' style="cursor:pointer" onclick="RES_OUV=!RES_OUV;rendre()"':'')+'><span>'+g[0]+' '+g[1]+' · <b>'+g[2].length+'</b></span><span'+(tot&&g[0]!=='❓'||g[0]==='❓'?'':' class="hh"')+'>'+(tot&&g[0]!=='❓'?eur(tot):esc(g[0]==='❓'?(ferme?'Afficher ▾':'Masquer ▴'):g[3]))+'</span></h4>'+
+  h+='<div class="rs" style="--sc:'+GC[g[0]]+'"><h4'+(g[0]==='❓'?' style="cursor:pointer" onclick="RES_OUV=!RES_OUV;rendre()"':'')+'><span>'+g[0]+' '+g[1]+' · <b>'+g[2].length+'</b></span><span'+(tot&&g[0]!=='❓'||g[0]==='❓'?'':' class="hh"')+'>'+(tot&&g[0]!=='❓'?eur(tot):esc(g[0]==='❓'?(ferme?'Afficher ▾':'Masquer ▴'):g[3]))+'</span></h4>'+
    (ferme?[]:g[2]).map(function(o){var pay=g[0]!=='❓'&&aEncaisser(o);return '<div class="rw" onclick="fiche('+idx(o)+')"><span class="rn">'+esc(o.client)+'</span>'+(o.livres>1?'<span class="rq">'+o.livres+' liv.</span>':'')+(ded(o)&&g[0]!=='❓'&&o.livre!=='Oui'?'<span class="rq">✍</span>':'')+(pay?'<span class="tag t-warn">'+eur(o.montant)+'</span>':'')+'<span class="chev">›</span></div>'}).join('')+'</div>'});
  if(rien)h='<div class="empty">🎉 Rien à faire pour le moment</div>'+h;
  return h}
@@ -197,12 +203,12 @@ function etats(o){var T=[],cad=o.canal==='Cadeau',gratuit=o.canal==='Bibliothèq
  }else{
   if(o.livre==='Oui')T.push(['Remis ✓','ok']);else T.push(prep(o)?['Préparé ✓','ok']:['À préparer','todo']);
  }
- if(cad)T.push(['Cadeau','muted']);else if(gratuit)T.push(['Offert','muted']);else T.push(o.paye==='Oui'?['Payé ✓','ok']:['À payer','warn']);
+ if(cad)T.push(['🎁 Cadeau · réglé ✓','ok']);else if(gratuit)T.push(['Offert','muted']);else T.push(o.paye==='Oui'?['Payé ✓','ok']:['À payer','warn']);
  return T}
 function tags(o){return '<div class="tags">'+etats(o).map(function(t){return '<span class="tag t-'+t[1]+'">'+esc(t[0])+'</span>'}).join('')+'</div>'}
 function etape(o){if(o.statut==='À remettre')return prep(o)?'Préparé · à remettre':'À préparer';return o.statut}
 function meta(o){var m=[o.livres+' livre'+(o.livres>1?'s':''),o.canal==='À confirmer'?'Réservation':o.canal];if(o.date)m.push(o.date);return m.map(esc).join(' · ')+'</div>'+tags(o)+'<div>'}
-function carte(o){var i=idx(o),h='<div class="card tap" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+'</div></div><div style="text-align:right">'+pill(o)+(aEncaisser(o)&&o.montant?'<div class="amt" style="margin-top:6px">'+eur(o.montant)+'</div>':'')+'</div></div>';
+function carte(o){var i=idx(o),h='<div class="card tap" style="--sc:'+(SC[o.statut]||'transparent')+'" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+'</div></div><div style="text-align:right">'+pill(o)+(aEncaisser(o)&&o.montant?'<div class="amt" style="margin-top:6px">'+eur(o.montant)+'</div>':'')+'</div></div>';
  if(ded(o))h+='<div class="note">✍ '+ded(o)+'</div>';
  if(o.notes)h+='<div class="note" style="color:var(--muted)">📝 '+esc(o.notes)+'</div>';
  var a=alerte(o);if(a&&(o.statut==='À préparer'||o.statut==='Préparé'))h+='<div class="note warn">⚠ '+esc(a)+'</div>';
@@ -219,7 +225,7 @@ function carte(o){var i=idx(o),h='<div class="card tap" onclick="ouvrir(event,'+
 function envoi(o){var i=idx(o),a=alerte(o);
  var F=[['Nom',o.nom],['Rue et n°',o.rue],['Complément',o.compl],['Code postal',o.cp],['Ville',o.ville],['Pays',o.pays],['Téléphone',o.tel],['E-mail',o.email],['Point relais',o.relais]];
  var tout=[o.nom,o.rue,o.compl,(o.cp+' '+o.ville).trim(),o.pays,o.tel,o.email].filter(Boolean).join('\n');
- var h='<div class="card tap" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+'</div></div>'+pill(o)+'</div>'+(o.mp==='Oui'?'<div class="note">🔖 Avec marque-page</div>':'');
+ var h='<div class="card tap" style="--sc:'+(SC[o.statut]||'transparent')+'" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+'</div></div>'+pill(o)+'</div>'+(o.mp==='Oui'?'<div class="note">🔖 Avec marque-page</div>':'');
  if(ded(o))h+='<div class="note">✍ '+ded(o)+'</div>';
  if(a)h+='<div class="note warn">⚠ '+esc(a)+'</div>';
  h+='<div class="addr">'+F.map(function(f){return '<div class="f"><div class="k">'+f[0]+'</div><div class="val">'+(esc(f[1])||'<span style="color:var(--muted)">'+(f[0]==='Point relais'?'À choisir par le client (e-mail Mondial Relay)':'—')+'</span>')+'</div>'+(f[1]?'<button class="cp" data-t="'+esc(f[1])+'" onclick="copier(this.dataset.t,this)">Copier</button>':'')+'</div>'}).join('')+'</div>';
@@ -273,15 +279,15 @@ function donut(items,centre,sous){var tot=items.reduce(function(s,x){return s+x[
 function stats(){var R=recap(),O=D.orders,tir=R.tirage||150,stock=Number(D.stock)||0;
  var ven=O.filter(function(o){return o.statut!=='Réservation'&&o.canal!=='À confirmer'});
  var site=ven.filter(function(o){return o.canal==='Site laeria.com'}),res=O.filter(function(o){return o.statut==='Réservation'});
- var vendus=somme(ven.filter(function(o){return ['Site laeria.com','En direct'].indexOf(o.canal)>-1}),function(o){return o.livres})+(R.lib_livres||0);
+ var vendus=somme(ven.filter(function(o){return ['Site laeria.com','En direct','Cadeau'].indexOf(o.canal)>-1}),function(o){return o.livres})+(R.lib_livres||0);
  var offerts=somme(ven.filter(function(o){return o.canal==='Cadeau'}),function(o){return o.livres});
  var ca=R.ca||0,net=R.net||0,aenc=R.aencaisser||0,enc=ca-aenc,sortis=tir-stock;
  var kpi=function(l,v,s,c){return '<div class="kpi k" style="--k:'+c+'"><div class="l">'+l+'</div><div class="v">'+v+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'};
  var h='<div class="st-grid">'+kpi('Chiffre d\'affaires',eur(ca),'',PAL[0])+kpi('Bénéfice net',eur(net),'marge '+(ca?pct(net/ca):'—'),PAL[1])+kpi('Encaissé',eur(enc),ca?pct(enc/ca)+' du CA':'',PAL[4])+kpi('À encaisser',eur(aenc),O.filter(function(o){return o.statut!=='Réservation'&&aEncaisser(o)}).length+' personne(s)',PAL[2])+
-  kpi('Livres vendus',vendus,'+ '+offerts+' offert(s) · '+somme(res,function(o){return o.livres})+' réservé(s)',PAL[3])+kpi('Restants',stock,'sur '+tir,stock<20?'#c0392b':stock<50?'#e8871e':PAL[1])+'</div>';
+  kpi('Livres vendus',vendus,(offerts?'dont '+offerts+' cadeau'+(offerts>1?'x':'')+' · ':'')+somme(res,function(o){return o.livres})+' réservé(s)',PAL[3])+kpi('Restants',stock,'sur '+tir,stock<20?'#c0392b':stock<50?'#e8871e':PAL[1])+'</div>';
  // tirage
- h+='<div class="box"><h3>📚 Tirage</h3><div class="stack">'+[['Vendus',vendus,PAL[3]],['Offerts',offerts,'#e5487a'],['Autres sorties',Math.max(0,sortis-vendus-offerts),PAL[6]],['Réservés',somme(res,function(o){return o.livres}),PAL[2]],['Disponibles',Math.max(0,stock-somme(res,function(o){return o.livres})),'var(--line)']].map(function(x){return x[1]?'<i style="width:'+(x[1]/tir*100)+'%;background:'+x[2]+'" title="'+x[0]+'"></i>':''}).join('')+'</div>'+
-  '<div class="leg row">'+[['Vendus',vendus,PAL[3]],['Offerts',offerts,'#e5487a'],['Autres sorties',Math.max(0,sortis-vendus-offerts),PAL[6]],['Réservés',somme(res,function(o){return o.livres}),PAL[2]],['Disponibles',Math.max(0,stock-somme(res,function(o){return o.livres})),'#cbd2e0']].map(function(x){return '<div><i style="background:'+x[2]+'"></i><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div></div>';
+ h+='<div class="box"><h3>📚 Tirage</h3><div class="stack">'+[['Vendus',vendus,PAL[3]],['Autres sorties',Math.max(0,sortis-vendus),PAL[6]],['Réservés',somme(res,function(o){return o.livres}),PAL[2]],['Disponibles',Math.max(0,stock-somme(res,function(o){return o.livres})),'var(--line)']].map(function(x){return x[1]?'<i style="width:'+(x[1]/tir*100)+'%;background:'+x[2]+'" title="'+x[0]+'"></i>':''}).join('')+'</div>'+
+  '<div class="leg row">'+[['Vendus',vendus,PAL[3]],['Autres sorties',Math.max(0,sortis-vendus),PAL[6]],['Réservés',somme(res,function(o){return o.livres}),PAL[2]],['Disponibles',Math.max(0,stock-somme(res,function(o){return o.livres})),'#cbd2e0']].map(function(x){return '<div><i style="background:'+x[2]+'"></i><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div></div>';
  // où va l'argent
  var postes=[['Livres (impression)',-(R.livres||0),'#e5487a'],['Emballage (marque-page inclus)',-(R.kits||0),'#8b5cf6'],['Enveloppes',-(R.enveloppes||0),'#0ea5a4'],['Frais de paiement',-(R.frais||0),'#e8871e'],['Publicités',-(R.pub||0),'#64748b'],['Bénéfice net',net,'#1f9d55']];
  h+='<div class="box"><h3>💶 Où va l\'argent · sur '+eur(ca)+'</h3><div class="stack big">'+postes.map(function(x){return x[1]>0?'<i style="width:'+(x[1]/(ca||1)*100)+'%;background:'+x[2]+'"></i>':''}).join('')+'</div>'+
@@ -334,7 +340,7 @@ function suppr(i,btn){var o=D.orders[i];
  if(!btn.dataset.arm){btn.dataset.arm='1';btn.classList.add('arm');btn.textContent='Confirmer : supprimer « '+o.client+' » ?';
   clearTimeout(btn._t);btn._t=setTimeout(function(){delete btn.dataset.arm;btn.classList.remove('arm');btn.textContent='🗑 Supprimer'},5000);return}
  srv('supprimerCommande',[o.row,o.client],'Commande supprimée · copie dans l\'onglet Corbeille')}
-var TYPES=[['En direct','En direct'],['Cadeau','Cadeau (offert)'],['À confirmer','Réservation (à confirmer)'],['Site laeria.com','Site laeria.com']];
+var TYPES=[['En direct','En direct'],['Cadeau','Cadeau (je le paie moi-même)'],['À confirmer','Réservation (à confirmer)'],['Site laeria.com','Site laeria.com']];
 var PAIEMENTS=['','Espèces','Wero','Virement','Carte','PayPal','Bancontact','Lydia','Chèque','Autre'];
 var FO=null;
 function aujourdhui(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
