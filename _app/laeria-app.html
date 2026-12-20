@@ -113,6 +113,7 @@ html,body{overscroll-behavior-y:contain}
 .sep{height:1px;background:var(--line);margin:12px 0}.pills{display:flex;flex-wrap:wrap;gap:6px}
 .days{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px}.days .dcol{background:none;opacity:1;min-height:0;border-radius:0}.dcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center}.dcol span{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px}.dcol div{flex:none;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#8b5cf6,#4f6bed);min-height:2px}
 .fhead{margin:2px 0 12px}.fhead h1{font-size:22px;margin:2px 0 6px}.fst{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fst .tags{margin-top:0}
+.ios .wrap{padding-top:52px}.ios .tabs{top:46px}.ios .mhead{top:0;padding-top:52px}.ios #ptr{margin-top:46px}
 </style></head>
 <body><div id="ptr"></div><div id="modal"></div><div class="wrap" id="app">
 <header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><div style="display:flex;gap:8px"><button class="icon-btn" id="thm" onclick="theme(1)" title="Thème clair / sombre">◐</button><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></div></header>
@@ -421,5 +422,6 @@ function theme(next){var L=['auto','light','dark'],t='light';try{t=localStorage.
  if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);
  var b=el('thm');if(b)b.textContent={auto:'◐',light:'☀️',dark:'🌙'}[t]}
 theme(0);
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');
 charger();
 </script></body></html>
