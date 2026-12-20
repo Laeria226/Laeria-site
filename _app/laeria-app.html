@@ -87,9 +87,29 @@ html,body{overscroll-behavior-y:contain}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .logo{display:block;height:34px;width:auto;margin:0 0 4px -2px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}.logo.sm{height:24px}
 @media (max-width:400px){.logo{height:28px}}
+@font-face{font-family:"Laeria Titre";src:url("https://raw.githubusercontent.com/Laeria226/laeria-site/main/fonts/LaeriaTitre-Regular.woff2") format("woff2");font-display:swap}
+.logo{font-family:"Laeria Titre",Georgia,serif;font-size:34px;line-height:1.05;letter-spacing:.02em;display:inline-block;background:linear-gradient(180deg,#fbe9b3 0%,#e2b75e 38%,#b07a2c 62%,#d9a94d 80%,#f3d27f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(70,40,5,.5)) drop-shadow(0 3px 8px rgba(0,0,0,.15));margin:0 0 2px}
+.logo.sm{font-size:22px}
+@media (max-width:400px){.logo{font-size:28px}}
+.card.tap{cursor:pointer;transition:transform .08s}.card.tap:active{transform:scale(.99)}
+.inrow{position:relative}.inrow input{padding-right:46px}.cpy{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--bg);color:var(--accent);border-radius:8px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2 .toggle{margin-top:0;height:100%}.grid2>div>.toggle{height:100%}
+.toggle span{display:flex;flex-direction:column;font-weight:600;font-size:14px}.toggle small{font-weight:500;font-size:11.5px;color:var(--muted);margin-top:1px}
+.kitcost{margin-top:8px;font-size:13px;color:var(--muted);padding:8px 10px;background:var(--bg);border-radius:10px}
+.kpi.k{border-top:4px solid var(--k)}.kpi.k .v{color:var(--k)}
+.stack{display:flex;height:16px;border-radius:9px;overflow:hidden;background:var(--line);margin:6px 0 8px}.stack.big{height:22px}.stack i{display:block;height:100%}
+.leg{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}.leg.row{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.leg div{display:flex;align-items:center;gap:7px;font-size:13px}.leg i,.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}.leg span{flex:1;min-width:0}.leg b{white-space:nowrap;font-size:12.5px}
+.dot{margin-right:7px;vertical-align:middle}.ln small{color:var(--muted);font-weight:600;margin-left:4px}
+.donut{display:flex;align-items:center;gap:14px}.donut svg{flex:none}.dv{font:800 20px Inter,Arial;fill:var(--ink)}.ds{font:600 10px Inter,Arial;fill:var(--muted)}
+@media (max-width:400px){.donut{flex-direction:column;align-items:stretch}.donut svg{align-self:center}}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.mini.five{grid-template-columns:repeat(5,1fr)}.mini div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center;border-top:3px solid var(--k,var(--accent))}.mini b{display:block;font-size:18px}.mini span{font-size:11px;color:var(--muted);font-weight:600}
+@media (max-width:420px){.mini.five{grid-template-columns:repeat(3,1fr)}}
+.sep{height:1px;background:var(--line);margin:12px 0}.pills{display:flex;flex-wrap:wrap;gap:6px}
+.days{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px}.days .dcol{background:none;opacity:1;min-height:0;border-radius:0}.dcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center}.dcol span{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px}.dcol div{flex:none;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#8b5cf6,#4f6bed);min-height:2px}
+.fhead{margin:2px 0 12px}.fhead h1{font-size:22px;margin:2px 0 6px}.fst{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fst .tags{margin-top:0}
 </style></head>
 <body><div id="ptr"></div><div id="modal"></div><div class="wrap" id="app">
-<header><div><img class="logo" src="https://raw.githubusercontent.com/Laeria226/laeria-site/main/_app/logo-laeria-app.png" alt="Laëria"><h1 id="titre">Aujourd'hui</h1></div><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></header>
+<header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></header>
 <div id="kpis" class="kpis"></div>
 <div id="banner"></div>
 <nav class="tabs" id="tabs"></nav>
@@ -156,7 +176,7 @@ function etats(o){var T=[],cad=o.canal==='Cadeau',gratuit=o.canal==='Bibliothèq
 function tags(o){return '<div class="tags">'+etats(o).map(function(t){return '<span class="tag t-'+t[1]+'">'+esc(t[0])+'</span>'}).join('')+'</div>'}
 function etape(o){if(o.statut==='À remettre')return prep(o)?'Préparé · à remettre':'À préparer';return o.statut}
 function meta(o){var m=[o.livres+' livre'+(o.livres>1?'s':''),o.canal==='À confirmer'?'Réservation':o.canal];if(o.date)m.push(o.date);return m.map(esc).join(' · ')+'</div>'+tags(o)+'<div>'}
-function carte(o){var i=idx(o),h='<div class="card"><div class="top"><div class="who" onclick="fiche('+idx(o)+')"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+'</div></div><div style="text-align:right">'+pill(o)+(aEncaisser(o)&&o.montant?'<div class="amt" style="margin-top:6px">'+eur(o.montant)+'</div>':'')+'</div></div>';
+function carte(o){var i=idx(o),h='<div class="card tap" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+'</div></div><div style="text-align:right">'+pill(o)+(aEncaisser(o)&&o.montant?'<div class="amt" style="margin-top:6px">'+eur(o.montant)+'</div>':'')+'</div></div>';
  if(o.dedicace)h+='<div class="note">✍ Dédicace : <b>'+esc(o.dedicace)+'</b></div>';
  if(o.notes)h+='<div class="note" style="color:var(--muted)">📝 '+esc(o.notes)+'</div>';
  var a=alerte(o);if(a&&(o.statut==='À préparer'||o.statut==='Préparé'))h+='<div class="note warn">⚠ '+esc(a)+'</div>';
@@ -165,15 +185,15 @@ function carte(o){var i=idx(o),h='<div class="card"><div class="top"><div class=
  else{
   if(o.statut==='À préparer')h+='<button class="btn" onclick="TAB=\'envois\';Q=\'\';rendre()">📦 Préparer le colis →</button>';
   else if(o.statut==='Préparé')h+='<button class="btn" onclick="TAB=\'envois\';rendre()">'+(o.colis?'📮 Déposer le colis →':'🏷 Encoder la livraison →')+'</button>';
-  else if(o.statut==='Envoyé')h+=(o.colis?'<a class="btn soft" style="text-align:center;text-decoration:none" target="_blank" href="https://www.mondialrelay.fr/suivi-de-colis/?NumeroExpedition='+encodeURIComponent(o.colis)+'&CodePostal='+encodeURIComponent(o.cp)+'">Suivre le colis</a>':'')+'<button class="btn" onclick="maj('+i+',{livre:\'Oui\'},\'Colis reçu ✓\')">Reçu par le client ✓</button>';
-  else if(o.livre!=='Oui'){if(!prep(o))h+='<button class="btn soft" onclick="maj('+i+',{prepare:\'Oui\'},\'Préparé ✓\')">Préparé ✓</button>';h+='<button class="btn" onclick="maj('+i+',{livre:\'Oui\'},\'Livre remis ✓\')">Remis ✓</button>'}
+  else if(o.statut==='Envoyé')h+=(o.colis?'<a class="btn soft" style="text-align:center;text-decoration:none" target="_blank" href="https://www.mondialrelay.fr/suivi-de-colis/?NumeroExpedition='+encodeURIComponent(o.colis)+'&CodePostal='+encodeURIComponent(o.cp)+'">Suivre le colis</a>':'')+'<button class="btn" onclick="maj('+i+',{livre:\'Oui\',prepare:\'Oui\'},\'Colis reçu ✓\')">Reçu par le client ✓</button>';
+  else if(o.livre!=='Oui'){if(!prep(o))h+='<button class="btn soft" onclick="maj('+i+',{prepare:\'Oui\'},\'Préparé ✓\')">Préparé ✓</button>';h+='<button class="btn" onclick="maj('+i+',{livre:\'Oui\',prepare:\'Oui\'},\'Livre remis ✓\')">Remis ✓</button>'}
   if(aEncaisser(o))h+='<button class="btn soft" onclick="maj('+i+',{paye:\'Oui\'},\'Paiement encaissé ✓\')">Payé ✓ '+eur(o.montant)+'</button>';
  }
  return h+'</div>'+boutonSuppr(o)+'</div>'}
 function envoi(o){var i=idx(o),a=alerte(o);
  var F=[['Nom',o.nom],['Rue et n°',o.rue],['Complément',o.compl],['Code postal',o.cp],['Ville',o.ville],['Pays',o.pays],['Téléphone',o.tel],['E-mail',o.email],['Point relais',o.relais]];
  var tout=[o.nom,o.rue,o.compl,(o.cp+' '+o.ville).trim(),o.pays,o.tel,o.email].filter(Boolean).join('\n');
- var h='<div class="card"><div class="top"><div class="who" onclick="fiche('+idx(o)+')"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+(o.mp==='Oui'?' · 🔖 marque-page':'')+'</div></div>'+pill(o)+'</div>';
+ var h='<div class="card tap" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+(o.mp==='Oui'?' · 🔖 marque-page':'')+'</div></div>'+pill(o)+'</div>';
  if(o.dedicace)h+='<div class="note">✍ Dédicace : <b>'+esc(o.dedicace)+'</b></div>';
  if(a)h+='<div class="note warn">⚠ '+esc(a)+'</div>';
  h+='<div class="addr">'+F.map(function(f){return '<div class="f"><div class="k">'+f[0]+'</div><div class="val">'+(esc(f[1])||'<span style="color:var(--muted)">'+(f[0]==='Point relais'?'À choisir par le client (e-mail Mondial Relay)':'—')+'</span>')+'</div>'+(f[1]?'<button class="cp" data-t="'+esc(f[1])+'" onclick="copier(this.dataset.t,this)">Copier</button>':'')+'</div>'}).join('')+'</div>';
@@ -217,38 +237,49 @@ function recap(){var r={};(D.entetes||[]).forEach(function(h){h=String(h);if(h.i
 function grp(L,k){var m={};L.forEach(function(o){var c=k(o)||'—';(m[c]=m[c]||[]).push(o)});return m}
 function somme(L,f){return L.reduce(function(s,o){return s+(f(o)||0)},0)}
 function pct(x){return Math.round(x*100)+' %'}
+var PAL=['#4f6bed','#1f9d55','#e8871e','#8b5cf6','#0ea5a4','#e5487a','#64748b'];
+function donut(items,centre,sous){var tot=items.reduce(function(s,x){return s+x[1]},0)||1,R=54,C=2*Math.PI*R,off=0;
+ var arcs=items.map(function(x,k){var l=x[1]/tot*C,seg='<circle r="'+R+'" cx="70" cy="70" fill="none" stroke="'+(x[2]||PAL[k%PAL.length])+'" stroke-width="20" stroke-dasharray="'+l+' '+(C-l)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>';off+=l;return seg}).join('');
+ return '<div class="donut"><svg viewBox="0 0 140 140" width="140" height="140"><circle r="'+R+'" cx="70" cy="70" fill="none" stroke="var(--line)" stroke-width="20"/>'+arcs+'<text x="70" y="68" text-anchor="middle" class="dv">'+esc(centre)+'</text><text x="70" y="86" text-anchor="middle" class="ds">'+esc(sous||'')+'</text></svg>'+
+  '<div class="leg">'+items.map(function(x,k){return '<div><i style="background:'+(x[2]||PAL[k%PAL.length])+'"></i><span>'+esc(x[0])+'</span><b>'+esc(x[3]||x[1])+'</b></div>'}).join('')+'</div></div>'}
 function stats(){var R=recap(),O=D.orders,tir=R.tirage||150,stock=Number(D.stock)||0;
  var ven=O.filter(function(o){return o.statut!=='Réservation'&&o.canal!=='À confirmer'});
- var site=ven.filter(function(o){return o.canal==='Site laeria.com'});
- var res=O.filter(function(o){return o.statut==='Réservation'});
+ var site=ven.filter(function(o){return o.canal==='Site laeria.com'}),res=O.filter(function(o){return o.statut==='Réservation'});
  var vendus=somme(ven.filter(function(o){return ['Site laeria.com','En direct','Cadeau'].indexOf(o.canal)>-1}),function(o){return o.livres})+(R.lib_livres||0);
- var ca=R.ca||0,net=R.net||0,aenc=R.aencaisser||0,enc=ca-aenc;
- var h='<div class="st-grid">'+
-  '<div class="kpi"><div class="l">Chiffre d\'affaires</div><div class="v">'+eur(ca)+'</div></div>'+
-  '<div class="kpi"><div class="l">Bénéfice net</div><div class="v" style="color:var(--ok)">'+eur(net)+'</div><div class="s">marge '+(ca?pct(net/ca):'—')+'</div></div>'+
-  '<div class="kpi"><div class="l">Encaissé</div><div class="v">'+eur(enc)+'</div></div>'+
-  '<div class="kpi"><div class="l">À encaisser</div><div class="v" style="color:var(--env)">'+eur(aenc)+'</div></div>'+
-  '<div class="kpi"><div class="l">Livres vendus</div><div class="v">'+vendus+'</div><div class="s">+ '+somme(res,function(o){return o.livres})+' réservé(s)</div></div>'+
-  '<div class="kpi"><div class="l">Restants</div><div class="v">'+stock+'</div><div class="s">sur '+tir+' exemplaires</div></div></div>';
- h+='<div class="box"><h3>Tirage · '+(tir-stock)+' / '+tir+' sortis</h3><div class="bar"><i style="width:'+Math.min(100,(tir-stock)/tir*100)+'%"></i></div><div class="meta">'+pct((tir-stock)/tir)+' du tirage écoulé</div></div>';
- var lg=function(k,v,c){return '<div class="ln"><span>'+k+'</span><b class="'+(c||'')+'">'+v+'</b></div>'};
- h+='<div class="box"><h3>Compte de résultat</h3>'+lg('Chiffre d\'affaires',eur(ca))+lg('Livres + marque-pages',eur(R.livres||0),'neg')+lg('Kits merci',eur(R.kits||0),'neg')+lg('Enveloppes',eur(R.enveloppes||0),'neg')+lg('Frais de paiement',eur(R.frais||0),'neg')+lg('Publicités',eur(R.pub||0),'neg')+
-  '<div class="ln tot"><span>Bénéfice net</span><b class="pos">'+eur(net)+'</b></div><div class="meta" style="margin-top:6px">Coût d\'un livre : '+eur(R.coutlivre||0)+' · prix de vente : '+eur(R.prix||0)+'</div></div>';
- var G=grp(ven,function(o){return o.canal}),tl=somme(ven,function(o){return o.livres})||1;
- h+='<div class="box"><h3>Par canal</h3>'+Object.keys(G).sort(function(a,b){return somme(G[b],function(o){return o.livres})-somme(G[a],function(o){return o.livres})}).map(function(k){var L=G[k],n=somme(L,function(o){return o.livres});
-  return '<div style="padding:6px 0"><div class="ln" style="border:0;padding:0"><span>'+esc(k)+'</span><b>'+n+' livre'+(n>1?'s':'')+' · '+eur(somme(L,function(o){return o.montant}))+'</b></div><div class="bar"><i style="width:'+(n/tl*100)+'%"></i></div><div class="meta">'+L.length+' commande'+(L.length>1?'s':'')+' · '+pct(n/tl)+'</div></div>'}).join('')+'</div>';
+ var ca=R.ca||0,net=R.net||0,aenc=R.aencaisser||0,enc=ca-aenc,sortis=tir-stock;
+ var kpi=function(l,v,s,c){return '<div class="kpi k" style="--k:'+c+'"><div class="l">'+l+'</div><div class="v">'+v+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'};
+ var h='<div class="st-grid">'+kpi('Chiffre d\'affaires',eur(ca),'',PAL[0])+kpi('Bénéfice net',eur(net),'marge '+(ca?pct(net/ca):'—'),PAL[1])+kpi('Encaissé',eur(enc),ca?pct(enc/ca)+' du CA':'',PAL[4])+kpi('À encaisser',eur(aenc),O.filter(function(o){return o.statut!=='Réservation'&&aEncaisser(o)}).length+' personne(s)',PAL[2])+
+  kpi('Livres vendus',vendus,'+ '+somme(res,function(o){return o.livres})+' réservé(s)',PAL[3])+kpi('Restants',stock,'sur '+tir,stock<20?'#c0392b':stock<50?'#e8871e':PAL[1])+'</div>';
+ // tirage
+ h+='<div class="box"><h3>📚 Tirage</h3><div class="stack">'+[['Vendus',vendus,PAL[3]],['Autres sorties',Math.max(0,sortis-vendus),PAL[6]],['Réservés',somme(res,function(o){return o.livres}),PAL[2]],['Disponibles',Math.max(0,stock-somme(res,function(o){return o.livres})),'var(--line)']].map(function(x){return x[1]?'<i style="width:'+(x[1]/tir*100)+'%;background:'+x[2]+'" title="'+x[0]+'"></i>':''}).join('')+'</div>'+
+  '<div class="leg row">'+[['Vendus',vendus,PAL[3]],['Autres sorties',Math.max(0,sortis-vendus),PAL[6]],['Réservés',somme(res,function(o){return o.livres}),PAL[2]],['Disponibles',Math.max(0,stock-somme(res,function(o){return o.livres})),'#cbd2e0']].map(function(x){return '<div><i style="background:'+x[2]+'"></i><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div></div>';
+ // où va l'argent
+ var postes=[['Livres + marque-pages',-(R.livres||0),'#e5487a'],['Emballage',-(R.kits||0),'#8b5cf6'],['Enveloppes',-(R.enveloppes||0),'#0ea5a4'],['Frais de paiement',-(R.frais||0),'#e8871e'],['Publicités',-(R.pub||0),'#64748b'],['Bénéfice net',net,'#1f9d55']];
+ h+='<div class="box"><h3>💶 Où va l\'argent · sur '+eur(ca)+'</h3><div class="stack big">'+postes.map(function(x){return x[1]>0?'<i style="width:'+(x[1]/(ca||1)*100)+'%;background:'+x[2]+'"></i>':''}).join('')+'</div>'+
+  postes.map(function(x){return '<div class="ln"><span><i class="dot" style="background:'+x[2]+'"></i>'+x[0]+'</span><b'+(x[0]==='Bénéfice net'?' class="pos"':'')+'>'+eur(x[1])+' <small>'+(ca?pct(x[1]/ca):'')+'</small></b></div>'}).join('')+
+  '<div class="meta" style="margin-top:6px">Par livre : coût '+eur(R.coutlivre||0)+' · emballage '+eur((R.c_carte||0)+(R.c_soie||0)+(R.c_etiq||0))+' · prix '+eur(R.prix||0)+'</div></div>';
+ // canaux
+ var G=grp(ven,function(o){return o.canal}),K=Object.keys(G).sort(function(a,b){return somme(G[b],function(o){return o.livres})-somme(G[a],function(o){return o.livres})});
+ var tl=somme(ven,function(o){return o.livres});
+ h+='<div class="box"><h3>🛍 Ventes par canal</h3>'+donut(K.map(function(k){var n=somme(G[k],function(o){return o.livres});return [k,n,null,n+' liv. · '+eur(somme(G[k],function(o){return o.montant}))]}),tl,'livres')+'</div>';
+ // site
  var P=grp(site,function(o){return o.pays}),M=grp(site,function(o){return o.paiement});
- h+='<div class="box"><h3>Site laeria.com</h3>'+lg('Commandes',site.length)+lg('Panier moyen',site.length?eur(somme(site,function(o){return o.montant})/site.length):'—')+
-  Object.keys(P).map(function(k){return lg('Livraisons '+({FR:'France',BE:'Belgique'}[k]||k),P[k].length)}).join('')+
-  Object.keys(M).map(function(k){var fr=somme(M[k],function(o){return parseFloat(String(o.v&&o.v[22]||'0').replace(',','.'))});return lg('Paiement '+esc(k),M[k].length+' · frais moy. '+eur(fr/M[k].length))}).join('')+'</div>';
- var ded=ven.filter(function(o){return o.dedicace&&o.dedicace!=='Non'}).length,mp=ven.filter(function(o){return o.mp==='Oui'}).length;
- var E=grp(O,function(o){return o.statut});
- h+='<div class="box"><h3>Suivi</h3>'+['À préparer','Préparé','Envoyé','À remettre','À encaisser','Réservation','Terminé'].filter(function(k){return E[k]}).map(function(k){return lg(k,E[k].length)}).join('')+lg('Dédicaces demandées',ded)+lg('Marque-pages offerts',mp)+'</div>';
+ h+='<div class="box"><h3>🌐 Site laeria.com</h3><div class="mini"><div><b>'+site.length+'</b><span>commandes</span></div><div><b>'+(site.length?eur(somme(site,function(o){return o.montant})/site.length):'—')+'</b><span>panier moyen</span></div><div><b>'+eur(-(R.frais||0))+'</b><span>frais payés</span></div></div>'+
+  donut(Object.keys(P).map(function(k,j){return [({FR:'🇫🇷 France',BE:'🇧🇪 Belgique',LU:'🇱🇺 Luxembourg',CH:'🇨🇭 Suisse'}[k]||k),P[k].length,['#4f6bed','#e8871e','#0ea5a4','#e5487a'][j%4]]}),site.length,'envois')+
+  '<div class="sep"></div>'+donut(Object.keys(M).map(function(k,j){var fr=somme(M[k],function(o){return num(o.v&&o.v[22])});return [k,M[k].length,['#8b5cf6','#1f9d55','#e5487a','#64748b'][j%4],M[k].length+' · frais moy. '+eur(fr/M[k].length)]}),site.length,'paiements')+'</div>';
+ // emballage
+ var it=[['🔖 Marque-pages',function(o){return o.mp==='Oui'}],['💌 Cartes merci',function(o){return o.v&&o.v[29]==='Oui'}],['🖤 Papier de soie',function(o){return o.v&&o.v[30]==='Oui'}],['🏷 Étiquettes',function(o){return o.v&&o.v[31]==='Oui'}],['✉️ Enveloppes',function(o){return o.v&&o.v[32]==='Oui'}]];
+ h+='<div class="box"><h3>🎁 Emballage & cadeaux</h3><div class="mini five">'+it.map(function(x,k){var L=ven.filter(x[1]),n=k===4?L.length:somme(L,function(o){return o.livres});return '<div style="--k:'+PAL[k]+'"><b>'+n+'</b><span>'+x[0]+'</span></div>'}).join('')+'</div><div class="meta" style="margin-top:8px">Coût total emballage '+eur(-(R.kits||0))+' · enveloppes '+eur(-(R.enveloppes||0))+'</div></div>';
+ // suivi
+ var E=grp(O,function(o){return o.statut}),ORD=[['À préparer','p-env'],['Préparé','p-pret'],['Envoyé','p-route'],['À remettre','p-rem'],['À encaisser','p-enc'],['Réservation','p-res'],['Terminé','p-ok']];
+ var ded=ven.filter(function(o){return o.dedicace&&o.dedicace!=='Non'}).length;
+ h+='<div class="box"><h3>📍 Où en sont les commandes</h3><div class="pills">'+ORD.filter(function(x){return E[x[0]]}).map(function(x){return '<span class="pill '+x[1]+'">'+x[0]+' · '+E[x[0]].length+'</span>'}).join('')+'</div><div class="meta" style="margin-top:8px">✍ '+ded+' dédicace(s) demandée(s)</div></div>';
+ // 14 jours
  var auj=new Date(),J=[];for(var d=13;d>=0;d--){var x=new Date(auj.getFullYear(),auj.getMonth(),auj.getDate()-d);J.push({k:('0'+x.getDate()).slice(-2)+'/'+('0'+(x.getMonth()+1)).slice(-2)+'/'+x.getFullYear(),l:x.getDate(),n:0})}
  ven.forEach(function(o){var dt=o.v&&o.v[3];J.forEach(function(j){if(j.k===dt)j.n+=o.livres})});
  var mx=Math.max.apply(null,J.map(function(j){return j.n}).concat([1])),sansDate=ven.filter(function(o){return !(o.v&&o.v[3])}).length;
- h+='<div class="box"><h3>Livres vendus · 14 derniers jours</h3><div class="days">'+J.map(function(j){return '<div title="'+j.k+' : '+j.n+'" style="height:'+(j.n/mx*100)+'%"></div>'}).join('')+'</div><div class="dl">'+J.map(function(j){return '<span>'+j.l+'</span>'}).join('')+'</div>'+
-  '<div class="meta" style="margin-top:6px">'+somme(J,function(j){return j.n})+' livre(s) sur 14 jours'+(sansDate?' · '+sansDate+' vente(s) sans date non comptée(s)':'')+'</div></div>';
+ h+='<div class="box"><h3>📈 Livres vendus · 14 derniers jours</h3><div class="days">'+J.map(function(j){return '<div class="dcol"><span>'+(j.n||'')+'</span><div style="height:'+(j.n/mx*100)+'%"></div></div>'}).join('')+'</div><div class="dl">'+J.map(function(j){return '<span>'+j.l+'</span>'}).join('')+'</div>'+
+  '<div class="meta" style="margin-top:6px">'+somme(J,function(j){return j.n})+' livre(s) sur 14 jours'+(sansDate?' · '+sansDate+' vente(s) sans date':'')+'</div></div>';
  return h}
 function chips(o){var i=idx(o);if(o.statut==='Réservation')return '';
  return '<div class="chips"><button class="chip '+(o.paye==='Oui'?'yes':'')+'" onclick="maj('+i+',{paye:\''+(o.paye==='Oui'?'Non':'Oui')+'\'},\'Payé mis à jour\')">'+(o.paye==='Oui'?'✓ ':'')+'Payé</button>'+
@@ -263,11 +294,11 @@ function changerStatut(i,st,sel){var o=D.orders[i];if(st===etape(o))return;var c
   if(st==='À préparer'){ch.prepare='Non';ch['Envoyé']='Non';ch.livre='Non'}
   else if(st==='Préparé'){ch.prepare='Oui';ch['Envoyé']='Non';ch.livre='Non'}
   else if(st==='Envoyé'){ch.prepare='Oui';ch['Envoyé']='Oui';ch.livre='Non'}
-  else if(st==='Terminé'){ch.livre='Oui';ch.paye='Oui'}
+  else if(st==='Terminé'){ch.livre='Oui';ch.paye='Oui';ch.prepare='Oui'}
  }else{
   if(st==='Réservation'){ch.canal='À confirmer';ch.livre='Non'}
   else{if(o.statut==='Réservation')ch.canal=(o.canal==='À confirmer'?'En direct':o.canal);
-   if(st==='À préparer'){ch.livre='Non';ch.prepare='Non'}else if(st==='Préparé · à remettre'){ch.livre='Non';ch.prepare='Oui'}else if(st==='À encaisser'){ch.livre='Oui';ch.paye='Non'}else if(st==='Terminé'){ch.livre='Oui';if(o.canal!=='Cadeau')ch.paye='Oui'}}
+   if(st==='À préparer'){ch.livre='Non';ch.prepare='Non'}else if(st==='Préparé · à remettre'){ch.livre='Non';ch.prepare='Oui'}else if(st==='À encaisser'){ch.livre='Oui';ch.prepare='Oui';ch.paye='Non'}else if(st==='Terminé'){ch.livre='Oui';ch.prepare='Oui';if(o.canal!=='Cadeau')ch.paye='Oui'}}
  }
  maj(i,ch,'Statut : '+st+' ✓')}
 function suppr(i,btn){var o=D.orders[i];
@@ -280,55 +311,69 @@ var FO=null;
 function aujourdhui(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
 function num(x){return parseFloat(String(x||'0').replace(/\s/g,'').replace(',','.'))||0}
 function formulaire(){return ficheForm(null)}
-function ficheForm(o){var n=!o;FO=o;o=o||{canal:'En direct',livres:1,paye:'Non',livre:'Oui',mp:'Non',prepare:'Oui',pays:'FR',v:[]};
- var dep=(o.v&&o.v[27])==='Oui',env=n?false:expedie(o);
- var inp=function(id,lab,val,ph,type){return '<label class="t">'+lab+'</label><input id="'+id+'"'+(type?' type="'+type+'"':'')+' value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'">'};
- var chk=function(id,lab,on){return '<label class="toggle">'+lab+'<input id="'+id+'" type="checkbox"'+(on?' checked':'')+'></label>'};
+function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'Non',mp:'Non',prepare:'Non',pays:'FR',v:[]};
+ var V=o.v||[],dep=V[27]==='Oui',env=n?false:expedie(o);
+ var inp=function(id,lab,val,ph,type){return '<label class="t">'+lab+'</label><div class="inrow"><input id="'+id+'"'+(type?' type="'+type+'"':'')+' value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'"><button type="button" class="cpy" title="Copier" onclick="copierChamp(\''+id+'\',this)">⧉</button></div>'};
+ var chk=function(id,lab,sub,on){return '<label class="toggle">'+'<span>'+lab+(sub?'<small>'+sub+'</small>':'')+'</span><input id="'+id+'" type="checkbox"'+(on?' checked':'')+'></label>'};
  var opts=function(L,cur){if(cur&&L.indexOf(cur)<0)L=L.concat([cur]);return L.map(function(p){return '<option'+(p===(cur||'')?' selected':'')+'>'+esc(p)+'</option>'}).join('')};
+ var R=recap();
  var h='<div class="card fiche">';
- h+='<div class="fsec">La vente</div>'+inp('fNom','Nom du client',o.client,'Ex. Justine (Thomas)')+
-  '<label class="t">Type de vente</label><select id="fCan" onchange="presets()">'+TYPES.map(function(t){return '<option value="'+esc(t[0])+'"'+(t[0]===o.canal?' selected':'')+'>'+esc(t[1])+'</option>'}).join('')+'</select>'+
-  '<div class="two"><div>'+inp('fLiv','Livres',o.livres,'1','number')+'</div><div>'+inp('fDate','Date',n?aujourdhui():(o.v[3]||''),'jj/mm/aaaa')+'</div></div>'+
-  inp('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot (facultatif)')+chk('fMp','Marque-page offert',o.mp==='Oui')+inp('fNotes','Notes',o.notes,'Facultatif');
- h+='<div class="fsec">Où en est-elle ?</div><label class="t">Statut (remplit les cases ci-dessous)</label><select id="fPreset" onchange="appliquer(this.value)"></select>'+
-  chk('fPrep','Préparé (dédicacé, emballé)',o.prepare==='Oui')+'<div id="fDepBox">'+chk('fDep','Déposé chez Mondial Relay',dep)+'</div>'+chk('fLivre','Remis / reçu par le client',o.livre==='Oui')+
-  '<div id="fPayBox">'+chk('fPaye','Payé',o.paye==='Oui')+'<label class="t">Moyen de paiement</label><select id="fPmt">'+opts(PAIEMENTS,o.paiement)+'</select></div>';
- h+='<div class="fsec">Envoi</div>'+chk('fEnv','À envoyer par Mondial Relay',env)+'<div id="fEnvBox">'+inp('fNomL','Nom de livraison',o.nom,'Prénom et nom')+inp('fRue','Rue et numéro',o.rue,'Ex. 12 rue des Lilas')+inp('fCompl','Complément',o.compl,'Bâtiment, étage… (facultatif)')+
+ h+='<div class="fsec">👤 La vente</div>'+inp('fNom','Nom du client',o.client,'Ex. Justine (Thomas)')+
+  '<label class="t">Type de vente</label><select id="fCan">'+(n?'<option value="" selected>— Choisir le type de vente —</option>':'')+TYPES.map(function(t){return '<option value="'+esc(t[0])+'"'+(!n&&t[0]===o.canal?' selected':'')+'>'+esc(t[1])+'</option>'}).join('')+'</select>'+
+  '<div class="two"><div>'+inp('fLiv','Livres',o.livres,'1','number')+'</div><div>'+inp('fDate','Date',n?aujourdhui():(V[3]||''),'jj/mm/aaaa')+'</div></div>'+
+  inp('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot (facultatif)')+inp('fNotes','Notes',o.notes,'Facultatif');
+ h+='<div class="fsec">📍 Où en est-elle ?</div><label class="t">Raccourci de statut (coche les cases ci-dessous)</label><select id="fPreset" onchange="appliquer(this.value)"></select>'+
+  '<div class="grid2">'+chk('fPrep','Préparé','dédicacé, prêt',o.prepare==='Oui')+'<div id="fDepBox">'+chk('fDep','Déposé','chez Mondial Relay',dep)+'</div>'+chk('fLivre','Remis / reçu','par le client',o.livre==='Oui')+'<div id="fPayBox">'+chk('fPaye','Payé','',o.paye==='Oui')+'</div></div>'+
+  '<div id="fPmtBox"><label class="t">Moyen de paiement</label><select id="fPmt">'+opts(PAIEMENTS,o.paiement)+'</select></div>';
+ h+='<div class="fsec">🎁 Emballage & cadeaux</div><div class="grid2">'+chk('fMp','Marque-page','',o.mp==='Oui')+chk('fCarte','Carte merci',eur(R.c_carte||0)+' / livre',V[29]==='Oui')+chk('fSoie','Papier de soie noir',eur(R.c_soie||0)+' / livre',V[30]==='Oui')+chk('fEtiq','Étiquette',eur(R.c_etiq||0)+' / livre',V[31]==='Oui')+chk('fEnvl','Enveloppe',eur(R.c_env||0)+' / envoi',V[32]==='Oui')+'</div>'+
+  '<div class="kitcost" id="fKit"></div>';
+ h+='<div class="fsec">📦 Envoi</div>'+chk('fEnv','À envoyer par Mondial Relay','',env)+'<div id="fEnvBox">'+inp('fNomL','Nom de livraison',o.nom,'Prénom et nom')+inp('fRue','Rue et numéro',o.rue,'Ex. 12 rue des Lilas')+inp('fCompl','Complément',o.compl,'Bâtiment, étage… (facultatif)')+
   '<div class="two"><div>'+inp('fCp','Code postal',o.cp)+'</div><div>'+inp('fVille','Ville',o.ville)+'</div></div><label class="t">Pays</label><select id="fPays">'+opts(['FR','BE','LU','CH','NL','DE'],o.pays||'FR')+'</select>'+
   inp('fRelais','Point relais',o.relais,'Nom et adresse (facultatif)')+inp('fColis','N° de colis',o.colis,'Ex. 8J0233…')+'</div>';
- h+='<div class="fsec">Contact</div>'+inp('fTel','Téléphone',o.tel,'Facultatif','tel')+inp('fMail','E-mail',o.email,'Facultatif','email');
- if(!n){h+='<div class="fsec">Calculé automatiquement</div><div class="ln"><span>Statut</span><b>'+esc(o.statut)+'</b></div><div class="ln"><span>Montant</span><b>'+eur(o.montant)+'</b></div>'+
-  (o.v[24]!==''&&o.v[24]!=null?'<div class="ln"><span>Bénéfice</span><b>'+eur(num(o.v[24]))+'</b></div>':'')+(o.v[22]?'<div class="ln"><span>Frais de paiement</span><b>'+eur(num(o.v[22]))+'</b></div>':'')}
+ h+='<div class="fsec">☎️ Contact</div>'+inp('fTel','Téléphone',o.tel,'Facultatif','tel')+inp('fMail','E-mail',o.email,'Facultatif','email');
+ if(!n){h+='<div class="fsec">🧮 Calculé automatiquement</div><div class="ln"><span>Statut</span><b>'+esc(o.statut)+'</b></div><div class="ln"><span>Montant</span><b>'+eur(o.montant)+'</b></div>'+
+  (V[24]!==''&&V[24]!=null?'<div class="ln"><span>Bénéfice de la vente</span><b class="pos">'+eur(num(V[24]))+'</b></div>':'')+(V[22]?'<div class="ln"><span>Frais de paiement</span><b>'+eur(num(V[22]))+'</b></div>':'')}
  h+='<div class="actions"><button class="btn" onclick="'+(n?'ajouter()':'enregistrer()')+'">'+(n?'Ajouter la vente':'Enregistrer')+'</button>'+(n?'':'<button class="btn soft" onclick="fermer()">Annuler</button>')+'</div>';
  return h+'</div>'}
 function el(id){return document.getElementById(id)}
-function initFiche(){var sync=function(){var env=el('fEnv').checked||el('fCan').value==='Site laeria.com';el('fEnvBox').style.display=env?'':'none';el('fDepBox').style.display=env?'':'none';
-  var c=el('fCan').value;el('fPayBox').style.display=(c==='Cadeau'||c==='Bibliothèque royale')?'none':'';presets(true)};
- var defauts=function(){if(FO)return;var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com';el('fLivre').checked=!(env||c==='À confirmer');el('fPrep').checked=!env&&c!=='À confirmer';el('fDep').checked=false;el('fPaye').checked=false};
- el('fEnv').onchange=function(){defauts();sync()};el('fCan').addEventListener('change',function(){if(el('fCan').value==='Site laeria.com')el('fEnv').checked=true;defauts();sync()});sync()}
-function presets(garder){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com',L;
- if(c==='À confirmer')L=[['Réservation à confirmer','']];
- else if(env)L=[['À préparer','p0 d0 l0'],['Préparé · à déposer','p1 d0 l0'],['Déposé · en route','p1 d1 l0'],['Reçu par le client','p1 d1 l1']];
+function copierChamp(id,btn){var v=el(id).value;if(!v){toast('Champ vide');return}copier(v,btn)}
+function majKit(){var R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),c=(el('fCarte').checked?R.c_carte||0:0)+(el('fSoie').checked?R.c_soie||0:0)+(el('fEtiq').checked?R.c_etiq||0:0),t=c*l+(el('fEnvl').checked?R.c_env||0:0);
+ el('fKit').innerHTML=t?'Coût emballage de cette vente : <b>'+eur(t)+'</b>':'Aucun élément d\'emballage coché'}
+function initFiche(){var sync=function(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com';el('fEnvBox').style.display=env?'':'none';el('fDepBox').style.display=env?'':'none';
+  var gratuit=(c==='Cadeau'||c==='Bibliothèque royale');el('fPayBox').style.display=gratuit?'none':'';el('fPmtBox').style.display=gratuit?'none':'';presets()};
+ el('fEnv').onchange=sync;el('fCan').addEventListener('change',function(){if(el('fCan').value==='Site laeria.com')el('fEnv').checked=true;sync()});
+ // logique : remis, reçu ou déposé implique préparé ; décocher préparé décoche déposé
+ ['fLivre','fDep'].forEach(function(id){el(id).addEventListener('change',function(){if(this.checked)el('fPrep').checked=true})});
+ el('fPrep').addEventListener('change',function(){if(!this.checked){el('fDep').checked=false;el('fLivre').checked=false}});
+ ['fCarte','fSoie','fEtiq','fEnvl','fLiv'].forEach(function(id){el(id).addEventListener('input',majKit);el(id).addEventListener('change',majKit)});
+ sync();majKit()}
+function presets(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com',L;
+ if(!c)L=[];else if(c==='À confirmer')L=[['Réservation à confirmer','p0 l0']];
+ else if(env)L=[['À préparer','p0 d0 l0'],['Préparé · livraison à encoder / à déposer','p1 d0 l0'],['Déposé · en route','p1 d1 l0'],['Reçu par le client','p1 d1 l1']];
  else if(c==='Cadeau'||c==='Bibliothèque royale')L=[['À préparer · à remettre','p0 l0'],['Préparé · à remettre','p1 l0'],['Remis (terminé)','p1 l1']];
  else L=[['À préparer · à remettre · à payer','p0 l0 $0'],['Préparé · à remettre · à payer','p1 l0 $0'],['À remettre · déjà payé','p1 l0 $1'],['Remis · à payer','p1 l1 $0'],['Remis et payé (terminé)','p1 l1 $1']];
- el('fPreset').innerHTML='<option value="">— choisir —</option>'+L.map(function(x){return '<option value="'+x[1]+'">'+esc(x[0])+'</option>'}).join('')}
+ el('fPreset').innerHTML='<option value="">'+(c?'— choisir —':'— choisis d\'abord le type —')+'</option>'+L.map(function(x){return '<option value="'+x[1]+'">'+esc(x[0])+'</option>'}).join('')}
 function appliquer(v){if(!v)return;v.split(' ').forEach(function(t){var on=t.slice(-1)==='1',k=t.slice(0,-1);var id={p:'fPrep',d:'fDep',l:'fLivre','$':'fPaye'}[k];if(id)el(id).checked=on})}
-function lire(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com',oui=function(id){return el(id).checked?'Oui':'Non'},v=function(id){return el(id).value.trim()};
- var f={Client:v('fNom'),canal:c,Livres:Math.max(1,parseInt(v('fLiv'),10)||1),Date:v('fDate'),dedicace:v('fDed'),mp:oui('fMp'),notes:v('fNotes'),prepare:oui('fPrep'),'Envoyé':env?oui('fDep'):'Non',livre:oui('fLivre'),
-  paye:(c==='Cadeau'||c==='Bibliothèque royale')?'Oui':oui('fPaye'),paiement:(c==='Cadeau'||c==='Bibliothèque royale')?'':v('fPmt'),tel:v('fTel'),email:v('fMail')};
+function lire(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com',oui=function(id){return el(id).checked?'Oui':'Non'},v=function(id){return el(id).value.trim()},gratuit=(c==='Cadeau'||c==='Bibliothèque royale');
+ var f={Client:v('fNom'),canal:c,Livres:Math.max(1,parseInt(v('fLiv'),10)||1),Date:v('fDate'),dedicace:v('fDed'),mp:oui('fMp'),notes:v('fNotes'),
+  prepare:(el('fLivre').checked||(env&&el('fDep').checked))?'Oui':oui('fPrep'),'Envoyé':env?oui('fDep'):'Non',livre:oui('fLivre'),
+  paye:gratuit?'Oui':oui('fPaye'),paiement:gratuit?'':v('fPmt'),tel:v('fTel'),email:v('fMail'),
+  'Carte merci':oui('fCarte'),'Papier de soie':oui('fSoie'),'Étiquette':oui('fEtiq'),'Enveloppe':oui('fEnvl')};
  ['nom:fNomL','rue:fRue','compl:fCompl','cp:fCp','ville:fVille','pays:fPays','relais:fRelais','colis:fColis'].forEach(function(x){var p=x.split(':');f[p[0]]=env?v(p[1]):''});
  if(!env)f.colis=v('fColis');return f}
-var TXT={cp:1,tel:1};
-function valeurActuelle(o,k){var m={Client:o.client,canal:o.canal,Livres:o.livres,Date:o.v[3]||'',dedicace:o.dedicace,mp:o.mp,notes:o.notes,prepare:o.prepare||'Non','Envoyé':(o.v[27]||'Non'),livre:o.livre,paye:o.paye,paiement:o.paiement,tel:o.tel,email:o.email,nom:o.nom,rue:o.rue,compl:o.compl,cp:o.cp,ville:o.ville,pays:o.pays,relais:o.relais,colis:o.colis};return String(m[k]==null?'':m[k])}
-function enregistrer(){var o=FO,f=lire(),ch={};if(!f.Client){toast('Indique un nom');return}
- Object.keys(f).forEach(function(k){var nv=String(f[k]),av=valeurActuelle(o,k);if((k==='prepare'||k==='Envoyé')&&av==='')av='Non';if(nv!==av)ch[k]=TXT[k]&&nv?"'"+nv:f[k]});
+var TXT={cp:1,tel:1},NONVIDE={prepare:1,'Envoyé':1,'Carte merci':1,'Papier de soie':1,'Étiquette':1,'Enveloppe':1,mp:1};
+function valeurActuelle(o,k){var V=o.v||[],m={Client:o.client,canal:o.canal,Livres:o.livres,Date:V[3]||'',dedicace:o.dedicace,mp:o.mp,notes:o.notes,prepare:o.prepare,'Envoyé':V[27],livre:o.livre,paye:o.paye,paiement:o.paiement,tel:o.tel,email:o.email,nom:o.nom,rue:o.rue,compl:o.compl,cp:o.cp,ville:o.ville,pays:o.pays,relais:o.relais,colis:o.colis,
+  'Carte merci':V[29],'Papier de soie':V[30],'Étiquette':V[31],'Enveloppe':V[32]};var x=String(m[k]==null?'':m[k]);if(NONVIDE[k]&&x==='')x='Non';return x}
+function enregistrer(){var o=FO,f=lire(),ch={};if(!f.Client){toast('Indique un nom');return}if(!f.canal){toast('Choisis le type de vente');return}
+ Object.keys(f).forEach(function(k){var nv=String(f[k]),av=valeurActuelle(o,k);if(nv!==av)ch[k]=TXT[k]&&nv?"'"+nv:f[k]});
  if(!Object.keys(ch).length){fermer();toast('Aucune modification');return}
  fermer();srv('majCommande',[o.row,o.client,ch],'Fiche enregistrée ✓')}
-function ajouter(){var f=lire();if(!f.Client){toast('Indique un nom');return}
+function ajouter(){var f=lire();if(!f.Client){toast('Indique un nom');return}if(!f.canal){toast('Choisis le type de vente');el('fCan').focus();return}
  var autres={};Object.keys(f).forEach(function(k){if(['Client','Livres','dedicace','paye','livre','Date'].indexOf(k)<0&&f[k]!=='')autres[k]=TXT[k]?"'"+f[k]:f[k]});
  if(f.Date&&f.Date!==aujourdhui())autres.Date=f.Date;
  srv('ajouterVente',[{nom:f.Client,livres:f.Livres,canal:'En direct',paye:f.paye==='Oui',livre:f.livre==='Oui',dedicace:f.dedicace,autres:autres}],'Vente ajoutée ✓');TAB='faire'}
-function fiche(i){var o=D.orders[i],m=el('modal');m.innerHTML='<div class="wrap"><div class="mhead"><div><img class="logo sm" src="https://raw.githubusercontent.com/Laeria226/laeria-site/main/_app/logo-laeria-app.png" alt="Laëria"><div class="brand">Fiche commande</div><h1 style="font-size:22px">'+esc(o.client)+'</h1></div><button class="icon-btn" onclick="fermer()">✕</button></div>'+ficheForm(o)+boutonSuppr(o).replace('<div class="foot">','<div class="foot" style="border:0">')+'</div>';
+function ouvrir(e,i){var t=e.target;if(t.closest&&t.closest('button,select,a,input,label,.foot'))return;fiche(i)}
+function fiche(i){var o=D.orders[i],m=el('modal');m.innerHTML='<div class="wrap"><div class="mhead"><div class="logo sm">Laëria</div><button class="icon-btn" onclick="fermer()" title="Fermer">✕</button></div><div class="fhead"><div class="brand">Fiche commande</div><h1>'+esc(o.client)+'</h1><div class="fst">'+pill(o)+tags(o)+'</div></div>'+ficheForm(o)+boutonSuppr(o).replace('<div class="foot">','<div class="foot" style="border:0">')+'</div>';
  m.classList.add('on');m.scrollTop=0;initFiche()}
 function fermer(){var m=el('modal');m.classList.remove('on');m.innerHTML=''}
 function ptrFin(){var p=document.getElementById('ptr');if(p){p.style.top='-46px';p.style.opacity=0}}
