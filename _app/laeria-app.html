@@ -22,7 +22,7 @@ h1{margin:2px 0 0;font-size:26px;letter-spacing:-.02em}
 .gauge{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}.gauge i{display:block;height:100%;background:currentColor;border-radius:6px}
 .banner{border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;margin-bottom:12px}
 .banner.ok{background:var(--ok-bg);color:var(--ok)}.banner.warn{background:var(--enc-bg);color:var(--enc)}
-.tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px;position:sticky;top:8px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px;position:sticky;top:6px;z-index:5;box-shadow:0 -6px 0 6px var(--bg),0 2px 8px rgba(0,0,0,.06)}
 .tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:600 14px inherit;font-family:inherit;padding:10px 4px;border-radius:10px;cursor:pointer}
 .tabs button.on{background:var(--navy);color:var(--bg)}
 .tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--line);color:var(--ink);font-size:12px}
@@ -58,15 +58,19 @@ label.t{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:1
 .chip.yes{background:var(--ok-bg);color:var(--ok);border-color:transparent}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:20;max-width:90vw}
-.toast.on{transform:translateX(-50%) translateY(0)}
-.loading{opacity:.55;pointer-events:none}
+.toast{opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s}.toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+.loading{pointer-events:none}#app.loading::before{content:'';position:fixed;left:0;top:0;height:3px;width:40%;background:var(--accent);z-index:50;animation:ld 1s ease-in-out infinite}@keyframes ld{0%{left:-40%}100%{left:100%}}
+.rs{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:10px;overflow:hidden}.rs h4{margin:0;padding:10px 14px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}.rs h4 b{color:var(--ink)}
+.rw{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer}.rw:active{background:var(--bg)}.rw .rn{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rw .rq{color:var(--muted);font-size:12px;white-space:nowrap}.rw .ra{font-weight:800;color:var(--env);white-space:nowrap;font-size:14px}.rw .tag{font-size:10.5px}.rw .chev{color:var(--muted)}
+.fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;border:0;background:linear-gradient(160deg,#e2b75e,#b07a2c);color:#1c1405;font-size:30px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:15;cursor:pointer;line-height:1}.fab.off{display:none}
+.hint{font-size:13px;color:var(--muted);padding:10px 12px;background:var(--bg);border-radius:10px;margin-top:6px}
 .searchbox{position:relative;margin-bottom:10px}.search{padding-right:46px}.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--line);color:var(--ink);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:14px}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.stlab{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}.stsel{width:auto;padding:6px 8px;border-radius:9px;font-size:13px;font-weight:600}
 #ptr{position:fixed;left:0;right:0;top:-46px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--muted);opacity:0;z-index:30;pointer-events:none}
 html,body{overscroll-behavior-y:contain}
 .del{display:block;margin:0 0 0 auto;border:0;background:none;color:var(--muted);font:600 13px inherit;font-family:inherit;cursor:pointer;padding:6px 2px}.del.arm{background:var(--enc);color:#fff;padding:9px 14px;border-radius:10px}
 @media (max-width:400px){.wrap{padding:10px 10px 80px}h1{font-size:22px}.brand{font-size:10px}.kpis{gap:8px}.kpi{padding:10px 11px}.kpi .l{font-size:9.5px}.kpi .v{font-size:21px;white-space:nowrap}
-.tabs{padding:3px;gap:2px;top:4px}.tabs button{font-size:12.5px;padding:8px 2px;line-height:1.2}.tabs .n{display:block;width:max-content;margin:3px auto 0;font-size:11px}
+.tabs{padding:3px;gap:2px;top:4px;box-shadow:0 -4px 0 4px var(--bg),0 2px 8px rgba(0,0,0,.06)}.tabs button{font-size:12.5px;padding:8px 2px;line-height:1.2}.tabs .n{display:block;width:max-content;margin:3px auto 0;font-size:11px}
 .banner{font-size:12.5px;padding:9px 10px}.card{padding:12px}.name{font-size:15px}.pill{font-size:11px;padding:3px 7px}.btn{min-width:0;font-size:13px;padding:10px 8px}.f .k{width:78px}.section{font-size:11px;margin:14px 2px 6px}}
 .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .box{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -114,15 +118,15 @@ html,body{overscroll-behavior-y:contain}
 <div id="banner"></div>
 <nav class="tabs" id="tabs"></nav>
 <main id="vue"><div class="empty">Chargement…</div></main>
-</div><div class="toast" id="toast"></div>
+</div><button class="fab" id="fab" title="Nouvelle vente" onclick="TAB='ajout';rendre();window.scrollTo(0,0)">+</button><div class="toast" id="toast"></div>
 <script>
-var D=null,TAB='faire',Q='';
+var D=null,TAB='resume',Q='',RES_OUV=false;
 var LBL={'À préparer':['p-env','À préparer'],'Préparé':['p-pret','Préparé'],'Envoyé':['p-route','Envoyé'],'À envoyer':['p-env','À envoyer'],'À encaisser':['p-enc','À encaisser'],'À remettre':['p-rem','À remettre'],'Terminé':['p-ok','Terminé'],'Réservation':['p-res','Réservation']};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function eur(n){return (Math.round(n*100)/100).toFixed(2).replace('.',',')+' €'}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2200)}
 function aEncaisser(o){return o.paye!=='Oui'&&(o.canal==='En direct'||o.canal==='Site laeria.com')}
-function alerte(o){if(o.canal!=='Site laeria.com')return'';
+function alerte(o){if(!expedie(o))return'';
  if(o.nom.indexOf('@')>=0)return'Nom de livraison = e-mail';
  if(!/[0-9]/.test(o.rue))return'Adresse sans numéro de rue';
  if(!o.cp||!o.ville||!o.tel)return'Code postal, ville ou téléphone manquant';
@@ -148,15 +152,33 @@ function rendre(){var O=D.orders;
  document.querySelector('.kpi.stock .gauge').style.color=getComputedStyle(document.querySelector('.kpi.stock .v')).color;
  var nbAl=env.filter(function(o){return alerte(o)}).length;
  document.getElementById('banner').innerHTML=nbAl?'<div class="banner warn">⚠ '+nbAl+' adresse(s) à vérifier avant l\'envoi</div>':'<div class="banner ok">✓ Tout est en ordre · mis à jour à '+esc(D.maj)+'</div>';
- var T=[['faire','À faire',env.length+enc.length+rem.length],['envois','Colis',env.length+route.length],['tout','Tout',O.length],['stats','Chiffres',''],['ajout','+ Vente','']];
+ var T=[['resume','Résumé',''],['faire','À faire',env.length+enc.length+rem.length],['envois','Colis',env.length+route.length],['tout','Tout',O.length],['stats','Chiffres','']];
  document.getElementById('tabs').innerHTML=T.map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" onclick="TAB=\''+t[0]+'\';rendre()">'+t[1]+(t[2]!==''?'<span class="n">'+t[2]+'</span>':'')+'</button>'}).join('');
  var v=document.getElementById('vue');
  if(TAB==='ajout'){v.innerHTML=formulaire();initFiche()}
  else if(TAB==='stats'){v.innerHTML=stats()}
+ else if(TAB==='resume'){v.innerHTML=resume()}
  else{v.innerHTML='<div class="searchbox"><input id="q" class="search" type="text" enterkeyhint="search" autocomplete="off" placeholder="🔍 Rechercher un nom, une ville, un e-mail…" value="'+esc(Q)+'" oninput="Q=this.value;remplir()"><button class="clear" title="Effacer" onclick="Q=\'\';document.getElementById(\'q\').value=\'\';remplir()">✕</button></div><div id="liste"></div>';remplir()}
- document.getElementById('kpis').style.display=document.getElementById('banner').style.display=(TAB==='faire'?'':'none');
- document.getElementById('titre').textContent={faire:"Aujourd'hui",envois:'Colis Mondial Relay',tout:'Toutes les commandes',stats:'Chiffres',ajout:'Nouvelle vente'}[TAB]}
+ document.getElementById('kpis').style.display=document.getElementById('banner').style.display=(TAB==='resume'?'':'none');el('fab').className='fab'+(TAB==='ajout'?' off':'');
+ document.getElementById('titre').textContent={resume:"Aujourd'hui",faire:'À faire',envois:'Colis Mondial Relay',tout:'Toutes les commandes',stats:'Chiffres',ajout:'Nouvelle vente'}[TAB]}
 function idx(o){return D.orders.indexOf(o)}
+function resume(){var O=D.orders,f=function(t){return O.filter(t)};
+ var G=[['📦','Colis à préparer',f(function(o){return o.statut==='À préparer'}),'Préparer · encoder'],
+  ['🏷','Livraison à encoder',f(function(o){return o.statut==='Préparé'&&!o.colis}),'Créer l\'étiquette'],
+  ['📮','À déposer',f(function(o){return o.statut==='Préparé'&&!!o.colis}),'Déposer en point relais'],
+  ['🎁','Livre à préparer',f(function(o){return o.statut==='À remettre'&&!prep(o)}),'Dédicacer · emballer'],
+  ['🤝','À remettre',f(function(o){return o.statut==='À remettre'&&prep(o)}),'Prêt, à donner'],
+  ['💶','À encaisser',f(function(o){return o.statut==='À encaisser'}),'Remis, pas payé'],
+  ['🚚','En route',f(function(o){return o.statut==='Envoyé'}),'Attendre la réception'],
+  ['❓','Réservations',f(function(o){return o.statut==='Réservation'}),'À confirmer']];
+ var h='',rien=true;
+ G.forEach(function(g){if(!g[2].length)return;if(g[0]!=='❓'&&g[0]!=='🚚')rien=false;
+  var tot=somme(g[2].filter(aEncaisser),function(o){return o.montant});
+  var ferme=g[0]==='❓'&&!RES_OUV;
+  h+='<div class="rs"><h4'+(g[0]==='❓'?' style="cursor:pointer" onclick="RES_OUV=!RES_OUV;rendre()"':'')+'><span>'+g[0]+' '+g[1]+' · <b>'+g[2].length+'</b></span><span>'+(tot&&g[0]!=='❓'?eur(tot):esc(g[0]==='❓'?(ferme?'Afficher ▾':'Masquer ▴'):g[3]))+'</span></h4>'+
+   (ferme?[]:g[2]).map(function(o){var pay=g[0]!=='❓'&&aEncaisser(o);return '<div class="rw" onclick="fiche('+idx(o)+')"><span class="rn">'+esc(o.client)+'</span>'+(o.livres>1?'<span class="rq">'+o.livres+' liv.</span>':'')+(o.dedicace&&o.dedicace!=='Non'&&g[0]!=='❓'&&o.livre!=='Oui'?'<span class="rq">✍</span>':'')+(pay?'<span class="tag t-warn">'+eur(o.montant)+'</span>':'')+'<span class="chev">›</span></div>'}).join('')+'</div>'});
+ if(rien)h='<div class="empty">🎉 Rien à faire pour le moment</div>'+h;
+ return h}
 function pill(o){var p=LBL[o.statut]||['p-res',o.statut];return '<span class="pill '+p[0]+'">'+esc(p[1])+'</span>'}
 function prep(o){return o.prepare==='Oui'}
 function expedie(o){return o.canal==='Site laeria.com'||!!String(o.rue||'').trim()}
@@ -202,7 +224,7 @@ function envoi(o){var i=idx(o),a=alerte(o);
   h+='<div class="actions"><button class="btn" onclick="prepare('+i+')">📦 Colis préparé ✓</button></div>'+boutonSuppr(o)+'</div>';return h}
  h+='<label class="t">N° de colis Mondial Relay</label><input id="colis'+i+'" value="'+esc(o.colis)+'" placeholder="Ex. 8J0233…">';
  h+='<div class="actions"><button class="btn soft" onclick="maj('+i+',{prepare:\'Non\'},\'Remis à préparer\')">↩ Pas encore préparé</button>'+(o.colis?'<button class="btn soft" onclick="noterColis('+i+')">Modifier le n°</button></div><div class="actions"><button class="btn" onclick="envoye('+i+')">📮 Déposé chez Mondial Relay ✓</button></div>':'<button class="btn" onclick="noterColis('+i+')">🏷 Livraison encodée ✓</button></div>')+boutonSuppr(o)+'</div>';return h}
-function prepare(i){var c=document.getElementById('colis'+i).value.trim();var ch={prepare:'Oui'};if(c)ch.colis=c;maj(i,ch,c?'Colis préparé ✓ · à déposer':'Colis préparé ✓ · livraison à encoder')}
+function prepare(i){var c=document.getElementById('colis'+i).value.trim();var ch={prepare:'Oui'},o=D.orders[i];if(c)ch.colis=c;if(!(num(o.v&&o.v[32])>0))ch['Enveloppes']=2;maj(i,ch,c?'Colis préparé ✓ · à déposer':'Colis préparé ✓ · livraison à encoder')}
 function envoye(i){var c=document.getElementById('colis'+i).value.trim();var ch={'Envoyé':'Oui',prepare:'Oui'};if(c)ch.colis=c;maj(i,ch,'Colis déposé · envoyé ✓')}
 function noterColis(i){var c=document.getElementById('colis'+i).value.trim();if(!c){toast('Écris le n° de colis Mondial Relay');return}maj(i,{colis:c},'Livraison encodée ✓ · à déposer')}
 function sansAccent(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
@@ -268,8 +290,8 @@ function stats(){var R=recap(),O=D.orders,tir=R.tirage||150,stock=Number(D.stock
   donut(Object.keys(P).map(function(k,j){return [({FR:'🇫🇷 France',BE:'🇧🇪 Belgique',LU:'🇱🇺 Luxembourg',CH:'🇨🇭 Suisse'}[k]||k),P[k].length,['#4f6bed','#e8871e','#0ea5a4','#e5487a'][j%4]]}),site.length,'envois')+
   '<div class="sep"></div>'+donut(Object.keys(M).map(function(k,j){var fr=somme(M[k],function(o){return num(o.v&&o.v[22])});return [k,M[k].length,['#8b5cf6','#1f9d55','#e5487a','#64748b'][j%4],M[k].length+' · frais moy. '+eur(fr/M[k].length)]}),site.length,'paiements')+'</div>';
  // emballage
- var it=[['🔖 Marque-pages',function(o){return o.mp==='Oui'}],['💌 Cartes merci',function(o){return o.v&&o.v[29]==='Oui'}],['🖤 Papier de soie',function(o){return o.v&&o.v[30]==='Oui'}],['🏷 Étiquettes',function(o){return o.v&&o.v[31]==='Oui'}],['✉️ Enveloppes',function(o){return o.v&&o.v[32]==='Oui'}]];
- h+='<div class="box"><h3>🎁 Emballage & cadeaux</h3><div class="mini five">'+it.map(function(x,k){var L=ven.filter(x[1]),n=k===4?L.length:somme(L,function(o){return o.livres});return '<div style="--k:'+PAL[k]+'"><b>'+n+'</b><span>'+x[0]+'</span></div>'}).join('')+'</div><div class="meta" style="margin-top:8px">Coût total emballage '+eur(-(R.kits||0))+' · enveloppes '+eur(-(R.enveloppes||0))+'</div></div>';
+ var it=[['🔖 Marque-pages',function(o){return o.mp==='Oui'}],['💌 Cartes merci',function(o){return o.v&&o.v[29]==='Oui'}],['🖤 Papier de soie',function(o){return o.v&&o.v[30]==='Oui'}],['🏷 Étiquettes',function(o){return o.v&&o.v[31]==='Oui'}],['✉️ Enveloppes',function(o){return num(o.v&&o.v[32])>0}]];
+ h+='<div class="box"><h3>🎁 Emballage & cadeaux</h3><div class="mini five">'+it.map(function(x,k){var L=ven.filter(x[1]),n=k===4?somme(L,function(o){return num(o.v[32])}):somme(L,function(o){return o.livres});return '<div style="--k:'+PAL[k]+'"><b>'+n+'</b><span>'+x[0]+'</span></div>'}).join('')+'</div><div class="meta" style="margin-top:8px">Coût total emballage '+eur(-(R.kits||0))+' · enveloppes '+eur(-(R.enveloppes||0))+'</div></div>';
  // suivi
  var E=grp(O,function(o){return o.statut}),ORD=[['À préparer','p-env'],['Préparé','p-pret'],['Envoyé','p-route'],['À remettre','p-rem'],['À encaisser','p-enc'],['Réservation','p-res'],['Terminé','p-ok']];
  var ded=ven.filter(function(o){return o.dedicace&&o.dedicace!=='Non'}).length;
@@ -305,7 +327,7 @@ function suppr(i,btn){var o=D.orders[i];
  if(!btn.dataset.arm){btn.dataset.arm='1';btn.classList.add('arm');btn.textContent='Confirmer : supprimer « '+o.client+' » ?';
   clearTimeout(btn._t);btn._t=setTimeout(function(){delete btn.dataset.arm;btn.classList.remove('arm');btn.textContent='🗑 Supprimer'},5000);return}
  srv('supprimerCommande',[o.row,o.client],'Commande supprimée · copie dans l\'onglet Corbeille')}
-var TYPES=[['En direct','En direct'],['Cadeau','Cadeau (offert)'],['À confirmer','Réservation (à confirmer)'],['Site laeria.com','Site laeria.com'],['Bibliothèque royale','Bibliothèque royale / dépôt légal']];
+var TYPES=[['En direct','En direct'],['Cadeau','Cadeau (offert)'],['À confirmer','Réservation (à confirmer)'],['Site laeria.com','Site laeria.com']];
 var PAIEMENTS=['','Espèces','Wero','Virement','Carte','PayPal','Bancontact','Lydia','Chèque','Autre'];
 var FO=null;
 function aujourdhui(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
@@ -319,13 +341,13 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
  var R=recap();
  var h='<div class="card fiche">';
  h+='<div class="fsec">👤 La vente</div>'+inp('fNom','Nom du client',o.client,'Ex. Justine (Thomas)')+
-  '<label class="t">Type de vente</label><select id="fCan">'+(n?'<option value="" selected>— Choisir le type de vente —</option>':'')+TYPES.map(function(t){return '<option value="'+esc(t[0])+'"'+(!n&&t[0]===o.canal?' selected':'')+'>'+esc(t[1])+'</option>'}).join('')+'</select>'+
+  '<label class="t">Type de vente</label><select id="fCan">'+(n?'<option value="" selected>— Choisir le type de vente —</option>':'')+TYPES.concat(!n&&o.canal==='Bibliothèque royale'?[['Bibliothèque royale','Bibliothèque royale (dépôt légal)']]:[]).map(function(t){return '<option value="'+esc(t[0])+'"'+(!n&&t[0]===o.canal?' selected':'')+'>'+esc(t[1])+'</option>'}).join('')+'</select>'+
   '<div class="two"><div>'+inp('fLiv','Livres',o.livres,'1','number')+'</div><div>'+inp('fDate','Date',n?aujourdhui():(V[3]||''),'jj/mm/aaaa')+'</div></div>'+
   inp('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot (facultatif)')+inp('fNotes','Notes',o.notes,'Facultatif');
- h+='<div class="fsec">📍 Où en est-elle ?</div><label class="t">Raccourci de statut (coche les cases ci-dessous)</label><select id="fPreset" onchange="appliquer(this.value)"></select>'+
+ h+='<div class="fsec">📍 Où en est-elle ?</div><div id="fPresetBox"><label class="t">'+(n?'Statut de départ':'Changer d\'étape d\'un coup')+' <span style="font-weight:500">(coche les cases ci-dessous)</span></label><select id="fPreset" onchange="appliquer(this.value)"></select></div><div class="hint" id="fPresetHint">Choisis d\'abord le type de vente : les étapes possibles s\'afficheront ici.</div>'+
   '<div class="grid2">'+chk('fPrep','Préparé','dédicacé, prêt',o.prepare==='Oui')+'<div id="fDepBox">'+chk('fDep','Déposé','chez Mondial Relay',dep)+'</div>'+chk('fLivre','Remis / reçu','par le client',o.livre==='Oui')+'<div id="fPayBox">'+chk('fPaye','Payé','',o.paye==='Oui')+'</div></div>'+
   '<div id="fPmtBox"><label class="t">Moyen de paiement</label><select id="fPmt">'+opts(PAIEMENTS,o.paiement)+'</select></div>';
- h+='<div class="fsec">🎁 Emballage & cadeaux</div><div class="grid2">'+chk('fMp','Marque-page','',o.mp==='Oui')+chk('fCarte','Carte merci',eur(R.c_carte||0)+' / livre',V[29]==='Oui')+chk('fSoie','Papier de soie noir',eur(R.c_soie||0)+' / livre',V[30]==='Oui')+chk('fEtiq','Étiquette',eur(R.c_etiq||0)+' / livre',V[31]==='Oui')+chk('fEnvl','Enveloppe',eur(R.c_env||0)+' / envoi',V[32]==='Oui')+'</div>'+
+ h+='<div class="fsec">🎁 Emballage & cadeaux</div><div class="grid2">'+chk('fMp','Marque-page','',o.mp==='Oui')+chk('fCarte','Carte merci',eur(R.c_carte||0)+' / livre',V[29]==='Oui')+chk('fSoie','Papier de soie noir',eur(R.c_soie||0)+' / livre',V[30]==='Oui')+chk('fEtiq','Étiquette',eur(R.c_etiq||0)+' / livre',V[31]==='Oui')+'<label class="toggle"><span>Enveloppes<small>'+eur(R.c_env||0)+' pièce · 2 par colis</small></span><select id="fEnvl" class="stsel">'+[0,1,2,3,4].map(function(k){return '<option value="'+k+'"'+((num(V[32])||0)===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>'+'</div>'+
   '<div class="kitcost" id="fKit"></div>';
  h+='<div class="fsec">📦 Envoi</div>'+chk('fEnv','À envoyer par Mondial Relay','',env)+'<div id="fEnvBox">'+inp('fNomL','Nom de livraison',o.nom,'Prénom et nom')+inp('fRue','Rue et numéro',o.rue,'Ex. 12 rue des Lilas')+inp('fCompl','Complément',o.compl,'Bâtiment, étage… (facultatif)')+
   '<div class="two"><div>'+inp('fCp','Code postal',o.cp)+'</div><div>'+inp('fVille','Ville',o.ville)+'</div></div><label class="t">Pays</label><select id="fPays">'+opts(['FR','BE','LU','CH','NL','DE'],o.pays||'FR')+'</select>'+
@@ -337,11 +359,11 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
  return h+'</div>'}
 function el(id){return document.getElementById(id)}
 function copierChamp(id,btn){var v=el(id).value;if(!v){toast('Champ vide');return}copier(v,btn)}
-function majKit(){var R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),c=(el('fCarte').checked?R.c_carte||0:0)+(el('fSoie').checked?R.c_soie||0:0)+(el('fEtiq').checked?R.c_etiq||0:0),t=c*l+(el('fEnvl').checked?R.c_env||0:0);
- el('fKit').innerHTML=t?'Coût emballage de cette vente : <b>'+eur(t)+'</b>':'Aucun élément d\'emballage coché'}
+function majKit(){var R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),c=(el('fCarte').checked?R.c_carte||0:0)+(el('fSoie').checked?R.c_soie||0:0)+(el('fEtiq').checked?R.c_etiq||0:0),ne=parseInt(el('fEnvl').value,10)||0,t=c*l+ne*(R.c_env||0);
+ el('fKit').innerHTML=t?'Coût emballage de cette vente : <b>'+eur(t)+'</b>'+(c?' · '+eur(c)+' × '+l+' livre'+(l>1?'s':''):'')+(ne?' + '+ne+' enveloppe'+(ne>1?'s':''):''):'Aucun élément d\'emballage coché'}
 function initFiche(){var sync=function(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com';el('fEnvBox').style.display=env?'':'none';el('fDepBox').style.display=env?'':'none';
   var gratuit=(c==='Cadeau'||c==='Bibliothèque royale');el('fPayBox').style.display=gratuit?'none':'';el('fPmtBox').style.display=gratuit?'none':'';presets()};
- el('fEnv').onchange=sync;el('fCan').addEventListener('change',function(){if(el('fCan').value==='Site laeria.com')el('fEnv').checked=true;sync()});
+ el('fEnv').onchange=function(){if(el('fEnv').checked&&el('fEnvl').value==='0'){el('fEnvl').value='2';majKit()}sync()};el('fCan').addEventListener('change',function(){if(el('fCan').value==='Site laeria.com'&&!el('fEnv').checked){el('fEnv').checked=true;if(el('fEnvl').value==='0')el('fEnvl').value='2';majKit()}sync()});
  // logique : remis, reçu ou déposé implique préparé ; décocher préparé décoche déposé
  ['fLivre','fDep'].forEach(function(id){el(id).addEventListener('change',function(){if(this.checked)el('fPrep').checked=true})});
  el('fPrep').addEventListener('change',function(){if(!this.checked){el('fDep').checked=false;el('fLivre').checked=false}});
@@ -352,18 +374,18 @@ function presets(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laer
  else if(env)L=[['À préparer','p0 d0 l0'],['Préparé · livraison à encoder / à déposer','p1 d0 l0'],['Déposé · en route','p1 d1 l0'],['Reçu par le client','p1 d1 l1']];
  else if(c==='Cadeau'||c==='Bibliothèque royale')L=[['À préparer · à remettre','p0 l0'],['Préparé · à remettre','p1 l0'],['Remis (terminé)','p1 l1']];
  else L=[['À préparer · à remettre · à payer','p0 l0 $0'],['Préparé · à remettre · à payer','p1 l0 $0'],['À remettre · déjà payé','p1 l0 $1'],['Remis · à payer','p1 l1 $0'],['Remis et payé (terminé)','p1 l1 $1']];
- el('fPreset').innerHTML='<option value="">'+(c?'— choisir —':'— choisis d\'abord le type —')+'</option>'+L.map(function(x){return '<option value="'+x[1]+'">'+esc(x[0])+'</option>'}).join('')}
+ el('fPresetBox').style.display=c?'':'none';el('fPresetHint').style.display=c?'none':'';el('fPreset').innerHTML='<option value="">— choisir —</option>'+L.map(function(x){return '<option value="'+x[1]+'">'+esc(x[0])+'</option>'}).join('')}
 function appliquer(v){if(!v)return;v.split(' ').forEach(function(t){var on=t.slice(-1)==='1',k=t.slice(0,-1);var id={p:'fPrep',d:'fDep',l:'fLivre','$':'fPaye'}[k];if(id)el(id).checked=on})}
 function lire(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com',oui=function(id){return el(id).checked?'Oui':'Non'},v=function(id){return el(id).value.trim()},gratuit=(c==='Cadeau'||c==='Bibliothèque royale');
  var f={Client:v('fNom'),canal:c,Livres:Math.max(1,parseInt(v('fLiv'),10)||1),Date:v('fDate'),dedicace:v('fDed'),mp:oui('fMp'),notes:v('fNotes'),
   prepare:(el('fLivre').checked||(env&&el('fDep').checked))?'Oui':oui('fPrep'),'Envoyé':env?oui('fDep'):'Non',livre:oui('fLivre'),
   paye:gratuit?'Oui':oui('fPaye'),paiement:gratuit?'':v('fPmt'),tel:v('fTel'),email:v('fMail'),
-  'Carte merci':oui('fCarte'),'Papier de soie':oui('fSoie'),'Étiquette':oui('fEtiq'),'Enveloppe':oui('fEnvl')};
+  'Carte merci':oui('fCarte'),'Papier de soie':oui('fSoie'),'Étiquette':oui('fEtiq'),'Enveloppes':parseInt(el('fEnvl').value,10)||0};
  ['nom:fNomL','rue:fRue','compl:fCompl','cp:fCp','ville:fVille','pays:fPays','relais:fRelais','colis:fColis'].forEach(function(x){var p=x.split(':');f[p[0]]=env?v(p[1]):''});
  if(!env)f.colis=v('fColis');return f}
-var TXT={cp:1,tel:1},NONVIDE={prepare:1,'Envoyé':1,'Carte merci':1,'Papier de soie':1,'Étiquette':1,'Enveloppe':1,mp:1};
+var TXT={cp:1,tel:1},NONVIDE={prepare:1,'Envoyé':1,'Carte merci':1,'Papier de soie':1,'Étiquette':1,mp:1};
 function valeurActuelle(o,k){var V=o.v||[],m={Client:o.client,canal:o.canal,Livres:o.livres,Date:V[3]||'',dedicace:o.dedicace,mp:o.mp,notes:o.notes,prepare:o.prepare,'Envoyé':V[27],livre:o.livre,paye:o.paye,paiement:o.paiement,tel:o.tel,email:o.email,nom:o.nom,rue:o.rue,compl:o.compl,cp:o.cp,ville:o.ville,pays:o.pays,relais:o.relais,colis:o.colis,
-  'Carte merci':V[29],'Papier de soie':V[30],'Étiquette':V[31],'Enveloppe':V[32]};var x=String(m[k]==null?'':m[k]);if(NONVIDE[k]&&x==='')x='Non';return x}
+  'Carte merci':V[29],'Papier de soie':V[30],'Étiquette':V[31],'Enveloppes':String(num(V[32])||0)};var x=String(m[k]==null?'':m[k]);if(NONVIDE[k]&&x==='')x='Non';return x}
 function enregistrer(){var o=FO,f=lire(),ch={};if(!f.Client){toast('Indique un nom');return}if(!f.canal){toast('Choisis le type de vente');return}
  Object.keys(f).forEach(function(k){var nv=String(f[k]),av=valeurActuelle(o,k);if(nv!==av)ch[k]=TXT[k]&&nv?"'"+nv:f[k]});
  if(!Object.keys(ch).length){fermer();toast('Aucune modification');return}
@@ -371,7 +393,7 @@ function enregistrer(){var o=FO,f=lire(),ch={};if(!f.Client){toast('Indique un n
 function ajouter(){var f=lire();if(!f.Client){toast('Indique un nom');return}if(!f.canal){toast('Choisis le type de vente');el('fCan').focus();return}
  var autres={};Object.keys(f).forEach(function(k){if(['Client','Livres','dedicace','paye','livre','Date'].indexOf(k)<0&&f[k]!=='')autres[k]=TXT[k]?"'"+f[k]:f[k]});
  if(f.Date&&f.Date!==aujourdhui())autres.Date=f.Date;
- srv('ajouterVente',[{nom:f.Client,livres:f.Livres,canal:'En direct',paye:f.paye==='Oui',livre:f.livre==='Oui',dedicace:f.dedicace,autres:autres}],'Vente ajoutée ✓');TAB='faire'}
+ srv('ajouterVente',[{nom:f.Client,livres:f.Livres,canal:'En direct',paye:f.paye==='Oui',livre:f.livre==='Oui',dedicace:f.dedicace,autres:autres}],'Vente ajoutée ✓');TAB='resume'}
 function ouvrir(e,i){var t=e.target;if(t.closest&&t.closest('button,select,a,input,label,.foot'))return;fiche(i)}
 function fiche(i){var o=D.orders[i],m=el('modal');m.innerHTML='<div class="wrap"><div class="mhead"><div class="logo sm">Laëria</div><button class="icon-btn" onclick="fermer()" title="Fermer">✕</button></div><div class="fhead"><div class="brand">Fiche commande</div><h1>'+esc(o.client)+'</h1><div class="fst">'+pill(o)+tags(o)+'</div></div>'+ficheForm(o)+boutonSuppr(o).replace('<div class="foot">','<div class="foot" style="border:0">')+'</div>';
  m.classList.add('on');m.scrollTop=0;initFiche()}
@@ -384,12 +406,12 @@ function ptrFin(){var p=document.getElementById('ptr');if(p){p.style.top='-46px'
   p.style.top=(d-46)+'px';p.style.opacity=Math.min(1,d/60);p.textContent=d>=60?'↻ Relâche pour actualiser':'↓ Tire pour actualiser'},{passive:true});
  document.addEventListener('touchend',function(){if(y0===null)return;y0=null;if(d>=60){p.style.top='12px';p.style.opacity=1;p.textContent='Actualisation…';charger()}else ptrFin();d=0});
 })();
-(function(){var x0=null,y0=0,t0=0,ORD=['faire','envois','tout','stats','ajout'];
+(function(){var x0=null,y0=0,t0=0,ORD=['resume','faire','envois','tout','stats'];
  document.addEventListener('touchstart',function(e){var t=e.target;if(t.closest&&t.closest('input,select,textarea'))return x0=null;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
  document.addEventListener('touchend',function(e){if(x0===null)return;var c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;x0=null;
   if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-t0>700)return;
   if(el('modal').classList.contains('on')){if(dx>0)fermer();return}
-  var k=ORD.indexOf(TAB)+(dx<0?1:-1);if(k<0||k>=ORD.length)return;TAB=ORD[k];rendre();window.scrollTo(0,0);
+  if(TAB==='ajout'){if(dx>0){TAB='resume';rendre()}return}var k=ORD.indexOf(TAB)+(dx<0?1:-1);if(k<0||k>=ORD.length)return;TAB=ORD[k];rendre();window.scrollTo(0,0);
   var v=el('vue');v.style.transition='none';v.style.transform='translateX('+(dx<0?40:-40)+'px)';v.style.opacity=.3;requestAnimationFrame(function(){v.style.transition='transform .22s ease,opacity .22s ease';v.style.transform='none';v.style.opacity=1})},{passive:true});
 })();
 charger();
