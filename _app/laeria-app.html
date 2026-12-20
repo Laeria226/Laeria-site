@@ -279,10 +279,10 @@ function stats(){var R=recap(),O=D.orders,tir=R.tirage||150,stock=Number(D.stock
  h+='<div class="box"><h3>📚 Tirage</h3><div class="stack">'+[['Vendus',vendus,PAL[3]],['Autres sorties',Math.max(0,sortis-vendus),PAL[6]],['Réservés',somme(res,function(o){return o.livres}),PAL[2]],['Disponibles',Math.max(0,stock-somme(res,function(o){return o.livres})),'var(--line)']].map(function(x){return x[1]?'<i style="width:'+(x[1]/tir*100)+'%;background:'+x[2]+'" title="'+x[0]+'"></i>':''}).join('')+'</div>'+
   '<div class="leg row">'+[['Vendus',vendus,PAL[3]],['Autres sorties',Math.max(0,sortis-vendus),PAL[6]],['Réservés',somme(res,function(o){return o.livres}),PAL[2]],['Disponibles',Math.max(0,stock-somme(res,function(o){return o.livres})),'#cbd2e0']].map(function(x){return '<div><i style="background:'+x[2]+'"></i><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div></div>';
  // où va l'argent
- var postes=[['Livres + marque-pages',-(R.livres||0),'#e5487a'],['Emballage',-(R.kits||0),'#8b5cf6'],['Enveloppes',-(R.enveloppes||0),'#0ea5a4'],['Frais de paiement',-(R.frais||0),'#e8871e'],['Publicités',-(R.pub||0),'#64748b'],['Bénéfice net',net,'#1f9d55']];
+ var postes=[['Livres (impression)',-(R.livres||0),'#e5487a'],['Emballage (marque-page inclus)',-(R.kits||0),'#8b5cf6'],['Enveloppes',-(R.enveloppes||0),'#0ea5a4'],['Frais de paiement',-(R.frais||0),'#e8871e'],['Publicités',-(R.pub||0),'#64748b'],['Bénéfice net',net,'#1f9d55']];
  h+='<div class="box"><h3>💶 Où va l\'argent · sur '+eur(ca)+'</h3><div class="stack big">'+postes.map(function(x){return x[1]>0?'<i style="width:'+(x[1]/(ca||1)*100)+'%;background:'+x[2]+'"></i>':''}).join('')+'</div>'+
   postes.map(function(x){return '<div class="ln"><span><i class="dot" style="background:'+x[2]+'"></i>'+x[0]+'</span><b'+(x[0]==='Bénéfice net'?' class="pos"':'')+'>'+eur(x[1])+' <small>'+(ca?pct(x[1]/ca):'')+'</small></b></div>'}).join('')+
-  '<div class="meta" style="margin-top:6px">Par livre : coût '+eur(R.coutlivre||0)+' · emballage '+eur((R.c_carte||0)+(R.c_soie||0)+(R.c_etiq||0))+' · prix '+eur(R.prix||0)+'</div></div>';
+  '<div class="meta" style="margin-top:6px">Par livre : coût '+eur(R.coutlivre||0)+' · emballage '+eur((R.c_mp||0)+(R.c_carte||0)+(R.c_soie||0)+(R.c_etiq||0))+' · prix '+eur(R.prix||0)+'</div></div>';
  // canaux
  var G=grp(ven,function(o){return o.canal}),K=Object.keys(G).sort(function(a,b){return somme(G[b],function(o){return o.livres})-somme(G[a],function(o){return o.livres})});
  var tl=somme(ven,function(o){return o.livres});
@@ -350,7 +350,7 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
  h+='<div class="fsec">📍 Où en est-elle ?</div><div id="fPresetBox"><label class="t">'+(n?'Statut de départ':'Changer d\'étape d\'un coup')+' <span style="font-weight:500">(coche les cases ci-dessous)</span></label><select id="fPreset" onchange="appliquer(this.value)"></select></div><div class="hint" id="fPresetHint">Choisis d\'abord le type de vente : les étapes possibles s\'afficheront ici.</div>'+
   '<div class="grid2">'+chk('fPrep','Préparé','dédicacé, prêt',o.prepare==='Oui')+'<div id="fDepBox">'+chk('fDep','Déposé','chez Mondial Relay',dep)+'</div>'+chk('fLivre','Remis / reçu','par le client',o.livre==='Oui')+'<div id="fPayBox">'+chk('fPaye','Payé','',o.paye==='Oui')+'</div></div>'+
   '<div id="fPmtBox"><label class="t">Moyen de paiement</label><select id="fPmt">'+opts(PAIEMENTS,o.paiement)+'</select></div>';
- h+='<div class="fsec">🎁 Emballage & cadeaux</div><div class="grid2">'+chk('fMp','Marque-page','',o.mp==='Oui')+chk('fCarte','Carte merci',eur(R.c_carte||0)+' / livre',V[29]==='Oui')+chk('fSoie','Papier de soie noir',eur(R.c_soie||0)+' / livre',V[30]==='Oui')+chk('fEtiq','Étiquette',eur(R.c_etiq||0)+' / livre',V[31]==='Oui')+'<label class="toggle"><span>Enveloppes<small>'+eur(R.c_env||0)+' pièce · 2 par colis</small></span><select id="fEnvl" class="stsel">'+[0,1,2,3,4].map(function(k){return '<option value="'+k+'"'+((num(V[32])||0)===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>'+'</div>'+
+ h+='<div class="fsec">🎁 Emballage & cadeaux</div><div class="grid2">'+chk('fMp','Marque-page',eur(R.c_mp||0)+' / livre',o.mp==='Oui')+chk('fCarte','Carte merci',eur(R.c_carte||0)+' / livre',V[29]==='Oui')+chk('fSoie','Papier de soie noir',eur(R.c_soie||0)+' / livre',V[30]==='Oui')+chk('fEtiq','Étiquette',eur(R.c_etiq||0)+' / livre',V[31]==='Oui')+'<label class="toggle"><span>Enveloppes<small>'+eur(R.c_env||0)+' pièce · 2 par colis</small></span><select id="fEnvl" class="stsel">'+[0,1,2,3,4].map(function(k){return '<option value="'+k+'"'+((num(V[32])||0)===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>'+'</div>'+
   '<div class="kitcost" id="fKit"></div>';
  h+='<div class="fsec">📦 Envoi</div>'+chk('fEnv','À envoyer par Mondial Relay','',env)+'<div id="fEnvBox">'+inp('fNomL','Nom de livraison',o.nom,'Prénom et nom')+inp('fRue','Rue et numéro',o.rue,'Ex. 12 rue des Lilas')+inp('fCompl','Complément',o.compl,'Bâtiment, étage… (facultatif)')+
   '<div class="two"><div>'+inp('fCp','Code postal',o.cp)+'</div><div>'+inp('fVille','Ville',o.ville)+'</div></div><label class="t">Pays</label><select id="fPays">'+opts(['FR','BE','LU','CH','NL','DE'],o.pays||'FR')+'</select>'+
@@ -362,7 +362,7 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
  return h+'</div>'}
 function el(id){return document.getElementById(id)}
 function copierChamp(id,btn){var v=el(id).value;if(!v){toast('Champ vide');return}copier(v,btn)}
-function majKit(){var R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),c=(el('fCarte').checked?R.c_carte||0:0)+(el('fSoie').checked?R.c_soie||0:0)+(el('fEtiq').checked?R.c_etiq||0:0),ne=parseInt(el('fEnvl').value,10)||0,t=c*l+ne*(R.c_env||0);
+function majKit(){var R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),c=(el('fMp').checked?R.c_mp||0:0)+(el('fCarte').checked?R.c_carte||0:0)+(el('fSoie').checked?R.c_soie||0:0)+(el('fEtiq').checked?R.c_etiq||0:0),ne=parseInt(el('fEnvl').value,10)||0,t=c*l+ne*(R.c_env||0);
  el('fKit').innerHTML=t?'Coût emballage de cette vente : <b>'+eur(t)+'</b>':'Aucun élément d\'emballage coché'}
 function initFiche(){var sync=function(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com';el('fEnvBox').style.display=env?'':'none';el('fDepBox').style.display=env?'':'none';
   var gratuit=(c==='Cadeau'||c==='Bibliothèque royale');el('fPayBox').style.display=gratuit?'none':'';el('fPmtBox').style.display=gratuit?'none':'';presets()};
@@ -370,7 +370,7 @@ function initFiche(){var sync=function(){var c=el('fCan').value,env=el('fEnv').c
  // logique : remis, reçu ou déposé implique préparé ; décocher préparé décoche déposé
  ['fLivre','fDep'].forEach(function(id){el(id).addEventListener('change',function(){if(this.checked)el('fPrep').checked=true})});
  el('fPrep').addEventListener('change',function(){if(!this.checked){el('fDep').checked=false;el('fLivre').checked=false}});
- ['fCarte','fSoie','fEtiq','fEnvl','fLiv'].forEach(function(id){el(id).addEventListener('input',majKit);el(id).addEventListener('change',majKit)});
+ ['fMp','fCarte','fSoie','fEtiq','fEnvl','fLiv'].forEach(function(id){el(id).addEventListener('input',majKit);el(id).addEventListener('change',majKit)});
  sync();majKit()}
 function presets(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com',L;
  if(!c)L=[];else if(c==='À confirmer')L=[['Réservation à confirmer','p0 l0']];
