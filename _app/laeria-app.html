@@ -60,12 +60,15 @@ label.t{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:1
 .toast.on{transform:translateX(-50%) translateY(0)}
 .loading{opacity:.55;pointer-events:none}
 .searchbox{position:relative;margin-bottom:10px}.search{padding-right:46px}.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--line);color:var(--ink);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:14px}
-.del{display:block;margin:12px 0 0 auto;border:0;background:none;color:var(--muted);font:600 13px inherit;font-family:inherit;cursor:pointer;padding:6px 2px}.del.arm{background:var(--enc);color:#fff;padding:9px 14px;border-radius:10px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.stlab{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}.stsel{width:auto;padding:6px 8px;border-radius:9px;font-size:13px;font-weight:600}
+#ptr{position:fixed;left:0;right:0;top:-46px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--muted);opacity:0;z-index:30;pointer-events:none}
+html,body{overscroll-behavior-y:contain}
+.del{display:block;margin:0 0 0 auto;border:0;background:none;color:var(--muted);font:600 13px inherit;font-family:inherit;cursor:pointer;padding:6px 2px}.del.arm{background:var(--enc);color:#fff;padding:9px 14px;border-radius:10px}
 @media (max-width:400px){.wrap{padding:10px 10px 80px}h1{font-size:22px}.brand{font-size:10px}.kpis{gap:8px}.kpi{padding:10px 11px}.kpi .l{font-size:9.5px}.kpi .v{font-size:21px;white-space:nowrap}
 .tabs{padding:3px;gap:2px;top:4px}.tabs button{font-size:12.5px;padding:8px 2px;line-height:1.2}.tabs .n{display:block;width:max-content;margin:3px auto 0;font-size:11px}
 .banner{font-size:12.5px;padding:9px 10px}.card{padding:12px}.name{font-size:15px}.pill{font-size:11px;padding:3px 7px}.btn{min-width:0;font-size:13px;padding:10px 8px}.f .k{width:78px}.section{font-size:11px;margin:14px 2px 6px}}
 </style></head>
-<body><div class="wrap" id="app">
+<body><div id="ptr"></div><div class="wrap" id="app">
 <header><div><div class="brand">Laëria · Commandes</div><h1 id="titre">Aujourd'hui</h1></div><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></header>
 <div id="kpis" class="kpis"></div>
 <div id="banner"></div>
@@ -85,8 +88,8 @@ function alerte(o){if(o.canal!=='Site laeria.com')return'';
  if(!o.cp||!o.ville||!o.tel)return'Code postal, ville ou téléphone manquant';
  if(o.relais&&o.relais.length<12)return'Point relais incomplet';return''}
 function srv(fn,args,msg){document.getElementById('app').classList.add('loading');
- var r=google.script.run.withSuccessHandler(function(d){D=d;rendre();document.getElementById('app').classList.remove('loading');if(msg)toast(msg)})
- .withFailureHandler(function(e){document.getElementById('app').classList.remove('loading');toast('Erreur : '+e.message)});
+ var r=google.script.run.withSuccessHandler(function(d){D=d;rendre();ptrFin();document.getElementById('app').classList.remove('loading');if(msg)toast(msg)})
+ .withFailureHandler(function(e){document.getElementById('app').classList.remove('loading');ptrFin();toast('Erreur : '+e.message)});
  r[fn].apply(r,args||[])}
 function charger(){srv('getData',[],D?'Actualisé':'')}
 function maj(i,champs,msg){var o=D.orders[i];srv('majCommande',[o.row,o.client,champs],msg)}
@@ -123,7 +126,7 @@ function carte(o){var i=idx(o),h='<div class="card"><div class="top"><div class=
  if(o.statut==='Réservation')h+='<button class="btn" onclick="maj('+i+',{canal:\'En direct\'},\'Réservation confirmée\')">Confirmer la vente</button>';
  else{
   if(o.statut==='À préparer')h+='<button class="btn" onclick="maj('+i+',{prepare:\'Oui\'},\'Colis préparé ✓\')">Colis préparé ✓</button><button class="btn soft" onclick="TAB=\'envois\';rendre()">Adresse →</button>';
-  else if(o.statut==='Prêt à envoyer')h+='<button class="btn" onclick="TAB=\'envois\';rendre()">Déposer et noter le n° de colis →</button>';
+  else if(o.statut==='Prêt à envoyer')h+='<button class="btn" onclick="TAB=\'envois\';rendre()">'+(o.colis?'Déposer le colis →':'Étiquette et dépôt →')+'</button>';
   else if(o.statut==='Envoyé')h+=(o.colis?'<a class="btn soft" style="text-align:center;text-decoration:none" target="_blank" href="https://www.mondialrelay.fr/suivi-de-colis/?NumeroExpedition='+encodeURIComponent(o.colis)+'&CodePostal='+encodeURIComponent(o.cp)+'">Suivre le colis</a>':'')+'<button class="btn" onclick="maj('+i+',{livre:\'Oui\'},\'Colis reçu ✓\')">Reçu par le client ✓</button>';
   else if(o.livre!=='Oui')h+='<button class="btn" onclick="maj('+i+',{livre:\'Oui\'},\'Livre remis ✓\')">Remis ✓</button>';
   if(aEncaisser(o))h+='<button class="btn soft" onclick="maj('+i+',{paye:\'Oui\'},\'Paiement encaissé ✓\')">Payé ✓ '+eur(o.montant)+'</button>';
@@ -138,9 +141,10 @@ function envoi(o){var i=idx(o),a=alerte(o);
  h+='<div class="addr">'+F.map(function(f){return '<div class="f"><div class="k">'+f[0]+'</div><div class="val">'+(esc(f[1])||'<span style="color:var(--muted)">'+(f[0]==='Point relais'?'À choisir par le client (e-mail Mondial Relay)':'—')+'</span>')+'</div>'+(f[1]?'<button class="cp" data-t="'+esc(f[1])+'" onclick="copier(this.dataset.t,this)">Copier</button>':'')+'</div>'}).join('')+'</div>';
  h+='<div class="actions"><button class="btn soft" data-t="'+esc(tout)+'" onclick="copier(this.dataset.t,this)">Copier l\'adresse complète</button></div>';
  if(o.statut==='À préparer'){h+='<div class="actions"><button class="btn" onclick="maj('+i+',{prepare:\'Oui\'},\'Colis préparé ✓\')">Colis préparé ✓</button></div>'+boutonSuppr(o)+'</div>';return h}
- h+='<label class="t">N° de colis Mondial Relay</label><input id="colis'+i+'" value="'+esc(o.colis)+'" placeholder="Ex. 8J0233…">';
- h+='<div class="actions"><button class="btn soft" onclick="maj('+i+',{prepare:\'Non\'},\'Remis à préparer\')">↩ Pas encore prêt</button><button class="btn" onclick="envoye('+i+')">Envoyé ✓</button></div>'+boutonSuppr(o)+'</div>';return h}
-function envoye(i){var c=document.getElementById('colis'+i).value.trim();if(!c){toast('Note le n° de colis d\'abord');return}maj(i,{colis:c,prepare:'Oui'},'Colis envoyé ✓')}
+ h+='<label class="t">N° de colis Mondial Relay (dès que l\'étiquette est créée)</label><input id="colis'+i+'" value="'+esc(o.colis)+'" placeholder="Ex. 8J0233…">';
+ h+='<div class="actions"><button class="btn soft" onclick="maj('+i+',{prepare:\'Non\'},\'Remis à préparer\')">↩ Pas encore prêt</button><button class="btn soft" onclick="noterColis('+i+')">Enregistrer le n°</button></div><div class="actions"><button class="btn" onclick="envoye('+i+')">📮 Déposé chez Mondial Relay ✓</button></div>'+boutonSuppr(o)+'</div>';return h}
+function envoye(i){var c=document.getElementById('colis'+i).value.trim();var ch={'Envoyé':'Oui',prepare:'Oui'};if(c)ch.colis=c;maj(i,ch,'Colis déposé · envoyé ✓')}
+function noterColis(i){var c=document.getElementById('colis'+i).value.trim();if(!c){toast('Écris le n° de colis');return}maj(i,{colis:c},'N° de colis enregistré ✓')}
 function sansAccent(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function trouve(o,q){return sansAccent([o.client,o.nom,o.email,o.ville,o.dedicace,o.tel,o.colis,o.notes].join(' ')).indexOf(q)>=0}
 function remplir(){var O=D.orders,q=sansAccent(Q).trim(),h='';
@@ -166,12 +170,27 @@ function corbeille(){var app=document.getElementById('app');app.classList.add('l
   h+=L.length?L.slice().reverse().map(function(c){return '<div class="card"><div class="top"><div class="who"><div class="name">'+esc(c.client)+'</div><div class="meta">'+esc(c.livres)+' livre(s) · '+esc(c.canal)+' · supprimée le '+esc(c.le)+'</div></div></div><div class="actions"><button class="btn soft" onclick="srv(\'restaurerCommande\',['+c.n+'],\'Commande restaurée ✓\')">↩ Restaurer</button></div></div>'}).join(''):'<div class="empty">La corbeille est vide</div>';
   document.getElementById('liste').innerHTML=h})
  .withFailureHandler(function(e){app.classList.remove('loading');toast('Erreur : '+e.message)}).getCorbeille()}
+function dep(o){return (o.v&&o.v[27])==='Oui'}
 function chips(o){var i=idx(o);if(o.statut==='Réservation')return '';
  return '<div class="chips"><button class="chip '+(o.paye==='Oui'?'yes':'')+'" onclick="maj('+i+',{paye:\''+(o.paye==='Oui'?'Non':'Oui')+'\'},\'Payé mis à jour\')">'+(o.paye==='Oui'?'✓ ':'')+'Payé</button>'+
- (o.canal==='Site laeria.com'?'<button class="chip '+(o.prepare==='Oui'?'yes':'')+'" onclick="maj('+i+',{prepare:\''+(o.prepare==='Oui'?'Non':'Oui')+'\'},\'Préparé mis à jour\')">'+(o.prepare==='Oui'?'✓ ':'')+'Préparé</button>':'')+
+ (o.canal==='Site laeria.com'?'<button class="chip '+(o.prepare==='Oui'?'yes':'')+'" onclick="maj('+i+',{prepare:\''+(o.prepare==='Oui'?'Non':'Oui')+'\'},\'Préparé mis à jour\')">'+(o.prepare==='Oui'?'✓ ':'')+'Préparé</button>':'')+(o.canal==='Site laeria.com'?'<button class="chip '+(dep(o)?'yes':'')+'" onclick="maj('+i+',{\'Envoyé\':\''+(dep(o)?'Non':'Oui')+'\'},\'Déposé mis à jour\')">'+(dep(o)?'✓ ':'')+'Déposé</button>':'')+
  '<button class="chip '+(o.livre==='Oui'?'yes':'')+'" onclick="maj('+i+',{livre:\''+(o.livre==='Oui'?'Non':'Oui')+'\'},\'Livré mis à jour\')">'+(o.livre==='Oui'?'✓ ':'')+'Livré</button></div>'}
-function carteTout(o){var h=carte(o);return h.slice(0,h.lastIndexOf('<button class="del"'))+chips(o)+boutonSuppr(o)+'</div>'}
-function boutonSuppr(o){return '<button class="del" onclick="suppr('+idx(o)+',this)">🗑 Supprimer</button>'}
+function carteTout(o){var h=carte(o);return h.slice(0,h.lastIndexOf('<div class="foot"'))+chips(o)+boutonSuppr(o)+'</div>'}
+function statutsPossibles(o){return o.canal==='Site laeria.com'?['À préparer','Prêt à envoyer','Envoyé','Terminé']:(o.canal==='Cadeau'?['À remettre','Terminé','Réservation']:['Réservation','À remettre','À encaisser','Terminé'])}
+function boutonSuppr(o){var i=idx(o),L=statutsPossibles(o);if(L.indexOf(o.statut)<0)L=[o.statut].concat(L);
+ return '<div class="foot"><label class="stlab">Statut <select class="stsel" onchange="changerStatut('+i+',this.value,this)">'+L.map(function(s){return '<option'+(s===o.statut?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select></label><button class="del" onclick="suppr('+i+',this)">🗑 Supprimer</button></div>'}
+function changerStatut(i,st,sel){var o=D.orders[i];if(st===o.statut)return;var ch={};
+ if(o.canal==='Site laeria.com'){
+  if(st==='À préparer'){ch.prepare='Non';ch['Envoyé']='Non';ch.livre='Non'}
+  else if(st==='Prêt à envoyer'){ch.prepare='Oui';ch['Envoyé']='Non';ch.livre='Non'}
+  else if(st==='Envoyé'){ch.prepare='Oui';ch['Envoyé']='Oui';ch.livre='Non'}
+  else if(st==='Terminé'){ch.livre='Oui';ch.paye='Oui'}
+ }else{
+  if(st==='Réservation'){ch.canal='À confirmer';ch.livre='Non'}
+  else{if(o.statut==='Réservation')ch.canal=(o.canal==='À confirmer'?'En direct':o.canal);
+   if(st==='À remettre')ch.livre='Non';else if(st==='À encaisser'){ch.livre='Oui';ch.paye='Non'}else if(st==='Terminé'){ch.livre='Oui';if(o.canal!=='Cadeau')ch.paye='Oui'}}
+ }
+ maj(i,ch,'Statut : '+st+' ✓')}
 function suppr(i,btn){var o=D.orders[i];
  if(!btn.dataset.arm){btn.dataset.arm='1';btn.classList.add('arm');btn.textContent='Confirmer : supprimer « '+o.client+' » ?';
   clearTimeout(btn._t);btn._t=setTimeout(function(){delete btn.dataset.arm;btn.classList.remove('arm');btn.textContent='🗑 Supprimer'},5000);return}
@@ -185,5 +204,13 @@ function formulaire(){return '<div class="card"><label class="t" style="margin-t
  '<div class="actions"><button class="btn" onclick="ajouter()">Ajouter la vente</button></div></div>'}
 function ajouter(){var n=document.getElementById('fNom').value.trim();if(!n){toast('Indique un nom');return}
  srv('ajouterVente',[{nom:n,livres:document.getElementById('fLiv').value,canal:document.getElementById('fCan').value,dedicace:document.getElementById('fDed').value,livre:document.getElementById('fRem').checked,paye:document.getElementById('fPay').checked}],'Vente ajoutée ✓');TAB='faire'}
+function ptrFin(){var p=document.getElementById('ptr');if(p){p.style.top='-46px';p.style.opacity=0}}
+(function(){var y0=null,d=0,p=document.getElementById('ptr');
+ function haut(){return (window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0)<=0}
+ document.addEventListener('touchstart',function(e){y0=(haut()&&!document.getElementById('app').classList.contains('loading'))?e.touches[0].clientY:null;d=0},{passive:true});
+ document.addEventListener('touchmove',function(e){if(y0===null)return;d=Math.min(Math.max(0,e.touches[0].clientY-y0)*0.5,90);
+  p.style.top=(d-46)+'px';p.style.opacity=Math.min(1,d/60);p.textContent=d>=60?'↻ Relâche pour actualiser':'↓ Tire pour actualiser'},{passive:true});
+ document.addEventListener('touchend',function(){if(y0===null)return;y0=null;if(d>=60){p.style.top='12px';p.style.opacity=1;p.textContent='Actualisation…';charger()}else ptrFin();d=0});
+})();
 charger();
 </script></body></html>
