@@ -357,7 +357,9 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
   inp('fRelais','Point relais',o.relais,'Nom et adresse (facultatif)')+inp('fColis','N° de colis',o.colis,'Ex. 8J0233…')+'</div>';
  h+='<div class="fsec">☎️ Contact</div>'+inp('fTel','Téléphone',o.tel,'Facultatif','tel')+inp('fMail','E-mail',o.email,'Facultatif','email');
  if(!n){h+='<div class="fsec">🧮 Calculé automatiquement</div><div class="ln"><span>Statut</span><b>'+esc(o.statut)+'</b></div><div class="ln"><span>Montant</span><b>'+eur(o.montant)+'</b></div>'+
-  (V[24]!==''&&V[24]!=null?'<div class="ln"><span>Bénéfice de la vente</span><b class="pos">'+eur(num(V[24]))+'</b></div>':'')+(V[22]?'<div class="ln"><span>Frais de paiement</span><b>'+eur(num(V[22]))+'</b></div>':'')}
+  (V[24]!==''&&V[24]!=null?(function(){var l=Number(o.livres)||1,emb=l*((o.mp==='Oui'?R.c_mp||0:0)+(V[29]==='Oui'?R.c_carte||0:0)+(V[30]==='Oui'?R.c_soie||0:0)+(V[31]==='Oui'?R.c_etiq||0:0)),ne=(V[32]===''||V[32]==null)&&expedie(o)?2:num(V[32]),fr=num(V[22]);
+  return '<div class="ln"><span>Livre'+(l>1?'s':'')+' (impression)</span><b class="neg">− '+eur(l*(R.coutlivre||0))+'</b></div>'+(emb?'<div class="ln"><span>Emballage</span><b class="neg">− '+eur(emb)+'</b></div>':'')+(ne?'<div class="ln"><span>Enveloppe'+(ne>1?'s':'')+' ('+ne+')</span><b class="neg">− '+eur(ne*(R.c_env||0))+'</b></div>':'')+(fr?'<div class="ln"><span>Frais de transaction</span><b class="neg">− '+eur(fr)+'</b></div>':'')+
+  '<div class="ln tot"><span>Bénéfice de la vente</span><b class="pos">'+eur(num(V[24]))+'</b></div>'})():'')}
  h+='<div class="actions"><button class="btn" onclick="'+(n?'ajouter()':'enregistrer()')+'">'+(n?'Ajouter la vente':'Enregistrer')+'</button>'+(n?'':'<button class="btn soft" onclick="fermer()">Annuler</button>')+'</div>';
  return h+'</div>'}
 function el(id){return document.getElementById(id)}
