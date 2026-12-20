@@ -4,8 +4,10 @@
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#1c2440;--muted:#6b7385;--line:#e6e9f1;--navy:#1c2440;--accent:#3b5bdb;
 --env-bg:#fdebd2;--env:#b5460a;--enc-bg:#fce1e0;--enc:#b42217;--rem-bg:#fdf3c6;--rem:#896000;--ok-bg:#dcf1e2;--ok:#1f7944;--res-bg:#ebedf1;--res:#5b6371;--r:16px}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1320;--card:#181d2e;--ink:#eef1f8;--muted:#9aa3b8;--line:#272d42;--navy:#eef1f8;--accent:#7c95ff;
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1320;--card:#181d2e;--ink:#eef1f8;--muted:#9aa3b8;--line:#272d42;--navy:#eef1f8;--accent:#7c95ff;
 --env-bg:#3a2612;--env:#ffb77a;--enc-bg:#3b1a1a;--enc:#ff9a90;--rem-bg:#3a3110;--rem:#ffd866;--ok-bg:#12301f;--ok:#7fdca0;--res-bg:#262b3a;--res:#b3bacb}}
+:root[data-theme=dark]{--bg:#0f1320;--card:#181d2e;--ink:#eef1f8;--muted:#9aa3b8;--line:#272d42;--navy:#eef1f8;--accent:#7c95ff;
+--env-bg:#3a2612;--env:#ffb77a;--enc-bg:#3b1a1a;--enc:#ff9a90;--rem-bg:#3a3110;--rem:#ffd866;--ok-bg:#12301f;--ok:#7fdca0;--res-bg:#262b3a;--res:#b3bacb}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .wrap{max-width:640px;margin:0 auto;padding:16px 16px 90px}
@@ -113,7 +115,7 @@ html,body{overscroll-behavior-y:contain}
 .fhead{margin:2px 0 12px}.fhead h1{font-size:22px;margin:2px 0 6px}.fst{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fst .tags{margin-top:0}
 </style></head>
 <body><div id="ptr"></div><div id="modal"></div><div class="wrap" id="app">
-<header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></header>
+<header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><div style="display:flex;gap:8px"><button class="icon-btn" id="thm" onclick="theme(1)" title="Thème clair / sombre">◐</button><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></div></header>
 <div id="kpis" class="kpis"></div>
 <div id="banner"></div>
 <nav class="tabs" id="tabs"></nav>
@@ -414,5 +416,10 @@ function ptrFin(){var p=document.getElementById('ptr');if(p){p.style.top='-46px'
   if(TAB==='ajout'){if(dx>0){TAB='resume';rendre()}return}var k=ORD.indexOf(TAB)+(dx<0?1:-1);if(k<0||k>=ORD.length)return;TAB=ORD[k];rendre();window.scrollTo(0,0);
   var v=el('vue');v.style.transition='none';v.style.transform='translateX('+(dx<0?40:-40)+'px)';v.style.opacity=.3;requestAnimationFrame(function(){v.style.transition='transform .22s ease,opacity .22s ease';v.style.transform='none';v.style.opacity=1})},{passive:true});
 })();
+function theme(next){var L=['auto','light','dark'],t='light';try{t=localStorage.getItem('laeria-theme')||'light'}catch(e){}
+ if(next){t=L[(L.indexOf(t)+1)%3];try{localStorage.setItem('laeria-theme',t)}catch(e){}toast({auto:'Thème : automatique',light:'Thème : clair',dark:'Thème : sombre'}[t])}
+ if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);
+ var b=el('thm');if(b)b.textContent={auto:'◐',light:'☀️',dark:'🌙'}[t]}
+theme(0);
 charger();
 </script></body></html>
