@@ -362,7 +362,7 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
 function el(id){return document.getElementById(id)}
 function copierChamp(id,btn){var v=el(id).value;if(!v){toast('Champ vide');return}copier(v,btn)}
 function majKit(){var R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),c=(el('fCarte').checked?R.c_carte||0:0)+(el('fSoie').checked?R.c_soie||0:0)+(el('fEtiq').checked?R.c_etiq||0:0),ne=parseInt(el('fEnvl').value,10)||0,t=c*l+ne*(R.c_env||0);
- el('fKit').innerHTML=t?'Coût emballage de cette vente : <b>'+eur(t)+'</b>'+(c?' · '+eur(c)+' × '+l+' livre'+(l>1?'s':''):'')+(ne?' + '+ne+' enveloppe'+(ne>1?'s':''):''):'Aucun élément d\'emballage coché'}
+ el('fKit').innerHTML=t?'Coût emballage de cette vente : <b>'+eur(t)+'</b>':'Aucun élément d\'emballage coché'}
 function initFiche(){var sync=function(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com';el('fEnvBox').style.display=env?'':'none';el('fDepBox').style.display=env?'':'none';
   var gratuit=(c==='Cadeau'||c==='Bibliothèque royale');el('fPayBox').style.display=gratuit?'none':'';el('fPmtBox').style.display=gratuit?'none':'';presets()};
  el('fEnv').onchange=function(){if(el('fEnv').checked&&el('fEnvl').value==='0'){el('fEnvl').value='2';majKit()}sync()};el('fCan').addEventListener('change',function(){if(el('fCan').value==='Site laeria.com'&&!el('fEnv').checked){el('fEnv').checked=true;if(el('fEnvl').value==='0')el('fEnvl').value='2';majKit()}sync()});
