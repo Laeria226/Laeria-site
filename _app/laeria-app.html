@@ -143,31 +143,54 @@ header{position:relative}
 .searchbox input{border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .kpis{gap:10px}
 .section{margin-top:22px}
+
+.splash{display:flex;flex-direction:column;align-items:center;gap:22px;padding:90px 0}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.kpi{cursor:pointer}.kpi:active{transform:scale(.98)}
+.rw2{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;border-top:1px solid var(--line);cursor:pointer}.rw2:active{background:var(--bg)}
+.rw2 .rl{flex:1;min-width:0}.rw2 .rn{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw2 .rsb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px;font-size:12.5px;color:var(--muted)}.rw2 .rsb:empty{display:none}.rw2 .rsb .tag{font-size:11px}
+.ab{flex:none;border:0;border-radius:11px;padding:9px 12px;font:700 13px Inter,-apple-system,sans-serif;background:var(--navy);color:var(--bg);cursor:pointer;white-space:nowrap}.ab.soft{background:var(--line);color:var(--ink)}.ab:active{opacity:.7}
+.toast{white-space:nowrap;display:flex;align-items:center;justify-content:center;width:max-content;max-width:92vw}
+.tundo{border:0;background:rgba(255,255,255,.18);color:inherit;font:700 13px inherit;font-family:inherit;padding:4px 10px;border-radius:8px;margin-left:10px;cursor:pointer}
+.fsum{margin-top:12px;padding:12px;background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.fs1{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}.fs1>div{display:flex;flex-direction:column;flex:1}.fs1 span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.fs1 b{font-size:20px;margin-top:2px}
+.btn.big{width:100%;padding:14px;font-size:15.5px;border-radius:13px}
 </style></head>
 <body><div id="ptr"></div><div id="modal"></div><div class="wrap" id="app">
-<header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><div style="display:flex;gap:8px"><button class="icon-btn plusbtn" onclick="aller('ajout')" title="Nouvelle vente">+</button><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></div></header>
+<header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><div style="display:flex;gap:8px"><button class="icon-btn plusbtn" onclick="aller('ajout')" title="Nouvelle vente">+</button></div></header>
 <div id="kpis" class="kpis"></div>
 <div id="banner"></div>
-<main id="vue"><div class="empty">Chargement…</div></main>
+<main id="vue"><div class="splash"><div class="logo" style="font-size:44px">Laëria</div><div class="spin"></div></div></main>
 </div><nav class="tabbar" id="tabs"></nav><span id="fab" style="display:none"></span><div class="toast" id="toast"></div>
 <script>
-var D=null,TAB='resume',Q='',RES_OUV=false;
+var D=null,TAB='resume',Q='',RES_OUV=false,FIL='';
 var LBL={'À préparer':['p-env','À préparer'],'Préparé':['p-pret','Préparé'],'Envoyé':['p-route','Envoyé'],'À envoyer':['p-env','À envoyer'],'À encaisser':['p-enc','À encaisser'],'À remettre':['p-rem','À remettre'],'Terminé':['p-ok','Terminé'],'Réservation':['p-res','Réservation']};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function eur(n){return (Math.round(n*100)/100).toFixed(2).replace('.',',')+' €'}
-function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2200)}
+function toast(t,undo){var e=document.getElementById('toast');e.innerHTML=esc(t)+(undo?' <button class="tundo" onclick="annuler()">Annuler</button>':'');e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},undo?5000:2200)}
 function aEncaisser(o){return o.paye!=='Oui'&&(o.canal==='En direct'||o.canal==='Site laeria.com')}
 function alerte(o){if(!expedie(o))return'';
  if(o.nom.indexOf('@')>=0)return'Nom de livraison = e-mail';
  if(!/[0-9]/.test(o.rue))return'Adresse sans numéro de rue';
  if(!o.cp||!o.ville||!o.tel)return'Code postal, ville ou téléphone manquant';
  if(o.relais&&o.relais.length<12)return'Point relais incomplet';return''}
-function srv(fn,args,msg){document.getElementById('app').classList.add('loading');
- var r=google.script.run.withSuccessHandler(function(d){D=d;rendre();rafraichirFiche();ptrFin();document.getElementById('app').classList.remove('loading');if(msg)toast(msg)})
- .withFailureHandler(function(e){document.getElementById('app').classList.remove('loading');ptrFin();toast('Erreur : '+e.message)});
+var PEND=0,UNDO=null;
+function srv(fn,args,msg,quiet){if(!quiet)document.getElementById('app').classList.add('loading');PEND++;
+ var r=google.script.run.withSuccessHandler(function(d){PEND--;if(PEND<=0){PEND=0;D=d;rendre();rafraichirFiche()}ptrFin();document.getElementById('app').classList.remove('loading');if(msg)toast(msg)})
+ .withFailureHandler(function(e){PEND=Math.max(0,PEND-1);document.getElementById('app').classList.remove('loading');ptrFin();toast('Erreur : '+e.message);if(fn!=='getData')setTimeout(function(){srv('getData',[],'',true)},300)});
  r[fn].apply(r,args||[])}
 function charger(){srv('getData',[],D?'Actualisé':'')}
-function maj(i,champs,msg){var o=D.orders[i];srv('majCommande',[o.row,o.client,champs],msg)}
+function statutLocal(o){var e=expedie(o);if(o.canal==='À confirmer')return 'Réservation';
+ if(o.livre!=='Oui')return e?((o.v&&o.v[27])==='Oui'?'Envoyé':(o.prepare==='Oui'?'Préparé':'À préparer')):'À remettre';
+ return (o.paye!=='Oui'&&(o.canal==='En direct'||o.canal==='Site laeria.com'))?'À encaisser':'Terminé'}
+var VIDX={'Envoyé':27,'Carte merci':29,'Papier de soie':30,'Étiquette':31,'Enveloppes':32};
+function appliquerLocal(o,ch){o.v=(o.v||[]).slice();Object.keys(ch).forEach(function(k){var x=String(ch[k]).replace(/^'/,'');
+  if(VIDX[k]!=null)o.v[VIDX[k]]=x;else if(k==='Client')o.client=x;else if(k==='Livres')o.livres=Number(x)||o.livres;else if(k==='Date')o.v[3]=x;else if(k==='prepare'){o.prepare=x;o.v[26]=x}else o[k]=x});
+ o.statut=statutLocal(o)}
+function maj(i,champs,msg){var o=D.orders[i],prev={};Object.keys(champs).forEach(function(k){prev[k]=valeurActuelle(o,k)});
+ var row=o.row,cl=o.client;UNDO={client:cl,row:row,prev:prev};appliquerLocal(o,champs);rendre();rafraichirFiche();toast(msg||'Enregistré',true);srv('majCommande',[row,cl,champs],null,true)}
+function annuler(){if(!UNDO)return;var u=UNDO;UNDO=null;var o=D.orders.filter(function(x){return x.client===u.client})[0];if(o){appliquerLocal(o,u.prev);rendre();rafraichirFiche()}toast('Annulé ↩');srv('majCommande',[u.row,u.client,u.prev],null,true)}
 function copier(t,btn){var ok=function(){var a=btn.textContent;btn.textContent='✓';setTimeout(function(){btn.textContent=a},900)};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok()})}else{fallback(t);ok()}}
 function fallback(t){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()}
@@ -176,24 +199,24 @@ function rendre(){var O=D.orders;
  var du=O.filter(function(o){return o.statut!=='Réservation'&&aEncaisser(o)}).reduce(function(s,o){return s+o.montant},0);
  var st=Number(D.stock)||0,cls=st<20?'low':st<50?'mid':'';
  document.getElementById('kpis').innerHTML=
- '<div class="kpi k2 stock '+cls+'" style="--k:'+(st<20?'var(--c-enc)':st<50?'var(--c-prep)':'var(--c-ok)')+'"><div class="l">Restants</div><div class="v">'+st+'</div><div class="gauge" style="color:inherit"><i style="width:'+Math.min(100,st/150*100)+'%;background:currentColor"></i></div></div>'+
- '<div class="kpi k2" style="--k:var(--c-enc)"><div class="l">À encaisser</div><div class="v">'+eur(du)+'</div></div>'+
- '<div class="kpi k2" style="--k:var(--c-prep)"><div class="l">Colis en cours</div><div class="v">'+env.length+'</div></div>'+
- '<div class="kpi k2" style="--k:var(--c-rem)"><div class="l">À remettre</div><div class="v">'+rem.length+'</div></div>';
+ '<div class="kpi k2 stock '+cls+'" onclick="aller(\'stats\')" style="--k:'+(st<20?'var(--c-enc)':st<50?'var(--c-prep)':'var(--c-ok)')+'"><div class="l">Restants</div><div class="v">'+st+'</div><div class="gauge" style="color:inherit"><i style="width:'+Math.min(100,st/150*100)+'%;background:currentColor"></i></div></div>'+
+ '<div class="kpi k2" onclick="filtrer(\'enc\')" style="--k:var(--c-enc)"><div class="l">À encaisser</div><div class="v">'+eur(du)+'</div></div>'+
+ '<div class="kpi k2" onclick="aller(\'envois\')" style="--k:var(--c-prep)"><div class="l">Colis en cours</div><div class="v">'+env.length+'</div></div>'+
+ '<div class="kpi k2" onclick="filtrer(\'rem\')" style="--k:var(--c-rem)"><div class="l">À remettre</div><div class="v">'+rem.length+'</div></div>';
  document.querySelector('.kpi.stock .gauge').style.color=getComputedStyle(document.querySelector('.kpi.stock .v')).color;
  var nbAl=env.filter(function(o){return alerte(o)}).length;
  document.getElementById('banner').innerHTML=nbAl?'<div class="banner warn">⚠ '+nbAl+' adresse(s) à vérifier avant l\'envoi</div>':'';
- var T=[['resume','Accueil',''],['faire','À faire',env.length+enc.length+rem.length],['envois','Colis',env.length+route.length],['tout','Tout',''],['stats','Chiffres','']];
+ var T=[['resume','Accueil',env.length+enc.length+rem.length],['envois','Colis',env.length+route.length],['tout','Tout',''],['stats','Chiffres','']];
  var ICO={"resume": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "faire": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17\"/>", "envois": "<path d=\"M21 8 12 3 3 8l9 5 9-5z\"/><path d=\"M3 8v8l9 5 9-5V8M12 13v8\"/>", "tout": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "stats": "<path d=\"M4 20V11M10 20V5M16 20v-6M21 20H3\"/>"};var bt=function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" onclick="aller(\''+t[0]+'\')"><svg viewBox="0 0 24 24">'+ICO[t[0]]+'</svg><span>'+t[1]+'</span>'+(t[2]?'<i class="bd">'+t[2]+'</i>':'')+'</button>'};
- document.getElementById('tabs').innerHTML=bt(T[0])+bt(T[1])+bt(T[2])+bt(T[3])+bt(T[4]);
+ document.getElementById('tabs').innerHTML=bt(T[0])+bt(T[1])+bt(T[2])+bt(T[3]);
  var v=document.getElementById('vue');
  if(TAB==='ajout'){v.innerHTML=formulaire();initFiche()}
  else if(TAB==='stats'){v.innerHTML=stats()}
  else{v.innerHTML='<div class="searchbox"><input id="q" class="search" type="text" enterkeyhint="search" autocomplete="off" placeholder="🔍 Rechercher un nom, une ville, un e-mail…" value="'+esc(Q)+'" oninput="Q=this.value;remplir()"><button class="clear" title="Effacer" onclick="Q=\'\';document.getElementById(\'q\').value=\'\';remplir()">✕</button></div><div id="liste"></div>';remplir()}
  document.getElementById('kpis').style.display=document.getElementById('banner').style.display=(TAB==='resume'?'':'none');
- document.getElementById('titre').textContent={resume:"Aujourd'hui",faire:'À faire',envois:'Colis Mondial Relay',tout:'Toutes les commandes',stats:'Chiffres',ajout:'Nouvelle vente'}[TAB]}
+ document.getElementById('titre').textContent={resume:FIL==='enc'?'À encaisser':FIL==='rem'?'À remettre':"Aujourd'hui",envois:'Colis Mondial Relay',tout:'Toutes les commandes',stats:'Chiffres',ajout:'Nouvelle vente'}[TAB]}
 var SC={'À préparer':'var(--c-prep)','Préparé':'var(--c-pret)','Envoyé':'var(--c-route)','À remettre':'var(--c-rem)','À encaisser':'var(--c-enc)','Terminé':'var(--c-ok)','Réservation':'var(--c-res)'};
-function aller(t){TAB=t;rendre();window.scrollTo(0,0)}
+function aller(t){TAB=t;FIL='';rendre();window.scrollTo(0,0)}
 function idx(o){return D.orders.indexOf(o)}
 function resume(){var O=D.orders,f=function(t){return O.filter(t)};
  var GC={'📦':'var(--c-prep)','🏷':'var(--c-pret)','📮':'var(--c-pret)','🎁':'var(--c-rem)','🤝':'var(--c-rem)','💶':'var(--c-enc)','🚚':'var(--c-route)','❓':'var(--c-res)'};
@@ -210,9 +233,33 @@ function resume(){var O=D.orders,f=function(t){return O.filter(t)};
   var tot=somme(g[2].filter(aEncaisser),function(o){return o.montant});
   var ferme=g[0]==='❓'&&!RES_OUV;
   h+='<div class="rs" style="--sc:'+GC[g[0]]+'"><h4'+(g[0]==='❓'?' style="cursor:pointer" onclick="RES_OUV=!RES_OUV;rendre()"':'')+'><span>'+g[0]+' '+g[1]+' · <b>'+g[2].length+'</b></span><span'+(tot&&g[0]!=='❓'||g[0]==='❓'?'':' class="hh"')+'>'+(tot&&g[0]!=='❓'?eur(tot):esc(g[0]==='❓'?(ferme?'Afficher ▾':'Masquer ▴'):g[3]))+'</span></h4>'+
-   (ferme?[]:g[2]).map(function(o){var pay=g[0]!=='❓'&&aEncaisser(o);return '<div class="rw" onclick="fiche('+idx(o)+')"><span class="rn">'+esc(o.client)+'</span>'+(o.livres>1?'<span class="rq">'+o.livres+' liv.</span>':'')+(ded(o)&&g[0]!=='❓'&&o.livre!=='Oui'?'<span class="rq">✍</span>':'')+(pay?'<span class="tag t-warn">'+eur(o.montant)+'</span>':'')+'<span class="chev">›</span></div>'}).join('')+'</div>'});
+   (ferme?[]:g[2]).map(function(o){return lg(o,{relance:g[0]==='💶'})}).join('')+'</div>'});
  if(rien)h='<div class="empty">🎉 Rien à faire pour le moment</div>'+h;
  return h}
+function prochaine(o){var st=o.statut;
+ if(st==='Réservation')return{t:'Confirmer',ch:{canal:'En direct'},m:'Réservation confirmée'};
+ if(st==='À préparer')return{t:'Préparé ✓',ch:{prepare:'Oui'},m:'Préparé ✓ · livraison à encoder'};
+ if(st==='Préparé'&&!o.colis)return{t:'N° de colis',go:'envois'};
+ if(st==='Préparé')return{t:'Déposé ✓',ch:{'Envoyé':'Oui',prepare:'Oui'},m:'Colis déposé ✓'};
+ if(st==='Envoyé')return{t:'Livré ✓',ch:{livre:'Oui',prepare:'Oui','Envoyé':'Oui'},m:'Colis livré ✓'};
+ if(st==='À remettre')return prep(o)?{t:'Remis ✓',ch:{livre:'Oui',prepare:'Oui'},m:'Livre remis ✓'}:{t:'Préparé ✓',ch:{prepare:'Oui'},m:'Préparé ✓'};
+ if(st==='À encaisser')return{t:'Payé ✓',ch:{paye:'Oui'},m:'Paiement encaissé ✓'};
+ return null}
+function agir(i){var o=D.orders[i],p=prochaine(o);if(!p)return;if(p.go){Q=o.client;fermer();aller(p.go);return}maj(i,p.ch,p.m)}
+function message(o){var pr=String(o.client).split(/[ (]/)[0];return 'Bonjour '+pr+', petit rappel pour ton exemplaire de « Laëria, Le Nouveau Monde » : '+eur(o.montant)+'. Tu peux me le régler par Wero ou virement. Merci beaucoup ! Charles'}
+function relancer(i){var o=D.orders[i],m=message(o);if(navigator.share){navigator.share({text:m}).catch(function(){})}else{fallback(m);toast('Message copié, colle-le dans ta messagerie')}}
+function doit(o){return o.statut!=='Réservation'&&aEncaisser(o)}
+function lg(o,opt){opt=opt||{};var i=idx(o),p=prochaine(o),sub=[];
+ if(o.livres>1)sub.push(o.livres+' livres');if(ded(o)&&o.livre!=='Oui')sub.push('✍ dédicace');if(opt.canal)sub.push(esc(o.canal==='À confirmer'?'Réservation':o.canal));
+ var pay=doit(o)?'<span class="tag t-warn">'+eur(o.montant)+'</span>':'';
+ var al=alerte(o)&&(o.statut==='À préparer'||o.statut==='Préparé')?'<span class="tag t-warn">⚠ adresse</span>':'';
+ return '<div class="rw2" onclick="fiche('+i+')"><div class="rl"><div class="rn">'+esc(o.client)+'</div><div class="rsb">'+(sub.length?'<span>'+sub.join(' · ')+'</span>':'')+pay+al+'</div></div>'+
+  (opt.relance&&doit(o)?'<button class="ab soft" onclick="event.stopPropagation();relancer('+i+')">💬</button>':'')+
+  (p?'<button class="ab'+(p.go?' soft':'')+'" onclick="event.stopPropagation();agir('+i+')">'+esc(p.t)+'</button>':'')+'</div>'}
+function filtrer(f){FIL=f;TAB='resume';Q='';rendre();window.scrollTo(0,0)}
+function listeFiltre(){var O=D.orders,L=FIL==='enc'?O.filter(doit):O.filter(function(o){return o.statut==='À remettre'});
+ var tot=FIL==='enc'?somme(L,function(o){return o.montant}):0;
+ return '<button class="btn soft" style="width:100%;margin-bottom:10px" onclick="FIL=\'\';rendre()">← Retour</button><div class="rs" style="--sc:'+(FIL==='enc'?'var(--c-enc)':'var(--c-rem)')+'"><h4><span>'+(FIL==='enc'?'💶 Qui doit de l\'argent':'🤝 À remettre')+' · <b>'+L.length+'</b></span><span>'+(FIL==='enc'?eur(tot):'')+'</span></h4>'+(L.length?L.map(function(o){return lg(o,{canal:1,relance:FIL==='enc'})}).join(''):'<div class="empty">Rien ici 🎉</div>')+'</div>'}
 function pill(o){var p=LBL[o.statut]||['p-res',o.statut];return '<span class="pill '+p[0]+'">'+esc(p[1])+'</span>'}
 function prep(o){return o.prepare==='Oui'}
 function ded(o){var d=String(o.dedicace||'').trim();if(!d||d==='Non')return '';return d==='Oui'?'<b>Dédicace demandée</b>':'Dédicace : <b>'+esc(d)+'</b>'}
@@ -266,7 +313,7 @@ function sansAccent(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u
 function trouve(o,q){return sansAccent([o.client,o.nom,o.email,o.ville,o.dedicace,o.tel,o.colis,o.notes].join(' ')).indexOf(q)>=0}
 function ligne(o){var pay=o.statut!=='Réservation'&&aEncaisser(o);return '<div class="rw" onclick="fiche('+idx(o)+')"><span class="rn">'+esc(o.client)+'</span>'+(o.livres>1?'<span class="rq">'+o.livres+' liv.</span>':'')+(pay?'<span class="tag t-warn">'+eur(o.montant)+'</span>':'')+pill(o)+'<span class="chev">›</span></div>'}
 function remplir(){var O=D.orders,q=sansAccent(Q).trim(),h='';
- if(TAB==='resume'){if(q){var Rr=O.filter(function(o){return trouve(o,q)});h=Rr.length?'<div class="rs"><h4><span>'+Rr.length+' résultat'+(Rr.length>1?'s':'')+'</span></h4>'+Rr.map(ligne).join('')+'</div>':'<div class="empty">Aucune commande ne correspond à « '+esc(Q)+' »</div>'}else h=resume();el('liste').innerHTML=h;return}
+ if(TAB==='resume'){if(FIL&&!q){el('liste').innerHTML=listeFiltre();return}if(q){var Rr=O.filter(function(o){return trouve(o,q)});h=Rr.length?'<div class="rs"><h4><span>'+Rr.length+' résultat'+(Rr.length>1?'s':'')+'</span></h4>'+Rr.map(function(o){return lg(o,{canal:1})}).join('')+'</div>':'<div class="empty">Aucune commande ne correspond à « '+esc(Q)+' »</div>'}else h=resume();el('liste').innerHTML=h;return}
  var by=function(st){return O.filter(function(o){return o.statut===st})};
  var prep=by('À préparer'),pret=by('Préparé'),route=by('Envoyé'),enc=by('À encaisser'),rem=by('À remettre'),res=by('Réservation');
  if(q){var R=O.filter(function(o){return trouve(o,q)});
@@ -379,16 +426,17 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
  var R=recap();
  var h='<div class="card fiche">';
  var OPEN=function(k){return (k==='ou'||(n&&k==='vente'))?' open':''};var SEC=function(k,t){return '</div></details><details class="fd" data-k="'+k+'"'+OPEN(k)+'><summary>'+t+'</summary><div class="fdb">'};
- h+=inp('fNom','Nom du client',o.client,'Ex. Justine (Thomas)')+'<details style="display:none"><div>'+SEC('vente','👤 Infos de la vente')+
-  '<label class="t">Type de vente</label><select id="fCan">'+(n?'<option value="" selected>— Choisir le type de vente —</option>':'')+TYPES.concat(!n&&o.canal==='Bibliothèque royale'?[['Bibliothèque royale','Bibliothèque royale (dépôt légal)']]:[]).map(function(t){return '<option value="'+esc(t[0])+'"'+(!n&&t[0]===o.canal?' selected':'')+'>'+esc(t[1])+'</option>'}).join('')+'</select>'+
-  '<div class="two"><div>'+inp('fLiv','Livres',o.livres,'1','number',1)+'</div><div>'+inp('fDate','Date',n?aujourdhui():(V[3]||''),'jj/mm/aaaa','',1)+'</div></div>'+
-  inp('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot (facultatif)')+inp('fNotes','Notes',o.notes,'Facultatif','',1);
+ var typeSel='<label class="t">Type de vente</label><select id="fCan">'+(n?'<option value="" selected>— Choisir le type de vente —</option>':'')+TYPES.concat(!n&&o.canal==='Bibliothèque royale'?[['Bibliothèque royale','Bibliothèque royale (dépôt légal)']]:[]).map(function(t){return '<option value="'+esc(t[0])+'"'+(!n&&t[0]===o.canal?' selected':'')+'>'+esc(t[1])+'</option>'}).join('')+'</select>';
+ var iLiv=inp('fLiv','Livres',o.livres,'1','number',1),iDate=inp('fDate','Date',n?aujourdhui():(V[3]||''),'jj/mm/aaaa','',1),iDed=inp('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot (facultatif)'),iNotes=inp('fNotes','Notes',o.notes,'Facultatif','',1);
+ h+=inp('fNom','Nom du client',o.client,'Ex. Justine (Thomas)');
+ if(n)h+=typeSel+iLiv+'<details style="display:none"><div>'+SEC('opt','⚙️ Plus d\'options · date, dédicace, notes')+iDate+iDed+iNotes;
+ else h+='<details style="display:none"><div>'+SEC('vente','👤 Infos de la vente')+typeSel+'<div class="two"><div>'+iLiv+'</div><div>'+iDate+'</div></div>'+iDed+iNotes;
  h+=SEC('ou','📍 Où en est-elle ?')+'<div id="fPresetBox"><label class="t">'+(n?'Statut de départ':'Changer d\'étape d\'un coup')+' <span style="font-weight:500">(coche les cases ci-dessous)</span></label><select id="fPreset" onchange="appliquer(this.value)"></select></div><div class="hint" id="fPresetHint">Choisis d\'abord le type de vente : les étapes possibles s\'afficheront ici.</div>'+
   '<div class="grid2">'+chk('fPrep','Préparé','dédicacé, prêt',o.prepare==='Oui')+'<div id="fDepBox">'+chk('fDep','Déposé','chez Mondial Relay',dep)+'</div>'+chk('fLivre','Remis','remis en main propre',o.livre==='Oui')+'<div id="fPayBox">'+chk('fPaye','Payé','',o.paye==='Oui')+'</div></div>'+
   '<div id="fPmtBox"><label class="t">Moyen de paiement</label><select id="fPmt">'+opts(PAIEMENTS,o.paiement).replace('<option></option>','<option value="">— Choisir —</option>').replace('<option selected></option>','<option value="" selected>— Choisir —</option>')+'</select></div>';
  h+=SEC('emb','🎁 Emballage & cadeaux')+'<div class="grid2">'+chk('fMp','Marque-page',eur(R.c_mp||0)+' / livre',o.mp==='Oui')+chk('fCarte','Carte merci',eur(R.c_carte||0)+' / livre',V[29]==='Oui')+chk('fSoie','Papier de soie noir',eur(R.c_soie||0)+' / livre',V[30]==='Oui')+chk('fEtiq','Étiquette',eur(R.c_etiq||0)+' / livre',V[31]==='Oui')+'<label class="toggle"><span>Enveloppes<small>'+eur(R.c_env||0)+' pièce · 2 par colis</small></span><select id="fEnvl" class="stsel">'+[0,1,2,3,4].map(function(k){return '<option value="'+k+'"'+((num(V[32])||0)===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>'+'</div>'+
   '<div class="kitcost" id="fKit"></div>';
- h+=SEC('env','📦 Envoi')+chk('fEnv','À envoyer par Mondial Relay','',env)+'<div id="fEnvBox">'+inp('fNomL','Nom de livraison',o.nom,'Prénom et nom')+inp('fRue','Rue et numéro',o.rue,'Ex. 12 rue des Lilas')+inp('fCompl','Complément',o.compl,'Bâtiment, étage… (facultatif)')+
+ h+=SEC('env','📦 Envoi')+chk('fEnv','À envoyer par Mondial Relay','',env)+'<div id="fEnvBox"><button type="button" class="btn soft" style="width:100%;margin-top:10px" onclick="copierAdresse(this)">📋 Copier l\'adresse complète</button>'+inp('fNomL','Nom de livraison',o.nom,'Prénom et nom')+inp('fRue','Rue et numéro',o.rue,'Ex. 12 rue des Lilas')+inp('fCompl','Complément',o.compl,'Bâtiment, étage… (facultatif)')+
   '<div class="two"><div>'+inp('fCp','Code postal',o.cp)+'</div><div>'+inp('fVille','Ville',o.ville)+'</div></div><label class="t">Pays</label><select id="fPays">'+opts(['FR','BE','LU','CH','NL','DE'],o.pays||'FR')+'</select>'+
   inp('fRelais','Point relais',o.relais,'Nom et adresse (facultatif)')+inp('fColis','N° de colis',o.colis,'Ex. 8J0233…')+'</div>';
  h+=SEC('ct','☎️ Contact')+inp('fTel','Téléphone',o.tel,'Facultatif','tel')+inp('fMail','E-mail',o.email,'Facultatif','email');
@@ -399,6 +447,7 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
  h+=(n?'</div></details>':'</div></div>');h+='<div class="actions savebar"><button class="btn" onclick="'+(n?'ajouter()':'enregistrer()')+'">'+(n?'Ajouter la vente':'Enregistrer')+'</button>'+(n?'':'<button class="btn soft" onclick="fermer()">Annuler</button>')+'</div>';
  return h+'</div>'}
 function el(id){return document.getElementById(id)}
+function copierAdresse(b){var v=function(id){return el(id).value.trim()},t=[v('fNomL'),v('fRue'),v('fCompl'),(v('fCp')+' '+v('fVille')).trim(),v('fPays'),v('fTel'),v('fMail')].filter(Boolean).join('\n');if(!t){toast('Adresse vide');return}copier(t,b)}
 function copierChamp(id,btn){var v=el(id).value;if(!v){toast('Champ vide');return}copier(v,btn)}
 function majKit(){var R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),c=(el('fMp').checked?R.c_mp||0:0)+(el('fCarte').checked?R.c_carte||0:0)+(el('fSoie').checked?R.c_soie||0:0)+(el('fEtiq').checked?R.c_etiq||0:0),ne=parseInt(el('fEnvl').value,10)||0,t=c*l+ne*(R.c_env||0);
  el('fKit').innerHTML=t?'Coût emballage de cette vente : <b>'+eur(t)+'</b>':'Aucun élément d\'emballage coché'}
@@ -438,8 +487,11 @@ function ajouter(){var f=lire();if(!f.Client){toast('Indique un nom');return}if(
  if(f.Date&&f.Date!==aujourdhui())autres.Date=f.Date;
  srv('ajouterVente',[{nom:f.Client,livres:f.Livres,canal:'En direct',paye:f.paye==='Oui',livre:f.livre==='Oui',dedicace:f.dedicace,autres:autres}],'Vente ajoutée ✓');TAB='resume'}
 function ouvrir(e,i){var t=e.target;if(t.closest&&t.closest('button,select,a,input,label,.foot'))return;fiche(i)}
-function fiche(i){var o=D.orders[i],m=el('modal');m.innerHTML='<div class="wrap"><div class="mhead"><div class="logo sm">Laëria</div><button class="icon-btn" onclick="fermer()" title="Fermer">✕</button></div><div class="fhead"><div class="brand">Fiche commande</div><h1>'+esc(o.client)+'</h1><div class="fst">'+pill(o)+tags(o)+'</div></div>'+ficheForm(o)+'<button class="del" style="margin:18px auto 0" onclick="suppr('+i+',this)">🗑 Supprimer cette commande</button></div>';
+function fiche(i){var o=D.orders[i],m=el('modal');m.innerHTML='<div class="wrap"><div class="mhead"><div class="logo sm">Laëria</div><button class="icon-btn" onclick="fermer()" title="Fermer">✕</button></div><div class="fhead"><div class="brand">Fiche commande</div><h1>'+esc(o.client)+'</h1><div class="fst">'+pill(o)+tags(o)+'</div>'+sommaire(o,i)+'</div>'+ficheForm(o)+'<button class="del" style="margin:18px auto 0" onclick="suppr('+i+',this)">🗑 Supprimer cette commande</button></div>';
  m.classList.add('on');m.scrollTop=0;initFiche()}
+function sommaire(o,i){var p=prochaine(o),b=o.v&&o.v[24]!==''&&o.v[24]!=null?num(o.v[24]):null;
+ return '<div class="fsum"><div class="fs1"><div><span>Montant</span><b>'+eur(o.montant)+'</b></div>'+(b!=null?'<div><span>Bénéfice</span><b class="pos">'+eur(b)+'</b></div>':'')+'<div><span>Livres</span><b>'+o.livres+'</b></div></div>'+
+  (p?'<button class="btn big" onclick="agir('+i+')">'+(p.go?'🏷 Saisir le n° de colis':'Étape suivante · '+esc(p.t))+'</button>':'')+(doit(o)?'<button class="btn soft" style="margin-top:8px;width:100%" onclick="relancer('+i+')">💬 Relancer pour le paiement</button>':'')+'</div>'}
 function fermer(){var m=el('modal');m.classList.remove('on');m.innerHTML='';FO=null}
 function rafraichirFiche(){var m=el('modal');if(!m.classList.contains('on')||!FO)return;var a=FO,j=-1;
  D.orders.forEach(function(o,k){if(j<0&&o.client===a.client&&o.canal===a.canal)j=k});if(j<0)D.orders.forEach(function(o,k){if(j<0&&o.client===a.client)j=k});
@@ -453,7 +505,7 @@ function ptrFin(){var p=document.getElementById('ptr');if(p){p.style.top='-46px'
   p.style.top=(d-46)+'px';p.style.opacity=Math.min(1,d/60);p.textContent=d>=60?'↻ Relâche pour actualiser':'↓ Tire pour actualiser'},{passive:true});
  document.addEventListener('touchend',function(){if(y0===null)return;y0=null;if(d>=60){p.style.top='12px';p.style.opacity=1;p.textContent='Actualisation…';charger()}else ptrFin();d=0});
 })();
-(function(){var x0=null,y0=0,t0=0,ORD=['resume','faire','envois','tout','stats'];
+(function(){var x0=null,y0=0,t0=0,ORD=['resume','envois','tout','stats'];
  document.addEventListener('touchstart',function(e){var t=e.target;if(t.closest&&t.closest('input,select,textarea'))return x0=null;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
  document.addEventListener('touchend',function(e){if(x0===null)return;var c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;x0=null;
   if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-t0>700)return;
@@ -463,5 +515,6 @@ function ptrFin(){var p=document.getElementById('ptr');if(p){p.style.top='-46px'
 })();
 try{localStorage.removeItem('laeria-theme')}catch(e){}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&D&&PEND===0)srv('getData',[],'',true)});
 charger();
 </script></body></html>
