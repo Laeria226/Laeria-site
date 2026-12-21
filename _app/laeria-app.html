@@ -114,19 +114,41 @@ html,body{overscroll-behavior-y:contain}
 .sep{height:1px;background:var(--line);margin:12px 0}.pills{display:flex;flex-wrap:wrap;gap:6px}
 .days{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px}.days .dcol{background:none;opacity:1;min-height:0;border-radius:0}.dcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center}.dcol span{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px}.dcol div{flex:none;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#8b5cf6,#4f6bed);min-height:2px}
 .fhead{margin:2px 0 12px}.fhead h1{font-size:22px;margin:2px 0 6px}.fst{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fst .tags{margin-top:0}
-.ios .wrap{padding-top:52px}.ios .tabs{top:46px}.ios .mhead{top:0;padding-top:52px}.ios #ptr{margin-top:46px}
+.ios .wrap{padding-top:52px}.ios .mhead{top:0;padding-top:52px}.ios #ptr{margin-top:46px}
 :root{--c-prep:#e8871e;--c-pret:#3b6fe0;--c-route:#8b5cf6;--c-rem:#d4a106;--c-enc:#e0453a;--c-ok:#1f9d55;--c-res:#94a0b4}
 .card.tap{border-left:4px solid var(--sc,transparent)}
 .rs{border-left:4px solid var(--sc,var(--line))}
 .kpi.k2{border-top:4px solid var(--k);padding-top:10px}.kpi.k2 .v{color:var(--k)}
+
+.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:flex-end;justify-content:space-around;padding:6px 6px calc(8px + env(safe-area-inset-bottom));background:var(--card);background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line)}
+.tabbar button{position:relative;flex:1;max-width:84px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 2px;font:600 10.5px Inter,-apple-system,sans-serif;cursor:pointer}
+.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--accent)}.tabbar button.on svg{stroke-width:2.3}
+.tabbar .bd{position:absolute;top:-1px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--c-enc);color:#fff;font:700 10.5px/18px Inter,sans-serif;font-style:normal}
+.tabbar .plus{flex:none;width:58px;max-width:none;padding:0;margin:0 2px 4px}.tabbar .plus b{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:17px;background:linear-gradient(160deg,#ecc777,#b07a2c);color:#1c1405;font-size:30px;font-weight:600;box-shadow:0 6px 16px rgba(176,122,44,.45);margin-top:-18px}
+.tabbar .plus.on b{outline:3px solid var(--accent);outline-offset:2px}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+.chev2{color:var(--muted);font-weight:400;margin-left:2px}
+.card.tap{padding:14px 14px 14px 13px}
+.inrow.nc input{padding-right:12px}
+.toggle input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0 0 0 8px;border:0}
+.toggle input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.toggle input[type=checkbox]:checked{background:var(--c-ok)}.toggle input[type=checkbox]:checked::after{transform:translateX(18px)}
+.savebar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;background:var(--card);padding:10px 0 4px;margin-top:14px}
+#modal .savebar{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+#modal .wrap{padding-bottom:30px}
+header{position:relative}
+.searchbox input{border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.kpis{gap:10px}
+.section{margin-top:22px}
 </style></head>
 <body><div id="ptr"></div><div id="modal"></div><div class="wrap" id="app">
 <header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><div style="display:flex;gap:8px"><button class="icon-btn" id="thm" onclick="theme(1)" title="Thème clair / sombre">◐</button><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></div></header>
 <div id="kpis" class="kpis"></div>
 <div id="banner"></div>
-<nav class="tabs" id="tabs"></nav>
 <main id="vue"><div class="empty">Chargement…</div></main>
-</div><button class="fab" id="fab" title="Nouvelle vente" onclick="TAB='ajout';rendre();window.scrollTo(0,0)">+</button><div class="toast" id="toast"></div>
+</div><nav class="tabbar" id="tabs"></nav><span id="fab" style="display:none"></span><div class="toast" id="toast"></div>
 <script>
 var D=null,TAB='resume',Q='',RES_OUV=false;
 var LBL={'À préparer':['p-env','À préparer'],'Préparé':['p-pret','Préparé'],'Envoyé':['p-route','Envoyé'],'À envoyer':['p-env','À envoyer'],'À encaisser':['p-enc','À encaisser'],'À remettre':['p-rem','À remettre'],'Terminé':['p-ok','Terminé'],'Réservation':['p-res','Réservation']};
@@ -160,15 +182,17 @@ function rendre(){var O=D.orders;
  document.querySelector('.kpi.stock .gauge').style.color=getComputedStyle(document.querySelector('.kpi.stock .v')).color;
  var nbAl=env.filter(function(o){return alerte(o)}).length;
  document.getElementById('banner').innerHTML=nbAl?'<div class="banner warn">⚠ '+nbAl+' adresse(s) à vérifier avant l\'envoi</div>':'<div class="banner ok">✓ Tout est en ordre · mis à jour à '+esc(D.maj)+'</div>';
- var T=[['resume','Résumé',''],['faire','À faire',env.length+enc.length+rem.length],['envois','Colis',env.length+route.length],['tout','Tout',O.length],['stats','Chiffres','']];
- document.getElementById('tabs').innerHTML=T.map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" onclick="TAB=\''+t[0]+'\';rendre()">'+t[1]+(t[2]!==''?'<span class="n">'+t[2]+'</span>':'')+'</button>'}).join('');
+ var T=[['resume','Accueil',''],['faire','À faire',env.length+enc.length+rem.length],['envois','Colis',env.length+route.length],['tout','Tout',''],['stats','Chiffres','']];
+ var ICO={"resume": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "faire": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17\"/>", "envois": "<path d=\"M21 8 12 3 3 8l9 5 9-5z\"/><path d=\"M3 8v8l9 5 9-5V8M12 13v8\"/>", "tout": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "stats": "<path d=\"M4 20V11M10 20V5M16 20v-6M21 20H3\"/>"};var bt=function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" onclick="aller(\''+t[0]+'\')"><svg viewBox="0 0 24 24">'+ICO[t[0]]+'</svg><span>'+t[1]+'</span>'+(t[2]?'<i class="bd">'+t[2]+'</i>':'')+'</button>'};
+ document.getElementById('tabs').innerHTML=bt(T[0])+bt(T[1])+'<button class="plus'+(TAB==='ajout'?' on':'')+'" onclick="aller(\'ajout\')" title="Nouvelle vente"><b>+</b></button>'+bt(T[2])+bt(T[3])+bt(T[4]);
  var v=document.getElementById('vue');
  if(TAB==='ajout'){v.innerHTML=formulaire();initFiche()}
  else if(TAB==='stats'){v.innerHTML=stats()}
  else{v.innerHTML='<div class="searchbox"><input id="q" class="search" type="text" enterkeyhint="search" autocomplete="off" placeholder="🔍 Rechercher un nom, une ville, un e-mail…" value="'+esc(Q)+'" oninput="Q=this.value;remplir()"><button class="clear" title="Effacer" onclick="Q=\'\';document.getElementById(\'q\').value=\'\';remplir()">✕</button></div><div id="liste"></div>';remplir()}
- document.getElementById('kpis').style.display=document.getElementById('banner').style.display=(TAB==='resume'?'':'none');el('fab').className='fab'+(TAB==='ajout'?' off':'');
+ document.getElementById('kpis').style.display=document.getElementById('banner').style.display=(TAB==='resume'?'':'none');
  document.getElementById('titre').textContent={resume:"Aujourd'hui",faire:'À faire',envois:'Colis Mondial Relay',tout:'Toutes les commandes',stats:'Chiffres',ajout:'Nouvelle vente'}[TAB]}
 var SC={'À préparer':'var(--c-prep)','Préparé':'var(--c-pret)','Envoyé':'var(--c-route)','À remettre':'var(--c-rem)','À encaisser':'var(--c-enc)','Terminé':'var(--c-ok)','Réservation':'var(--c-res)'};
+function aller(t){TAB=t;rendre();window.scrollTo(0,0)}
 function idx(o){return D.orders.indexOf(o)}
 function resume(){var O=D.orders,f=function(t){return O.filter(t)};
  var GC={'📦':'var(--c-prep)','🏷':'var(--c-pret)','📮':'var(--c-pret)','🎁':'var(--c-rem)','🤝':'var(--c-rem)','💶':'var(--c-enc)','🚚':'var(--c-route)','❓':'var(--c-res)'};
@@ -208,7 +232,7 @@ function etats(o){var T=[],cad=o.canal==='Cadeau',gratuit=o.canal==='Bibliothèq
 function tags(o){return '<div class="tags">'+etats(o).map(function(t){return '<span class="tag t-'+t[1]+'">'+esc(t[0])+'</span>'}).join('')+'</div>'}
 function etape(o){if(o.statut==='À remettre')return prep(o)?'Préparé · à remettre':'À préparer';return o.statut}
 function meta(o){var m=[o.livres+' livre'+(o.livres>1?'s':''),o.canal==='À confirmer'?'Réservation':o.canal];if(o.date)m.push(o.date);return m.map(esc).join(' · ')+'</div>'+tags(o)+'<div>'}
-function carte(o){var i=idx(o),h='<div class="card tap" style="--sc:'+(SC[o.statut]||'transparent')+'" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+'</div></div><div style="text-align:right">'+pill(o)+(aEncaisser(o)&&o.montant?'<div class="amt" style="margin-top:6px">'+eur(o.montant)+'</div>':'')+'</div></div>';
+function carte(o){var i=idx(o),h='<div class="card tap" style="--sc:'+(SC[o.statut]||'transparent')+'" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="chev2">›</span></div><div class="meta">'+meta(o)+'</div></div><div style="text-align:right">'+pill(o)+(aEncaisser(o)&&o.montant?'<div class="amt" style="margin-top:6px">'+eur(o.montant)+'</div>':'')+'</div></div>';
  if(ded(o))h+='<div class="note">✍ '+ded(o)+'</div>';
  if(o.notes)h+='<div class="note" style="color:var(--muted)">📝 '+esc(o.notes)+'</div>';
  var a=alerte(o);if(a&&(o.statut==='À préparer'||o.statut==='Préparé'))h+='<div class="note warn">⚠ '+esc(a)+'</div>';
@@ -221,19 +245,19 @@ function carte(o){var i=idx(o),h='<div class="card tap" style="--sc:'+(SC[o.stat
   else if(o.livre!=='Oui'){if(!prep(o))h+='<button class="btn soft" onclick="maj('+i+',{prepare:\'Oui\'},\'Préparé ✓\')">Préparé ✓</button>';h+='<button class="btn" onclick="maj('+i+',{livre:\'Oui\',prepare:\'Oui\'},\'Livre remis ✓\')">Remis ✓</button>'}
   if(aEncaisser(o))h+='<button class="btn soft" onclick="maj('+i+',{paye:\'Oui\'},\'Paiement encaissé ✓\')">Payé ✓ '+eur(o.montant)+'</button>';
  }
- return h+'</div>'+boutonSuppr(o)+'</div>'}
+ return h+'</div></div>'}
 function envoi(o){var i=idx(o),a=alerte(o);
  var F=[['Nom',o.nom],['Rue et n°',o.rue],['Complément',o.compl],['Code postal',o.cp],['Ville',o.ville],['Pays',o.pays],['Téléphone',o.tel],['E-mail',o.email],['Point relais',o.relais]];
  var tout=[o.nom,o.rue,o.compl,(o.cp+' '+o.ville).trim(),o.pays,o.tel,o.email].filter(Boolean).join('\n');
- var h='<div class="card tap" style="--sc:'+(SC[o.statut]||'transparent')+'" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="open">Fiche ›</span></div><div class="meta">'+meta(o)+'</div></div>'+pill(o)+'</div>'+(o.mp==='Oui'?'<div class="note">🔖 Avec marque-page</div>':'');
+ var h='<div class="card tap" style="--sc:'+(SC[o.statut]||'transparent')+'" onclick="ouvrir(event,'+i+')"><div class="top"><div class="who"><div class="name">'+esc(o.client)+' <span class="chev2">›</span></div><div class="meta">'+meta(o)+'</div></div>'+pill(o)+'</div>'+(o.mp==='Oui'?'<div class="note">🔖 Avec marque-page</div>':'');
  if(ded(o))h+='<div class="note">✍ '+ded(o)+'</div>';
  if(a)h+='<div class="note warn">⚠ '+esc(a)+'</div>';
  h+='<div class="addr">'+F.map(function(f){return '<div class="f"><div class="k">'+f[0]+'</div><div class="val">'+(esc(f[1])||'<span style="color:var(--muted)">'+(f[0]==='Point relais'?'À choisir par le client (e-mail Mondial Relay)':'—')+'</span>')+'</div>'+(f[1]?'<button class="cp" data-t="'+esc(f[1])+'" onclick="copier(this.dataset.t,this)">Copier</button>':'')+'</div>'}).join('')+'</div>';
  h+='<div class="actions"><button class="btn soft" data-t="'+esc(tout)+'" onclick="copier(this.dataset.t,this)">Copier l\'adresse complète</button></div>';
  if(o.statut==='À préparer'){h+='<label class="t">N° de colis (si la livraison est déjà encodée)</label><input id="colis'+i+'" value="'+esc(o.colis)+'" placeholder="Facultatif · Ex. 8J0233…">';
-  h+='<div class="actions"><button class="btn" onclick="prepare('+i+')">📦 Colis préparé ✓</button></div>'+boutonSuppr(o)+'</div>';return h}
+  h+='<div class="actions"><button class="btn" onclick="prepare('+i+')">📦 Colis préparé ✓</button></div></div>';return h}
  h+='<label class="t">N° de colis Mondial Relay</label><input id="colis'+i+'" value="'+esc(o.colis)+'" placeholder="Ex. 8J0233…">';
- h+='<div class="actions"><button class="btn soft" onclick="maj('+i+',{prepare:\'Non\'},\'Remis à préparer\')">↩ Pas encore préparé</button>'+(o.colis?'<button class="btn soft" onclick="noterColis('+i+')">Modifier le n°</button></div><div class="actions"><button class="btn" onclick="envoye('+i+')">📮 Déposé chez Mondial Relay ✓</button></div>':'<button class="btn" onclick="noterColis('+i+')">🏷 Livraison encodée ✓</button></div>')+boutonSuppr(o)+'</div>';return h}
+ h+='<div class="actions"><button class="btn soft" onclick="maj('+i+',{prepare:\'Non\'},\'Remis à préparer\')">↩ Pas encore préparé</button>'+(o.colis?'<button class="btn soft" onclick="noterColis('+i+')">Modifier le n°</button></div><div class="actions"><button class="btn" onclick="envoye('+i+')">📮 Déposé chez Mondial Relay ✓</button></div>':'<button class="btn" onclick="noterColis('+i+')">🏷 Livraison encodée ✓</button></div>')+'</div>';return h}
 function prepare(i){var c=document.getElementById('colis'+i).value.trim();var ch={prepare:'Oui'},o=D.orders[i];if(c)ch.colis=c;if(!(num(o.v&&o.v[32])>0))ch['Enveloppes']=2;maj(i,ch,c?'Colis préparé ✓ · à déposer':'Colis préparé ✓ · livraison à encoder')}
 function envoye(i){var c=document.getElementById('colis'+i).value.trim();var ch={'Envoyé':'Oui',prepare:'Oui'};if(c)ch.colis=c;maj(i,ch,'Colis déposé · envoyé ✓')}
 function noterColis(i){var c=document.getElementById('colis'+i).value.trim();if(!c){toast('Écris le n° de colis Mondial Relay');return}maj(i,{colis:c},'Livraison encodée ✓ · à déposer')}
@@ -320,7 +344,7 @@ function chips(o){var i=idx(o);if(o.statut==='Réservation')return '';
  return '<div class="chips"><button class="chip '+(o.paye==='Oui'?'yes':'')+'" onclick="maj('+i+',{paye:\''+(o.paye==='Oui'?'Non':'Oui')+'\'},\'Payé mis à jour\')">'+(o.paye==='Oui'?'✓ ':'')+'Payé</button>'+
  '<button class="chip '+(o.prepare==='Oui'?'yes':'')+'" onclick="maj('+i+',{prepare:\''+(o.prepare==='Oui'?'Non':'Oui')+'\'},\'Préparé mis à jour\')">'+(o.prepare==='Oui'?'✓ ':'')+'Préparé</button>'+(expedie(o)?'<button class="chip '+(dep(o)?'yes':'')+'" onclick="maj('+i+',{\'Envoyé\':\''+(dep(o)?'Non':'Oui')+'\'},\'Déposé mis à jour\')">'+(dep(o)?'✓ ':'')+'Déposé</button>':'')+
  '<button class="chip '+(o.livre==='Oui'?'yes':'')+'" onclick="maj('+i+',{livre:\''+(o.livre==='Oui'?'Non':'Oui')+'\'},\'Livré mis à jour\')">'+(o.livre==='Oui'?'✓ ':'')+'Livré</button></div>'}
-function carteTout(o){var h=carte(o);return h.slice(0,h.lastIndexOf('<div class="foot"'))+chips(o)+boutonSuppr(o)+'</div>'}
+function carteTout(o){var h=carte(o),k=h.lastIndexOf('<div class="actions">');return (k>0?h.slice(0,k):h.slice(0,-6))+chips(o)+'</div>'}
 function statutsPossibles(o){return expedie(o)?['À préparer','Préparé','Envoyé','Terminé']:(o.canal==='Cadeau'?['À préparer','Préparé · à remettre','Terminé','Réservation']:['Réservation','À préparer','Préparé · à remettre','À encaisser','Terminé'])}
 function boutonSuppr(o){var i=idx(o),L=statutsPossibles(o),cur=etape(o);if(L.indexOf(cur)<0)L=[cur].concat(L);
  return '<div class="foot"><label class="stlab">Statut <select class="stsel" onchange="changerStatut('+i+',this.value,this)">'+L.map(function(s){return '<option'+(s===cur?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select></label><button class="del" onclick="suppr('+i+',this)">🗑 Supprimer</button></div>'}
@@ -348,7 +372,7 @@ function num(x){return parseFloat(String(x||'0').replace(/\s/g,'').replace(',','
 function formulaire(){return ficheForm(null)}
 function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'Non',mp:'Non',prepare:'Non',pays:'FR',v:[]};
  var V=o.v||[],dep=V[27]==='Oui',env=n?false:expedie(o);
- var inp=function(id,lab,val,ph,type){return '<label class="t">'+lab+'</label><div class="inrow"><input id="'+id+'"'+(type?' type="'+type+'"':'')+' value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'"><button type="button" class="cpy" title="Copier" onclick="copierChamp(\''+id+'\',this)">⧉</button></div>'};
+ var inp=function(id,lab,val,ph,type,nc){return '<label class="t">'+lab+'</label><div class="inrow'+(nc?' nc':'')+'"><input id="'+id+'"'+(type?' type="'+type+'"'+(type==='number'?' inputmode="numeric"':''):'')+' value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'">'+(nc?'':'<button type="button" class="cpy" title="Copier" onclick="copierChamp(\''+id+'\',this)">⧉</button>')+'</div>'};
  var chk=function(id,lab,sub,on){return '<label class="toggle">'+'<span>'+lab+(sub?'<small>'+sub+'</small>':'')+'</span><input id="'+id+'" type="checkbox"'+(on?' checked':'')+'></label>'};
  var opts=function(L,cur){if(cur&&L.indexOf(cur)<0)L=L.concat([cur]);return L.map(function(p){return '<option'+(p===(cur||'')?' selected':'')+'>'+esc(p)+'</option>'}).join('')};
  var R=recap();
@@ -356,11 +380,11 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
  var OPEN=function(k){return (k==='ou'||(n&&k==='vente'))?' open':''};var SEC=function(k,t){return '</div></details><details class="fd" data-k="'+k+'"'+OPEN(k)+'><summary>'+t+'</summary><div class="fdb">'};
  h+=inp('fNom','Nom du client',o.client,'Ex. Justine (Thomas)')+'<details style="display:none"><div>'+SEC('vente','👤 Infos de la vente')+
   '<label class="t">Type de vente</label><select id="fCan">'+(n?'<option value="" selected>— Choisir le type de vente —</option>':'')+TYPES.concat(!n&&o.canal==='Bibliothèque royale'?[['Bibliothèque royale','Bibliothèque royale (dépôt légal)']]:[]).map(function(t){return '<option value="'+esc(t[0])+'"'+(!n&&t[0]===o.canal?' selected':'')+'>'+esc(t[1])+'</option>'}).join('')+'</select>'+
-  '<div class="two"><div>'+inp('fLiv','Livres',o.livres,'1','number')+'</div><div>'+inp('fDate','Date',n?aujourdhui():(V[3]||''),'jj/mm/aaaa')+'</div></div>'+
-  inp('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot (facultatif)')+inp('fNotes','Notes',o.notes,'Facultatif');
+  '<div class="two"><div>'+inp('fLiv','Livres',o.livres,'1','number',1)+'</div><div>'+inp('fDate','Date',n?aujourdhui():(V[3]||''),'jj/mm/aaaa','',1)+'</div></div>'+
+  inp('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot (facultatif)')+inp('fNotes','Notes',o.notes,'Facultatif','',1);
  h+=SEC('ou','📍 Où en est-elle ?')+'<div id="fPresetBox"><label class="t">'+(n?'Statut de départ':'Changer d\'étape d\'un coup')+' <span style="font-weight:500">(coche les cases ci-dessous)</span></label><select id="fPreset" onchange="appliquer(this.value)"></select></div><div class="hint" id="fPresetHint">Choisis d\'abord le type de vente : les étapes possibles s\'afficheront ici.</div>'+
   '<div class="grid2">'+chk('fPrep','Préparé','dédicacé, prêt',o.prepare==='Oui')+'<div id="fDepBox">'+chk('fDep','Déposé','chez Mondial Relay',dep)+'</div>'+chk('fLivre','Remis / reçu','par le client',o.livre==='Oui')+'<div id="fPayBox">'+chk('fPaye','Payé','',o.paye==='Oui')+'</div></div>'+
-  '<div id="fPmtBox"><label class="t">Moyen de paiement</label><select id="fPmt">'+opts(PAIEMENTS,o.paiement)+'</select></div>';
+  '<div id="fPmtBox"><label class="t">Moyen de paiement</label><select id="fPmt">'+opts(PAIEMENTS,o.paiement).replace('<option></option>','<option value="">— Choisir —</option>').replace('<option selected></option>','<option value="" selected>— Choisir —</option>')+'</select></div>';
  h+=SEC('emb','🎁 Emballage & cadeaux')+'<div class="grid2">'+chk('fMp','Marque-page',eur(R.c_mp||0)+' / livre',o.mp==='Oui')+chk('fCarte','Carte merci',eur(R.c_carte||0)+' / livre',V[29]==='Oui')+chk('fSoie','Papier de soie noir',eur(R.c_soie||0)+' / livre',V[30]==='Oui')+chk('fEtiq','Étiquette',eur(R.c_etiq||0)+' / livre',V[31]==='Oui')+'<label class="toggle"><span>Enveloppes<small>'+eur(R.c_env||0)+' pièce · 2 par colis</small></span><select id="fEnvl" class="stsel">'+[0,1,2,3,4].map(function(k){return '<option value="'+k+'"'+((num(V[32])||0)===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>'+'</div>'+
   '<div class="kitcost" id="fKit"></div>';
  h+=SEC('env','📦 Envoi')+chk('fEnv','À envoyer par Mondial Relay','',env)+'<div id="fEnvBox">'+inp('fNomL','Nom de livraison',o.nom,'Prénom et nom')+inp('fRue','Rue et numéro',o.rue,'Ex. 12 rue des Lilas')+inp('fCompl','Complément',o.compl,'Bâtiment, étage… (facultatif)')+
@@ -371,7 +395,7 @@ function ficheForm(o){var n=!o;FO=o;o=o||{canal:'',livres:1,paye:'Non',livre:'No
   (V[24]!==''&&V[24]!=null?(function(){var l=Number(o.livres)||1,emb=l*((o.mp==='Oui'?R.c_mp||0:0)+(V[29]==='Oui'?R.c_carte||0:0)+(V[30]==='Oui'?R.c_soie||0:0)+(V[31]==='Oui'?R.c_etiq||0:0)),ne=(V[32]===''||V[32]==null)&&expedie(o)?2:num(V[32]),fr=num(V[22]);
   return '<div class="ln"><span>Livre'+(l>1?'s':'')+' (impression)</span><b class="neg">− '+eur(l*(R.coutlivre||0))+'</b></div>'+(emb+ne*(R.c_env||0)?'<div class="ln"><span>Emballage'+(ne?' et enveloppes':'')+'</span><b class="neg">− '+eur(emb+ne*(R.c_env||0))+'</b></div>':'')+(fr?'<div class="ln"><span>Frais de transaction</span><b class="neg">− '+eur(fr)+'</b></div>':'')+
   '<div class="ln tot"><span>Bénéfice de la vente</span><b class="pos">'+eur(num(V[24]))+'</b></div>'})():'')}
- h+=(n?'</div></details>':'</div></div>');h+='<div class="actions"><button class="btn" onclick="'+(n?'ajouter()':'enregistrer()')+'">'+(n?'Ajouter la vente':'Enregistrer')+'</button>'+(n?'':'<button class="btn soft" onclick="fermer()">Annuler</button>')+'</div>';
+ h+=(n?'</div></details>':'</div></div>');h+='<div class="actions savebar"><button class="btn" onclick="'+(n?'ajouter()':'enregistrer()')+'">'+(n?'Ajouter la vente':'Enregistrer')+'</button>'+(n?'':'<button class="btn soft" onclick="fermer()">Annuler</button>')+'</div>';
  return h+'</div>'}
 function el(id){return document.getElementById(id)}
 function copierChamp(id,btn){var v=el(id).value;if(!v){toast('Champ vide');return}copier(v,btn)}
@@ -411,7 +435,7 @@ function ajouter(){var f=lire();if(!f.Client){toast('Indique un nom');return}if(
  if(f.Date&&f.Date!==aujourdhui())autres.Date=f.Date;
  srv('ajouterVente',[{nom:f.Client,livres:f.Livres,canal:'En direct',paye:f.paye==='Oui',livre:f.livre==='Oui',dedicace:f.dedicace,autres:autres}],'Vente ajoutée ✓');TAB='resume'}
 function ouvrir(e,i){var t=e.target;if(t.closest&&t.closest('button,select,a,input,label,.foot'))return;fiche(i)}
-function fiche(i){var o=D.orders[i],m=el('modal');m.innerHTML='<div class="wrap"><div class="mhead"><div class="logo sm">Laëria</div><button class="icon-btn" onclick="fermer()" title="Fermer">✕</button></div><div class="fhead"><div class="brand">Fiche commande</div><h1>'+esc(o.client)+'</h1><div class="fst">'+pill(o)+tags(o)+'</div></div>'+ficheForm(o)+boutonSuppr(o).replace('<div class="foot">','<div class="foot" style="border:0">')+'</div>';
+function fiche(i){var o=D.orders[i],m=el('modal');m.innerHTML='<div class="wrap"><div class="mhead"><div class="logo sm">Laëria</div><button class="icon-btn" onclick="fermer()" title="Fermer">✕</button></div><div class="fhead"><div class="brand">Fiche commande</div><h1>'+esc(o.client)+'</h1><div class="fst">'+pill(o)+tags(o)+'</div></div>'+ficheForm(o)+'<button class="del" style="margin:18px auto 0" onclick="suppr('+i+',this)">🗑 Supprimer cette commande</button></div>';
  m.classList.add('on');m.scrollTop=0;initFiche()}
 function fermer(){var m=el('modal');m.classList.remove('on');m.innerHTML='';FO=null}
 function rafraichirFiche(){var m=el('modal');if(!m.classList.contains('on')||!FO)return;var a=FO,j=-1;
