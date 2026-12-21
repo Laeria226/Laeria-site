@@ -241,7 +241,7 @@ function carte(o){var i=idx(o),h='<div class="card tap" style="--sc:'+(SC[o.stat
  else{
   if(o.statut==='À préparer')h+='<button class="btn" onclick="TAB=\'envois\';Q=\'\';rendre()">📦 Préparer le colis →</button>';
   else if(o.statut==='Préparé')h+='<button class="btn" onclick="TAB=\'envois\';rendre()">'+(o.colis?'📮 Déposer le colis →':'🏷 Encoder la livraison →')+'</button>';
-  else if(o.statut==='Envoyé')h+=(o.colis?'<a class="btn soft" style="text-align:center;text-decoration:none" target="_blank" href="https://www.mondialrelay.fr/suivi-de-colis/?NumeroExpedition='+encodeURIComponent(o.colis)+'&CodePostal='+encodeURIComponent(o.cp)+'">Suivre le colis</a>':'')+'<button class="btn" onclick="maj('+i+',{livre:\'Oui\',prepare:\'Oui\'},\'Colis reçu ✓\')">Reçu par le client ✓</button>';
+  else if(o.statut==='Envoyé')h+=(o.colis?'<a class="btn soft" style="text-align:center;text-decoration:none" target="_blank" href="https://www.mondialrelay.fr/suivi-de-colis/?NumeroExpedition='+encodeURIComponent(o.colis)+'&CodePostal='+encodeURIComponent(o.cp)+'">Suivre le colis</a>':'')+'<button class="btn" onclick="maj('+i+',{livre:\'Oui\',prepare:\'Oui\',\'Envoyé\':\'Oui\'},\'Colis reçu ✓\')">Reçu par le client ✓</button>';
   else if(o.livre!=='Oui'){if(!prep(o))h+='<button class="btn soft" onclick="maj('+i+',{prepare:\'Oui\'},\'Préparé ✓\')">Préparé ✓</button>';h+='<button class="btn" onclick="maj('+i+',{livre:\'Oui\',prepare:\'Oui\'},\'Livre remis ✓\')">Remis ✓</button>'}
   if(aEncaisser(o))h+='<button class="btn soft" onclick="maj('+i+',{paye:\'Oui\'},\'Paiement encaissé ✓\')">Payé ✓ '+eur(o.montant)+'</button>';
  }
@@ -342,8 +342,8 @@ function stats(){var R=recap(),O=D.orders,tir=R.tirage||150,stock=Number(D.stock
  return h}
 function chips(o){var i=idx(o);if(o.statut==='Réservation')return '';
  return '<div class="chips"><button class="chip '+(o.paye==='Oui'?'yes':'')+'" onclick="maj('+i+',{paye:\''+(o.paye==='Oui'?'Non':'Oui')+'\'},\'Payé mis à jour\')">'+(o.paye==='Oui'?'✓ ':'')+'Payé</button>'+
- '<button class="chip '+(o.prepare==='Oui'?'yes':'')+'" onclick="maj('+i+',{prepare:\''+(o.prepare==='Oui'?'Non':'Oui')+'\'},\'Préparé mis à jour\')">'+(o.prepare==='Oui'?'✓ ':'')+'Préparé</button>'+(expedie(o)?'<button class="chip '+(dep(o)?'yes':'')+'" onclick="maj('+i+',{\'Envoyé\':\''+(dep(o)?'Non':'Oui')+'\'},\'Déposé mis à jour\')">'+(dep(o)?'✓ ':'')+'Déposé</button>':'')+
- '<button class="chip '+(o.livre==='Oui'?'yes':'')+'" onclick="maj('+i+',{livre:\''+(o.livre==='Oui'?'Non':'Oui')+'\'},\'Livré mis à jour\')">'+(o.livre==='Oui'?'✓ ':'')+'Livré</button></div>'}
+ '<button class="chip '+(o.prepare==='Oui'?'yes':'')+'" onclick="maj('+i+',{prepare:\''+(o.prepare==='Oui'?'Non':'Oui')+'\'},\'Préparé mis à jour\')">'+(o.prepare==='Oui'?'✓ ':'')+'Préparé</button>'+(expedie(o)?'<button class="chip '+(dep(o)?'yes':'')+'" onclick="maj('+i+','+(dep(o)?"{'Envoyé':'Non',livre:'Non'}":"{'Envoyé':'Oui',prepare:'Oui'}")+',\'Déposé mis à jour\')">'+(dep(o)?'✓ ':'')+'Déposé</button>':'')+
+ '<button class="chip '+(o.livre==='Oui'?'yes':'')+'" onclick="maj('+i+','+(o.livre==='Oui'?"{livre:'Non'}":(expedie(o)?"{livre:'Oui',prepare:'Oui','Envoyé':'Oui'}":"{livre:'Oui',prepare:'Oui'}"))+',\'Livré mis à jour\')">'+(o.livre==='Oui'?'✓ ':'')+'Livré</button></div>'}
 function carteTout(o){var h=carte(o),k=h.lastIndexOf('<div class="actions">');return (k>0?h.slice(0,k):h.slice(0,-6))+chips(o)+'</div>'}
 function statutsPossibles(o){return expedie(o)?['À préparer','Préparé','Envoyé','Terminé']:(o.canal==='Cadeau'?['À préparer','Préparé · à remettre','Terminé','Réservation']:['Réservation','À préparer','Préparé · à remettre','À encaisser','Terminé'])}
 function boutonSuppr(o){var i=idx(o),L=statutsPossibles(o),cur=etape(o);if(L.indexOf(cur)<0)L=[cur].concat(L);
@@ -353,7 +353,7 @@ function changerStatut(i,st,sel){var o=D.orders[i];if(st===etape(o))return;var c
   if(st==='À préparer'){ch.prepare='Non';ch['Envoyé']='Non';ch.livre='Non'}
   else if(st==='Préparé'){ch.prepare='Oui';ch['Envoyé']='Non';ch.livre='Non'}
   else if(st==='Envoyé'){ch.prepare='Oui';ch['Envoyé']='Oui';ch.livre='Non'}
-  else if(st==='Terminé'){ch.livre='Oui';ch.paye='Oui';ch.prepare='Oui'}
+  else if(st==='Terminé'){ch.livre='Oui';ch.prepare='Oui';ch['Envoyé']='Oui'}
  }else{
   if(st==='Réservation'){ch.canal='À confirmer';ch.livre='Non'}
   else{if(o.statut==='Réservation')ch.canal=(o.canal==='À confirmer'?'En direct':o.canal);
@@ -405,7 +405,7 @@ function initFiche(){var sync=function(){var c=el('fCan').value,env=el('fEnv').c
   var gratuit=(c==='Cadeau'||c==='Bibliothèque royale');el('fPayBox').style.display=gratuit?'none':'';el('fPmtBox').style.display=gratuit?'none':'';presets()};
  el('fEnv').onchange=function(){if(el('fEnv').checked&&el('fEnvl').value==='0'){el('fEnvl').value='2';majKit()}sync()};el('fCan').addEventListener('change',function(){if(el('fCan').value==='Site laeria.com'&&!el('fEnv').checked){el('fEnv').checked=true;if(el('fEnvl').value==='0')el('fEnvl').value='2';majKit()}sync()});
  // logique : remis, reçu ou déposé implique préparé ; décocher préparé décoche déposé
- ['fLivre','fDep'].forEach(function(id){el(id).addEventListener('change',function(){if(this.checked)el('fPrep').checked=true})});
+ ['fLivre','fDep'].forEach(function(id){el(id).addEventListener('change',function(){if(this.checked)el('fPrep').checked=true;if(id==='fLivre'&&this.checked&&(el('fEnv').checked||el('fCan').value==='Site laeria.com'))el('fDep').checked=true})});
  el('fPrep').addEventListener('change',function(){if(!this.checked){el('fDep').checked=false;el('fLivre').checked=false}});
  ['fMp','fCarte','fSoie','fEtiq','fEnvl','fLiv'].forEach(function(id){el(id).addEventListener('input',majKit);el(id).addEventListener('change',majKit)});
  sync();majKit()}
@@ -418,7 +418,7 @@ function presets(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laer
 function appliquer(v){if(!v)return;v.split(' ').forEach(function(t){var on=t.slice(-1)==='1',k=t.slice(0,-1);var id={p:'fPrep',d:'fDep',l:'fLivre','$':'fPaye'}[k];if(id)el(id).checked=on})}
 function lire(){var c=el('fCan').value,env=el('fEnv').checked||c==='Site laeria.com',oui=function(id){return el(id).checked?'Oui':'Non'},v=function(id){return el(id).value.trim()},gratuit=(c==='Cadeau'||c==='Bibliothèque royale');
  var f={Client:v('fNom'),canal:c,Livres:Math.max(1,parseInt(v('fLiv'),10)||1),Date:v('fDate'),dedicace:v('fDed'),mp:oui('fMp'),notes:v('fNotes'),
-  prepare:(el('fLivre').checked||(env&&el('fDep').checked))?'Oui':oui('fPrep'),'Envoyé':env?oui('fDep'):'Non',livre:oui('fLivre'),
+  prepare:(el('fLivre').checked||(env&&el('fDep').checked))?'Oui':oui('fPrep'),'Envoyé':env?((el('fLivre').checked||el('fDep').checked)?'Oui':'Non'):'Non',livre:oui('fLivre'),
   paye:gratuit?'Oui':oui('fPaye'),paiement:gratuit?'':v('fPmt'),tel:v('fTel'),email:v('fMail'),
   'Carte merci':oui('fCarte'),'Papier de soie':oui('fSoie'),'Étiquette':oui('fEtiq'),'Enveloppes':parseInt(el('fEnvl').value,10)||0};
  ['nom:fNomL','rue:fRue','compl:fCompl','cp:fCp','ville:fVille','pays:fPays','relais:fRelais','colis:fColis'].forEach(function(x){var p=x.split(':');f[p[0]]=env?v(p[1]):''});
