@@ -14,6 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,-apple-s
 header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
 .brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
 h1{margin:2px 0 0;font-size:26px;letter-spacing:-.02em}
+.icon-btn.plusbtn{background:linear-gradient(160deg,#ecc777,#b07a2c);color:#1c1405;font-size:26px;font-weight:600;line-height:1;box-shadow:0 3px 10px rgba(176,122,44,.35)}
 .icon-btn{border:0;background:var(--card);color:var(--ink);width:42px;height:42px;border-radius:12px;font-size:18px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .kpi{background:var(--card);border-radius:var(--r);padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -144,7 +145,7 @@ header{position:relative}
 .section{margin-top:22px}
 </style></head>
 <body><div id="ptr"></div><div id="modal"></div><div class="wrap" id="app">
-<header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><div style="display:flex;gap:8px"><button class="icon-btn" id="thm" onclick="theme(1)" title="Thème clair / sombre">◐</button><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></div></header>
+<header><div><div class="logo">Laëria</div><h1 id="titre">Aujourd'hui</h1></div><div style="display:flex;gap:8px"><button class="icon-btn plusbtn" onclick="aller('ajout')" title="Nouvelle vente">+</button><button class="icon-btn" onclick="charger()" title="Actualiser">↻</button></div></header>
 <div id="kpis" class="kpis"></div>
 <div id="banner"></div>
 <main id="vue"><div class="empty">Chargement…</div></main>
@@ -184,7 +185,7 @@ function rendre(){var O=D.orders;
  document.getElementById('banner').innerHTML=nbAl?'<div class="banner warn">⚠ '+nbAl+' adresse(s) à vérifier avant l\'envoi</div>':'';
  var T=[['resume','Accueil',''],['faire','À faire',env.length+enc.length+rem.length],['envois','Colis',env.length+route.length],['tout','Tout',''],['stats','Chiffres','']];
  var ICO={"resume": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "faire": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17\"/>", "envois": "<path d=\"M21 8 12 3 3 8l9 5 9-5z\"/><path d=\"M3 8v8l9 5 9-5V8M12 13v8\"/>", "tout": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "stats": "<path d=\"M4 20V11M10 20V5M16 20v-6M21 20H3\"/>"};var bt=function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" onclick="aller(\''+t[0]+'\')"><svg viewBox="0 0 24 24">'+ICO[t[0]]+'</svg><span>'+t[1]+'</span>'+(t[2]?'<i class="bd">'+t[2]+'</i>':'')+'</button>'};
- document.getElementById('tabs').innerHTML=bt(T[0])+bt(T[1])+'<button class="plus'+(TAB==='ajout'?' on':'')+'" onclick="aller(\'ajout\')" title="Nouvelle vente"><b>+</b></button>'+bt(T[2])+bt(T[3])+bt(T[4]);
+ document.getElementById('tabs').innerHTML=bt(T[0])+bt(T[1])+bt(T[2])+bt(T[3])+bt(T[4]);
  var v=document.getElementById('vue');
  if(TAB==='ajout'){v.innerHTML=formulaire();initFiche()}
  else if(TAB==='stats'){v.innerHTML=stats()}
@@ -460,11 +461,7 @@ function ptrFin(){var p=document.getElementById('ptr');if(p){p.style.top='-46px'
   if(TAB==='ajout'){if(dx>0){TAB='resume';rendre()}return}var k=ORD.indexOf(TAB)+(dx<0?1:-1);if(k<0||k>=ORD.length)return;TAB=ORD[k];rendre();window.scrollTo(0,0);
   var v=el('vue');v.style.transition='none';v.style.transform='translateX('+(dx<0?40:-40)+'px)';v.style.opacity=.3;requestAnimationFrame(function(){v.style.transition='transform .22s ease,opacity .22s ease';v.style.transform='none';v.style.opacity=1})},{passive:true});
 })();
-function theme(next){var L=['auto','light','dark'],t='light';try{t=localStorage.getItem('laeria-theme')||'light'}catch(e){}
- if(next){t=L[(L.indexOf(t)+1)%3];try{localStorage.setItem('laeria-theme',t)}catch(e){}toast({auto:'Thème : automatique',light:'Thème : clair',dark:'Thème : sombre'}[t])}
- if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);
- var b=el('thm');if(b)b.textContent={auto:'◐',light:'☀️',dark:'🌙'}[t]}
-theme(0);
+try{localStorage.removeItem('laeria-theme')}catch(e){}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');
 charger();
 </script></body></html>
