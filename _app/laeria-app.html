@@ -515,6 +515,17 @@ function ptrFin(){var p=document.getElementById('ptr');if(p){p.style.top='-46px'
 })();
 try{localStorage.removeItem('laeria-theme')}catch(e){}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&D&&PEND===0)srv('getData',[],'',true)});
+function peutMaj(){var a=document.activeElement;return D&&PEND===0&&TAB!=='ajout'&&!el('modal').classList.contains('on')&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&peutMaj())srv('getData',[],'',true)});
+window.addEventListener('focus',function(){if(peutMaj())srv('getData',[],'',true)});
+setInterval(function(){if(!document.hidden&&peutMaj())srv('getData',[],'',true)},90000);
+// PC / trackpad : tirer vers le bas (molette ou 2 doigts) tout en haut de la page
+(function(){var acc=0,t=null,cool=0,p=document.getElementById('ptr');
+ document.addEventListener('wheel',function(e){var top=(window.scrollY||document.documentElement.scrollTop||0)<=0;
+  if(!top||e.deltaY>=0||el('modal').classList.contains('on')||Date.now()<cool){if(e.deltaY>0)acc=0;return}
+  acc+=-e.deltaY;var d=Math.min(acc/3,90);p.style.top=(d-46)+'px';p.style.opacity=Math.min(1,d/60);p.textContent=d>=60?'↻ Actualisation…':'↓ Continue à tirer pour actualiser';
+  clearTimeout(t);t=setTimeout(function(){acc=0;ptrFin()},350);
+  if(d>=60){acc=0;cool=Date.now()+2500;p.style.top='12px';charger()}},{passive:true});
+})();
 charger();
 </script></body></html>
