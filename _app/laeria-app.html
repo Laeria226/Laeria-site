@@ -162,7 +162,7 @@ function appliquer(){if(PEND>0||ENCOURS||FILE.length||!RECU)return;var a=D;D=REC
 /* Une seule écriture à la fois : la ligne est recherchée dans les dernières données reçues juste avant l'envoi */
 function ecrire(x){FILE.push(x);suite()}
 function suite(){if(ENCOURS||!FILE.length)return;var x=FILE.shift(),op=x.op||{},a=x.args;ENCOURS=true;
- if(x.o){var j=retrouve(x.o,SERV.orders),o=SERV.orders[j];if(!o){ENCOURS=false;if(op.ko)op.ko();toast('Commande introuvable dans le Sheet : '+x.o.client);RECU=SERV;suite();appliquer();charge();return}a=[o.row,o.client].concat(x.ch?[x.ch]:[])}
+ if(x.o){var j=retrouve(x.o,SERV.orders),o=SERV.orders[j];if(!o){ENCOURS=false;if(op.ko)op.ko();toast('Commande introuvable dans le Sheet : '+x.o.client);RECU=SERV;suite();appliquer();charge();return}a=x.ch?[o.row,o.client,x.ch,o.id||'']:[o.row,o.client,o.id||'']}
  srv(x.fn,a,{quiet:true,msg:op.msg,muet:op.muet,ok:function(d){ENCOURS=false;if(op.ok)op.ok(d);suite()},ko:function(e){ENCOURS=false;if(op.ko)op.ko(e);suite()}})}
 window.addEventListener('beforeunload',function(e){if(ENCOURS||FILE.length){e.preventDefault();e.returnValue=''}});
 function charger(){srv('getData',[],{msg:D?'À jour':''})}
@@ -204,18 +204,22 @@ function livrer(i){var o=D.orders[i];if(doit(o))feuilleRemis(i);else maj(i,chLiv
 /* ---------- Modifications immédiates + Annuler ---------- */
 var VIDX={'Envoyé':27,'Carte merci':29,'Papier de soie':30,'Étiquette':31,'Enveloppes':32};
 function appliquerLocal(o,ch){o.v=(o.v||[]).slice();Object.keys(ch).forEach(function(k){var x=String(ch[k]).replace(/^'/,'');
-  if(VIDX[k]!=null)o.v[VIDX[k]]=x;else if(k==='Client')o.client=x;else if(k==='Livres')o.livres=Number(x)||o.livres;else if(k==='Date')o.v[3]=o.date=x;else if(k==='prepare'){o.prepare=x;o.v[26]=x}else o[k]=x});
+  if(VIDX[k]!=null)o.v[VIDX[k]]=x;else if(k==='Client')o.client=x;else if(k==='Livres')o.livres=Number(x)||o.livres;else if(k==='Date'){o.v[3]=x;o.date=x.slice(0,5)}else if(k==='prepare'){o.prepare=x;o.v[26]=x}else o[k]=x});
  o.statut=statutLocal(o)}
 function idx(o){return D.orders.indexOf(o)}
-function retrouve(a,L){var b=-1,m=-1;(L||D.orders).forEach(function(o,k){if(o===a){b=k;m=99}if(o.client!==a.client)return;var s=0,x=o.v||[],y=a.v||[];
+function parId(id,L){for(var k=0;k<L.length;k++)if(L[k].id===id)return k;return -1}
+function retrouve(a,L){var b=-1,m=-1;if(a.id)return parId(a.id,L||D.orders);(L||D.orders).forEach(function(o,k){if(o===a){b=k;m=99}if(o.client!==a.client)return;var s=0,x=o.v||[],y=a.v||[];
   [[x[3],y[3]],[x[27],y[27]],[x[32],y[32]]].concat(['row','livres','canal','email','tel','dedicace','notes','rue','colis','paiement','prepare','livre','paye','mp'].map(function(c){return [o[c],a[c]]})).forEach(function(p){if(String(p[0]==null?'':p[0])===String(p[1]==null?'':p[1]))s++});if(s>m){m=s;b=k}});return b}
 var NONVIDE={prepare:1,'Envoyé':1,'Carte merci':1,'Papier de soie':1,'Étiquette':1,mp:1};
 function valeurActuelle(o,k){var V=o.v||[],m={Client:o.client,Livres:o.livres,Date:V[3]||''};var x=VIDX[k]!=null?V[VIDX[k]]:m[k]!=null?m[k]:o[k];if(k==='Enveloppes')x=num(x);x=String(x==null?'':x);if(NONVIDE[k]&&x==='')x='Non';return x}
 function dater(o,ch){if((ch.livre==='Oui'||ch.paye==='Oui')&&!(o.v&&o.v[3])&&!ch.Date&&o.canal!=='Bibliothèque royale')ch.Date=aujourdhui();return ch}
-function poser(o,ch){var prev={},avant=copie(o);Object.keys(ch).forEach(function(k){prev[k]=valeurActuelle(o,k)});appliquerLocal(o,ch);ecrire({fn:'majCommande',o:avant,ch:ch});return{o:o,prev:prev}}
-function lot(L,msg){UNDO=L.map(function(x){return poser(x[0],dater(x[0],x[1]))});SEL=null;rendre();rafraichirFiche();toast(msg||'Enregistré',true)}
+function nouveau(){return !!SERV&&SERV.version>=2}
+function poser(o,ch,L){var prev={},avant=copie(o);Object.keys(ch).forEach(function(k){prev[k]=valeurActuelle(o,k)});appliquerLocal(o,ch);if(L&&avant.id)L.push({id:avant.id,row:avant.row,client:avant.client,champs:ch});else ecrire({fn:'majCommande',o:avant,ch:ch});return{o:o,prev:prev}}
+/* Nouveau script : toute la sélection part en un seul envoi */
+function groupeEcrit(L,f){var G=nouveau()&&L.length>1?[]:null,R=L.map(function(x){return f(x,G)});if(G&&G.length)ecrire({fn:'majPlusieurs',args:[G]});return R}
+function lot(L,msg){UNDO=groupeEcrit(L,function(x,G){return poser(x[0],dater(x[0],x[1]),G)});SEL=null;rendre();rafraichirFiche();toast(msg||'Enregistré',true)}
 function maj(i,ch,msg){if(D.orders[i])lot([[D.orders[i],ch]],msg)}
-function annuler(){if(!UNDO)return;var U=UNDO;UNDO=null;U.forEach(function(u){var j=retrouve(u.o);if(j>=0)poser(D.orders[j],u.prev)});rendre();rafraichirFiche();toast('Annulé')}
+function annuler(){if(!UNDO)return;var U=UNDO;UNDO=null;groupeEcrit(U,function(u,G){var j=retrouve(u.o);if(j>=0)poser(D.orders[j],u.prev,G)});rendre();rafraichirFiche();toast('Annulé')}
 
 /* ---------- Copier / relancer ---------- */
 function copier(t,b){var ok=function(){if(b){var s=b.querySelector('svg');if(s){s.innerHTML=P.ok;setTimeout(function(){s.innerHTML=P.copie},1200)}}toast('Copié')};
@@ -377,7 +381,7 @@ function formFiche(o){var V=o.v||[],R=recap(),T=[['En direct','En direct'],['Cad
   var ln=function(t,v,c){return '<div class="ln'+(c?' tot':'')+'"><span>'+t+'</span><b'+(c?' class="pos"':'')+'>'+v+'</b></div>'};
   h+='<h2>Calcul du bénéfice</h2><div class="box" style="padding:5px 14px">'+ln('Montant',eur(o.montant))+ln('Impression',' − '+eur(l*(R.coutlivre||0)))+(emb?ln('Emballage','− '+eur(emb)):'')+(fr?ln('Frais de paiement','− '+eur(fr)):'')+ln('Bénéfice',eur(num(V[24])),1)+'</div>'}
  return h+'<button class="link red" onclick="feuilleSuppr(retrouve(FO))">'+ic('poub')+'Supprimer la commande</button>'}
-function nouvelleVente(){if(!D||MODE==='vente')return;if(MODE&&DIRTY){quitter();return}var o={livres:1,v:[]};MODE='vente';BO=FO=null;DOUTE=null;
+function nouvelleVente(){if(!D||MODE==='vente')return;if(MODE&&DIRTY){quitter();return}var o={livres:1,v:[]};MODE='vente';BO=FO=null;DOUTE=null;JETON='L'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
  ouvrirModal('Nouvelle vente','<div id="fform">'+champ('fNom','Nom du client','','Ex. Justine (Thomas)')+'<div class="t">Type de vente</div><input type="hidden" id="fCan" value=""><div class="seg">'+[['En direct','En direct','de la main à la main'],['Cadeau','Cadeau','payé par toi'],['À confirmer','Réservation','à confirmer plus tard'],['Site laeria.com','Site laeria.com','colis Mondial Relay']].map(function(t){return '<button type="button" data-c="'+t[0]+'" aria-pressed="false" onclick="choisir(this)">'+t[1]+'<small>'+t[2]+'</small></button>'}).join('')+'</div>'+chLivres(1)+
   '<div id="fEt"><div class="t">Déjà fait ?</div><div class="cks">'+coche('fPrep','Préparé')+'<div id="fDepBox" style="display:contents">'+coche('fDep','Déposé')+'</div>'+coche('fLivre','Remis')+'<div id="fPayBox" style="display:contents">'+coche('fPaye','Payé')+'</div></div></div>'+
   '<div id="fPmtBox"><label class="t" for="fPmt">Moyen de paiement</label><select id="fPmt">'+options(PAIEMENTS,'','Non précisé')+'</select></div>'+
@@ -416,10 +420,10 @@ function ajouter(){var f=lire();if(!f.Client){toast('Indique un nom');el('fNom')
  var autres={};Object.keys(f).forEach(function(k){if(['Client','Livres','dedicace','paye','livre','Date'].indexOf(k)<0&&f[k]!=='')autres[k]=TXT[k]?"'"+f[k]:f[k]});
  if(f.Date&&f.Date!==aujourdhui())autres.Date=f.Date;
  var fait=function(m){DOUTE=null;occupe(false,'Ajouter la vente');fermer();aller('resume');toast(m)},nb=function(d){return d.orders.filter(function(o){return String(o.client).trim()===f.Client}).length};
- var envoyer=function(){var n0=nb(SERV);ecrire({fn:'ajouterVente',args:[{nom:f.Client,livres:f.Livres,canal:'En direct',paye:f.paye==='Oui',livre:f.livre==='Oui',dedicace:f.dedicace,autres:autres}],op:{muet:true,ok:function(){fait('Vente ajoutée')},ko:function(){DOUTE={nom:f.Client,n:n0};controler(false)}}})};
- var controler=function(relancer){occupe(true,'Vérification…');srv('getData',[],{quiet:true,muet:true,ok:function(d){if(nb(d)>DOUTE.n)fait('Vente bien enregistrée');else{DOUTE=null;if(relancer){occupe(true,'Ajout en cours…');envoyer()}else{occupe(false,'Réessayer');toast('La vente n\'est pas passée, tu peux réessayer')}}},ko:function(){occupe(false,'Réessayer');toast('Pas de connexion. Ta saisie est gardée, réessaie dans un instant')}})};
+ var envoyer=function(){var n0=nb(SERV);ecrire({fn:'ajouterVente',args:[{jeton:JETON,nom:f.Client,livres:f.Livres,canal:'En direct',paye:f.paye==='Oui',livre:f.livre==='Oui',dedicace:f.dedicace,autres:autres}],op:{muet:true,ok:function(){fait('Vente ajoutée')},ko:function(){DOUTE={nom:f.Client,n:n0};controler(false)}}})};
+ var controler=function(relancer){occupe(true,'Vérification…');srv('getData',[],{quiet:true,muet:true,ok:function(d){if(d.version>=2?parId(JETON,d.orders)>=0:nb(d)>DOUTE.n)fait('Vente bien enregistrée');else{DOUTE=null;if(relancer){occupe(true,'Ajout en cours…');envoyer()}else{occupe(false,'Réessayer');toast('La vente n\'est pas passée, tu peux réessayer')}}},ko:function(){occupe(false,'Réessayer');toast('Pas de connexion. Ta saisie est gardée, réessaie dans un instant')}})};
  if(DOUTE&&DOUTE.nom===f.Client)controler(true);else{occupe(true,'Ajout en cours…');envoyer()}}
-var DOUTE=null;
+var DOUTE=null,JETON='';
 
 /* ---------- Chiffres ---------- */
 function grp(L,k){var m={};L.forEach(function(o){var c=k(o)||'Non précisé';(m[c]=m[c]||[]).push(o)});return m}
@@ -476,5 +480,5 @@ el('vue').innerHTML=SQUEL;
 window.addEventListener('scroll',function(){document.documentElement.classList.toggle('bas',(window.scrollY||document.documentElement.scrollTop||0)>48)},{passive:true});
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');
 el('loupe').innerHTML=ic('loupe');el('plus').innerHTML=ic('plus');
-charger();
+if(window.LAERIA_INIT&&window.LAERIA_INIT.orders){RECU=SERV=window.LAERIA_INIT;window.LAERIA_INIT=null;DERNIER=Date.now();appliquer()}else charger();
 </script></body></html>
