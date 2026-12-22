@@ -232,7 +232,7 @@ function appliquer(){if(PEND>0||ENCOURS||FILE.length||!RECU)return;var a=D;D=REC
 /* Une seule écriture à la fois : la ligne est recherchée dans les dernières données reçues juste avant l'envoi */
 function ecrire(x){FILE.push(x);suite()}
 function suite(){if(ENCOURS||!FILE.length)return;var x=FILE.shift(),op=x.op||{},a=x.args;ENCOURS=true;
- if(x.o){var j=retrouve(x.o,SERV.orders),o=SERV.orders[j];if(!o){ENCOURS=false;if(op.ko)op.ko();toast('Commande introuvable dans le Sheet : '+x.o.client);RECU=SERV;suite();appliquer();charge();return}a=x.ch?[o.row,o.client,x.ch,o.id||'']:[o.row,o.client,o.id||''].concat(x.plus||[])}
+ if(x.o){var j=retrouve(x.o,SERV.orders),o=SERV.orders[j];if(!o){ENCOURS=false;if(op.ko)op.ko();toast('Commande introuvable dans le Sheet : '+x.o.client);RECU=SERV;suite();appliquer();charge();return}a=x.ch?[o.row,o.client,x.ch,o.id||'']:[o.row,o.client,o.id||'']}
  srv(x.fn,a,{quiet:true,msg:op.msg,muet:op.muet,ok:function(d){ENCOURS=false;if(op.ok)op.ok(d);suite()},ko:function(e){ENCOURS=false;if(op.ko)op.ko(e);suite()}})}
 window.addEventListener('beforeunload',function(e){if(ENCOURS||FILE.length){e.preventDefault();e.returnValue=''}});
 function charger(){srv('getData',[],{msg:D?'À jour':''})}
@@ -321,15 +321,14 @@ function international(o){var t=String(o.tel||'').replace(/[^0-9+]/g,''),p={FR:'
  return t.indexOf(p)===0&&t.length>9?t:p+t}
 var RAP=null;
 function feuilleRappel(i){var o=D.orders[i],m=rappel(o),n=international(o),h='<h3>Rappel à '+esc(o.client)+'</h3><div class="msg">'+esc(m.texte)+'</div><div class="stackb">';RAP={o:o,m:m};CLEF=o;
- if(v3()&&o.email)h+='<button class="btn" onclick="envoyerMail()">'+ic('denvl')+'E-mail à '+esc(o.email)+'</button><p class="apr">L\'e-mail part de contact@laeria.com</p>';
+ if(o.email)h+='<a class="btn" target="_top" href="mailto:'+esc(encodeURIComponent(o.email).replace(/%40/g,'@'))+'?subject='+encodeURIComponent(m.sujet)+'&amp;body='+encodeURIComponent(m.texte)+'" onclick="noterRappel()">'+ic('denvl')+'E-mail à '+esc(o.email)+'</a><p class="apr">Dans Mail, choisis contact@laeria.com comme expéditeur</p>';
  if(n)h+='<a class="btn soft" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(m.texte)+'" onclick="noterRappel()">'+ic('wa')+'WhatsApp</a><a class="btn soft" target="_top" href="sms:+'+n+'?&amp;body='+encodeURIComponent(m.texte)+'" onclick="noterRappel()">'+ic('bulle')+'SMS</a>';
  h+='<button class="btn soft" onclick="copierRappel()">'+ic('copie')+'Copier le message</button><button class="link" style="margin:0 auto" onclick="fermerFeuille()">Annuler</button></div>';
  if(!o.tel&&!o.email)h+='<p>Ni téléphone ni e-mail pour cette commande.</p>';
  feuille(h)}
 function copierRappel(){copier(RAP.m.texte);fermerFeuille()}
-/* WhatsApp et SMS : on note la date après l'ouverture de la messagerie */
+/* E-mail, WhatsApp et SMS : on note la date après l'ouverture de la messagerie */
 function noterRappel(){var o=RAP.o;setTimeout(function(){fermerFeuille();var j=retrouve(o);if(v3()&&j>=0)maj(j,{'Rappel':aujourdhui()},'Rappel noté')},400)}
-function envoyerMail(){var o=RAP.o,m=RAP.m;fermerFeuille();toast('Envoi de l\'e-mail…');ecrire({fn:'envoyerRappel',o:copie(o),plus:[m.sujet,m.texte],op:{msg:'E-mail envoyé'}})}
 function suivi(o){return 'https://www.mondialrelay.fr/suivi-de-colis/?NumeroExpedition='+encodeURIComponent(o.colis)+'&CodePostal='+encodeURIComponent(o.cp||'')}
 
 /* ---------- Structure de l'écran ---------- */
