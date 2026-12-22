@@ -407,7 +407,7 @@ function feuille(h){el('toast').classList.remove('on');el('sheet').innerHTML='<d
 function fermerFeuille(){el('sheet').classList.remove('on');el('sheet').innerHTML=''}
 function ouverte(id){return el(id).classList.contains('on')}
 function cible(){var i=retrouve(CLEF);if(i<0){fermerFeuille();toast('Commande introuvable, actualise la liste')}return i}
-var PAIEMENTS=['','Espèces','Wero','Virement','Carte','PayPal','Bancontact','Lydia','Chèque','Autre'];
+var PAIEMENTS=['','Espèces','Wero','Virement','Carte','PayPal','Bancontact','Autre'];
 function feuilleRemis(i){var o=D.orders[i],m=expedie(o)?'livré':'remis';CLEF=o;
  feuille('<h3>'+(expedie(o)?'Colis livré à ':'Livre remis à ')+esc(o.client)+'</h3><p>Est-ce payé ? Montant : <b style="color:var(--ink)">'+eur(o.montant)+'</b></p>'+moyens(o.paiement)+'<div class="stackb"><button class="btn b-ok" onclick="finRemis(1)">Oui, payé et '+m+'</button><button class="btn soft" onclick="finRemis(0)">Non, '+m+' mais pas payé</button><button class="link" style="margin:0 auto" onclick="fermerFeuille()">Annuler</button></div>')}
 function finRemis(p){var i=cible();if(i<0)return;var o=D.orders[i],ch=chLivre(o),r=document.querySelector('input[name=pm]:checked'),m=expedie(o)?'Livré':'Remis';if(p){ch.paye='Oui';if(r&&r.value!==o.paiement)ch.paiement=r.value}fermerFeuille();maj(i,ch,p?'Payé et '+m.toLowerCase():m+', reste à encaisser')}
