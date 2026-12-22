@@ -50,6 +50,7 @@ h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:75
 .rv{flex:none;text-align:right;font-size:13px;line-height:1.3;color:var(--muted)}.rv b{display:block;font-size:15.5px;color:var(--ink);font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.rv .due{font-weight:650}.pv{color:var(--ok);font-weight:600}
 .fd>summary svg.dt,h2 svg.i{color:var(--accent);width:22px;height:22px;transform:none!important}h2 svg.i{vertical-align:-5px;margin-right:8px}
 .emb{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 6px;text-align:center;font-size:13px;line-height:1.25;color:var(--muted)}.emb svg.i{color:var(--accent);width:26px;height:26px}.emb b{display:block;font-size:20px;line-height:1.25;color:var(--ink);letter-spacing:-.02em}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:16px;padding:13px 14px;margin-top:12px;font-size:15px;-webkit-user-select:text;user-select:text}.stackb .btn{overflow-wrap:anywhere}
 .sous{font-size:13.5px;font-weight:600;color:var(--muted);margin:14px 0 2px}.sous:first-child{margin-top:0}
 .ban{display:flex;gap:9px;align-items:center;width:100%;border:0;text-align:left;border-radius:14px;padding:12px 14px;font-weight:600;font-size:14.5px;margin-top:8px;background:var(--enc-b);color:var(--enc)}
 .gr{margin-top:22px}.gh{display:flex;align-items:center;gap:8px;margin:0 4px 9px;font-size:18px;letter-spacing:-.01em;font-weight:700;width:calc(100% - 8px);border:0;background:none;padding:0;text-align:left}
@@ -149,9 +150,11 @@ html{touch-action:manipulation}body{-webkit-user-select:none;user-select:none;-w
 <main id="vue" aria-busy="true"></main>
 </div><nav class="tabbar" id="tabs"></nav><div class="sv off" id="sel"></div><div class="toast" id="toast" role="status"></div>
 <script>
-var SEL=null,D=null,TAB='resume',Q='',FIL='',FT='',OUV={route:true,res:false},OUVA={},FILN=0,ANIM=false,FO=null,BO=null,BASE=null,MODE='',DIRTY=false,CLEF=null;
+var SEL=null,D=null,TAB='resume',Q='',FIL='',FT='',OUV={route:true,relais:true,res:false},OUVA={},FILN=0,ANIM=false,FO=null,BO=null,BASE=null,MODE='',DIRTY=false,CLEF=null;
 /* Icônes : Phosphor Icons, licence MIT */
-var P={tour:'<path d="M244,56v48a12,12,0,0,1-12,12H184a12,12,0,1,1,0-24H201.1l-19-17.38c-.13-.12-.26-.24-.38-.37A76,76,0,1,0,127,204h1a75.53,75.53,0,0,0,52.15-20.72,12,12,0,0,1,16.49,17.45A99.45,99.45,0,0,1,128,228h-1.37A100,100,0,1,1,198.51,57.06L220,76.72V56a12,12,0,0,1,24,0Z"/>',
+var P={relais:'<path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/>',
+ wa:'<path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z"/>',
+ tour:'<path d="M244,56v48a12,12,0,0,1-12,12H184a12,12,0,1,1,0-24H201.1l-19-17.38c-.13-.12-.26-.24-.38-.37A76,76,0,1,0,127,204h1a75.53,75.53,0,0,0,52.15-20.72,12,12,0,0,1,16.49,17.45A99.45,99.45,0,0,1,128,228h-1.37A100,100,0,1,1,198.51,57.06L220,76.72V56a12,12,0,0,1,24,0Z"/>',
  gauche:'<path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/>',
  plus:'<path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/>',
  loupe:'<path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/>',
@@ -197,7 +200,7 @@ var P={tour:'<path d="M244,56v48a12,12,0,0,1-12,12H184a12,12,0,1,1,0-24H201.1l-1
  detiq:'<path d="M237.66,153,153,237.66a8,8,0,0,1-11.31,0L42.34,138.34A8,8,0,0,1,40,132.69V40h92.69a8,8,0,0,1,5.65,2.34l99.32,99.32A8,8,0,0,1,237.66,153Z" opacity="0.2"/><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/>',
  denvl:'<path d="M224,56l-96,88L32,56Z" opacity="0.2"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>'};
 function ic(n){return '<svg class="i" viewBox="0 0 256 256" aria-hidden="true">'+P[n]+'</svg>'}
-var ET={'À encoder':'pret','À déposer':'pret','En route':'route'},ST={'À préparer':'prep','Préparé':'pret','Envoyé':'route','À remettre':'rem','À encaisser':'enc','Terminé':'ok','Réservation':'res'};
+var ET={'Au relais':'route','À encoder':'pret','À déposer':'pret','En route':'route'},ST={'À préparer':'prep','Préparé':'pret','Envoyé':'route','À remettre':'rem','À encaisser':'enc','Terminé':'ok','Réservation':'res'};
 var SQUEL='<div class="sq"><i style="height:134px;margin:0"></i><div class="etapes"><i></i><i></i><i></i><i></i></div><i style="height:330px;margin-top:50px"></i></div>';
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -229,7 +232,7 @@ function appliquer(){if(PEND>0||ENCOURS||FILE.length||!RECU)return;var a=D;D=REC
 /* Une seule écriture à la fois : la ligne est recherchée dans les dernières données reçues juste avant l'envoi */
 function ecrire(x){FILE.push(x);suite()}
 function suite(){if(ENCOURS||!FILE.length)return;var x=FILE.shift(),op=x.op||{},a=x.args;ENCOURS=true;
- if(x.o){var j=retrouve(x.o,SERV.orders),o=SERV.orders[j];if(!o){ENCOURS=false;if(op.ko)op.ko();toast('Commande introuvable dans le Sheet : '+x.o.client);RECU=SERV;suite();appliquer();charge();return}a=x.ch?[o.row,o.client,x.ch,o.id||'']:[o.row,o.client,o.id||'']}
+ if(x.o){var j=retrouve(x.o,SERV.orders),o=SERV.orders[j];if(!o){ENCOURS=false;if(op.ko)op.ko();toast('Commande introuvable dans le Sheet : '+x.o.client);RECU=SERV;suite();appliquer();charge();return}a=x.ch?[o.row,o.client,x.ch,o.id||'']:[o.row,o.client,o.id||''].concat(x.plus||[])}
  srv(x.fn,a,{quiet:true,msg:op.msg,muet:op.muet,ok:function(d){ENCOURS=false;if(op.ok)op.ok(d);suite()},ko:function(e){ENCOURS=false;if(op.ko)op.ko(e);suite()}})}
 window.addEventListener('beforeunload',function(e){if(ENCOURS||FILE.length){e.preventDefault();e.returnValue=''}});
 function charger(){srv('getData',[],{msg:D?'À jour':''})}
@@ -252,13 +255,20 @@ function aEnvoyer(o){return o.statut==='À préparer'||o.statut==='Préparé'}
 function statutLocal(o){if(o.canal==='À confirmer')return 'Réservation';
  if(o.livre!=='Oui')return expedie(o)?(dep(o)?'Envoyé':prep(o)?'Préparé':'À préparer'):'À remettre';
  return aEncaisser(o)?'À encaisser':'Terminé'}
-function etape(o){if(o.statut==='À remettre')return prep(o)?'À remettre':'À préparer';if(o.statut==='Préparé')return o.colis?'À déposer':'À encoder';if(o.statut==='Envoyé')return 'En route';return o.statut}
+/* « Au relais » et « Rappel » : colonnes ajoutées par le script version 3 */
+function v3(){return !!SERV&&SERV.version>=3}
+function colS(t){return (D&&D.entetes||[]).indexOf(t)}
+function cv(o,t){var c=colS(t);return c<0||!o.v?'':String(o.v[c]||'')}
+function relaisLe(o){return cv(o,'Au relais')}
+function enRoute(o){return o.statut==='Envoyé'&&!relaisLe(o)}
+function auRelais(o){return o.statut==='Envoyé'&&!!relaisLe(o)}
+function etape(o){if(o.statut==='À remettre')return prep(o)?'À remettre':'À préparer';if(o.statut==='Préparé')return o.colis?'À déposer':'À encoder';if(o.statut==='Envoyé')return relaisLe(o)?'Au relais':'En route';return o.statut}
 function ton(o){var e=etape(o);return ET[e]||ST[e]||'res'}
 function aPreparer(o){return o.statut==='À préparer'||(o.statut==='À remettre'&&!prep(o))}
 function pretRemettre(o){return o.statut==='À remettre'&&prep(o)}
-var PI={'À préparer':'prep','À encoder':'num','À déposer':'depot','En route':'route','À remettre':'rem','À encaisser':'euro','Terminé':'ok','Réservation':'res'};
+var PI={'Au relais':'relais','À préparer':'prep','À encoder':'num','À déposer':'depot','En route':'route','À remettre':'rem','À encaisser':'euro','Terminé':'ok','Réservation':'res'};
 /* Où ira la commande quand on touche son bouton */
-function apres(o){var s=o.statut;if(s==='Réservation')return prep(o)?'À remettre':'À préparer';if(s==='À préparer')return o.colis?'À déposer':'Livraison à encoder';if(s==='Préparé')return o.colis?'En route':'À déposer';if(s==='À remettre'&&!prep(o))return 'À remettre';return doit(o)&&s!=='À encaisser'?'Terminé, ou À encaisser':'Terminé'}
+function apres(o){var s=o.statut;if(s==='Envoyé'&&v3()&&!relaisLe(o))return 'Au point relais';if(s==='Réservation')return prep(o)?'À remettre':'À préparer';if(s==='À préparer')return o.colis?'À déposer':'Livraison à encoder';if(s==='Préparé')return o.colis?'En route':'À déposer';if(s==='À remettre'&&!prep(o))return 'À remettre';return doit(o)&&s!=='À encaisser'?'Terminé, ou À encaisser':'Terminé'}
 function suivant(o){return '<p class="apr">Ensuite : '+apres(o)+'</p>'}
 function pill(o){return '<span class="pill s-'+ton(o)+'">'+ic(PI[etape(o)]||'res')+esc(etape(o))+'</span>'}
 function chPrep(o){var ch={prepare:'Oui'};if(expedie(o)&&!(num(o.v&&o.v[32])>0))ch['Enveloppes']=2;return ch}
@@ -268,6 +278,7 @@ function prochaine(o){var s=o.statut;
  if(s==='À préparer'||(s==='À remettre'&&!prep(o)))return{c:'prêt',g:'Marquer comme préparé',f:function(i){maj(i,chPrep(o),expedie(o)?'Préparé, livraison à encoder':'Préparé, à remettre')}};
  if(s==='Préparé'&&!o.colis)return{t:'Saisir le n°',g:'Saisir le n° de colis',saisie:1,f:feuilleColis};
  if(s==='Préparé')return{c:'déposé',g:'Marquer comme déposé',f:function(i){maj(i,{'Envoyé':'Oui',prepare:'Oui'},'Colis déposé, en route')}};
+ if(s==='Envoyé'&&v3()&&!relaisLe(o))return{c:'au relais',g:'Disponible au point relais',f:function(i){maj(i,{'Au relais':aujourdhui()},'Disponible au point relais')}};
  if(s==='Envoyé')return{c:'livré',g:'Marquer comme livré',f:livrer};
  if(s==='À remettre')return{c:'remis',g:'Marquer comme remis',f:livrer};
  if(s==='À encaisser')return{c:'payé',g:'Marquer comme payé',f:function(i){maj(i,{paye:'Oui'},'Paiement encaissé')}};
@@ -278,14 +289,14 @@ function livrer(i){var o=D.orders[i];if(doit(o))feuilleRemis(i);else maj(i,chLiv
 /* ---------- Modifications immédiates + Annuler ---------- */
 var VIDX={'Envoyé':27,'Carte merci':29,'Papier de soie':30,'Étiquette':31,'Enveloppes':32};
 function appliquerLocal(o,ch){o.v=(o.v||[]).slice();Object.keys(ch).forEach(function(k){var x=String(ch[k]).replace(/^'/,'');
-  if(VIDX[k]!=null)o.v[VIDX[k]]=x;else if(k==='Client')o.client=x;else if(k==='Livres')o.livres=Number(x)||o.livres;else if(k==='Date'){o.v[3]=x;o.date=x.slice(0,5)}else if(k==='prepare'){o.prepare=x;o.v[26]=x}else o[k]=x});
+  if(VIDX[k]!=null)o.v[VIDX[k]]=x;else if((k==='Au relais'||k==='Rappel')&&colS(k)>=0)o.v[colS(k)]=x;else if(k==='Client')o.client=x;else if(k==='Livres')o.livres=Number(x)||o.livres;else if(k==='Date'){o.v[3]=x;o.date=x.slice(0,5)}else if(k==='prepare'){o.prepare=x;o.v[26]=x}else o[k]=x});
  o.statut=statutLocal(o)}
 function idx(o){return D.orders.indexOf(o)}
 function parId(id,L){for(var k=0;k<L.length;k++)if(L[k].id===id)return k;return -1}
 function retrouve(a,L){var b=-1,m=-1;if(a.id)return parId(a.id,L||D.orders);(L||D.orders).forEach(function(o,k){if(o===a){b=k;m=99}if(o.client!==a.client)return;var s=0,x=o.v||[],y=a.v||[];
   [[x[3],y[3]],[x[27],y[27]],[x[32],y[32]]].concat(['row','livres','canal','email','tel','dedicace','notes','rue','colis','paiement','prepare','livre','paye','mp'].map(function(c){return [o[c],a[c]]})).forEach(function(p){if(String(p[0]==null?'':p[0])===String(p[1]==null?'':p[1]))s++});if(s>m){m=s;b=k}});return b}
 var NONVIDE={prepare:1,'Envoyé':1,'Carte merci':1,'Papier de soie':1,'Étiquette':1,mp:1};
-function valeurActuelle(o,k){var V=o.v||[],m={Client:o.client,Livres:o.livres,Date:V[3]||''};var x=VIDX[k]!=null?V[VIDX[k]]:m[k]!=null?m[k]:o[k];if(k==='Enveloppes')x=num(x);x=String(x==null?'':x);if(NONVIDE[k]&&x==='')x='Non';return x}
+function valeurActuelle(o,k){var V=o.v||[],m={Client:o.client,Livres:o.livres,Date:V[3]||''};var x=k==='Au relais'||k==='Rappel'?cv(o,k):VIDX[k]!=null?V[VIDX[k]]:m[k]!=null?m[k]:o[k];if(k==='Enveloppes')x=num(x);x=String(x==null?'':x);if(NONVIDE[k]&&x==='')x='Non';return x}
 function dater(o,ch){if((ch.livre==='Oui'||ch.paye==='Oui')&&!(o.v&&o.v[3])&&!ch.Date&&o.canal!=='Bibliothèque royale')ch.Date=aujourdhui();return ch}
 function nouveau(){return !!SERV&&SERV.version>=2}
 function poser(o,ch,L){var prev={},avant=copie(o);Object.keys(ch).forEach(function(k){prev[k]=valeurActuelle(o,k)});appliquerLocal(o,ch);if(L&&avant.id)L.push({id:avant.id,row:avant.row,client:avant.client,champs:ch});else ecrire({fn:'majCommande',o:avant,ch:ch});return{o:o,prev:prev}}
@@ -300,9 +311,25 @@ function copier(t,b){var ok=function(){if(b){var s=b.querySelector('svg');if(s){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok()});else{fallback(t);ok()}}
 function fallback(t){var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()}
 function adresse(o){return [o.nom,o.rue,o.compl,((o.cp||'')+' '+(o.ville||'')).trim(),o.pays,o.tel,o.email].filter(Boolean).join('\n')}
-function message(o){return 'Bonjour '+String(o.client).split(/[ (]/)[0]+', petit rappel pour ton exemplaire de « Laëria, Le Nouveau Monde » : '+eur(o.montant)+'. Tu peux me le régler par Wero ou virement. Merci beaucoup ! Charles'}
-function relancer(i){var m=message(D.orders[i]),cp=function(){fallback(m);toast('Message copié, colle-le dans ta messagerie')};
- if(navigator.share)navigator.share({text:m}).catch(function(e){if(!e||e.name!=='AbortError')cp()});else cp()}
+function prenom(o){return String(o.client).split(/[ (]/)[0]}
+/* Deux rappels : colis à retirer au point relais, ou paiement */
+function rappel(o){var fin='\n\nL\'équipe Laëria';
+ if(auRelais(o))return{sujet:'Ton livre Laëria t\'attend au point relais',texte:'Bonjour '+prenom(o)+',\n\nTon exemplaire de « Laëria, Le Nouveau Monde » t\'attend au point relais'+(o.relais?' : '+o.relais:'')+'. Pense à le récupérer avant qu\'il ne reparte.'+(o.colis?'\nN° de colis : '+o.colis:'')+fin};
+ return{sujet:'Laëria : petit rappel',texte:'Bonjour '+prenom(o)+',\n\nPetit rappel pour ton exemplaire de « Laëria, Le Nouveau Monde » : '+eur(o.montant)+'. Tu peux le régler par Wero ou virement. Merci beaucoup !'+fin}}
+function international(o){var t=String(o.tel||'').replace(/[^0-9+]/g,''),p={FR:'33',BE:'32',LU:'352',CH:'41',NL:'31',DE:'49'}[o.pays||'BE']||'32';if(!t)return'';
+ if(t.charAt(0)==='+')return t.slice(1).replace(/\+/g,'');if(t.slice(0,2)==='00')return t.slice(2);if(t.charAt(0)==='0')return p+t.slice(1);
+ return t.indexOf(p)===0&&t.length>9?t:p+t}
+var RAP=null;
+function feuilleRappel(i){var o=D.orders[i],m=rappel(o),n=international(o),h='<h3>Rappel à '+esc(o.client)+'</h3><div class="msg">'+esc(m.texte)+'</div><div class="stackb">';RAP={o:o,m:m};CLEF=o;
+ if(v3()&&o.email)h+='<button class="btn" onclick="envoyerMail()">'+ic('denvl')+'E-mail à '+esc(o.email)+'</button>';
+ if(n)h+='<a class="btn soft" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(m.texte)+'" onclick="noterRappel()">'+ic('wa')+'WhatsApp</a><a class="btn soft" target="_top" href="sms:+'+n+'?&amp;body='+encodeURIComponent(m.texte)+'" onclick="noterRappel()">'+ic('bulle')+'SMS</a>';
+ h+='<button class="btn soft" onclick="copierRappel()">'+ic('copie')+'Copier le message</button><button class="link" style="margin:0 auto" onclick="fermerFeuille()">Annuler</button></div>';
+ if(!o.tel&&!o.email)h+='<p>Ni téléphone ni e-mail pour cette commande.</p>';
+ feuille(h)}
+function copierRappel(){copier(RAP.m.texte);fermerFeuille()}
+/* WhatsApp et SMS : on note la date après l'ouverture de la messagerie */
+function noterRappel(){var o=RAP.o;setTimeout(function(){fermerFeuille();var j=retrouve(o);if(v3()&&j>=0)maj(j,{'Rappel':aujourdhui()},'Rappel noté')},400)}
+function envoyerMail(){var o=RAP.o,m=RAP.m;fermerFeuille();toast('Envoi de l\'e-mail…');ecrire({fn:'envoyerRappel',o:copie(o),plus:[m.sujet,m.texte],op:{msg:'E-mail envoyé'}})}
 function suivi(o){return 'https://www.mondialrelay.fr/suivi-de-colis/?NumeroExpedition='+encodeURIComponent(o.colis)+'&CodePostal='+encodeURIComponent(o.cp||'')}
 
 /* ---------- Structure de l'écran ---------- */
@@ -334,7 +361,7 @@ function accueil(){var O=D.orders,f=function(t){return O.filter(t)},du=f(doit),p
  G.forEach(function(g){var on=SEL&&SEL.g===g[0];h+=groupe(g[1],g[2],g[3],on?'<button class="lk" onclick="toutSel()">'+(SEL.L.length===g[3].length?'Aucun':'Tous')+'</button><button class="lk" onclick="choix(-1)">Annuler</button>':SELT[g[0]]&&g[3].length>1?'<button class="lk" onclick="choix('+g[0]+')">Sélectionner</button>':'',g[3].map(function(o){return on?ligneSel(o):ligneAction(o,k==='enc')}).join(''))});
  if(!G.length)h+='<div class="empty"><b>'+(n?'Rien ici':'Tout est fait')+'</b>'+(n?'Cette étape est vide pour le moment.':'Rien à préparer, à remettre ou à encaisser.')+'</div>';
  h+='</div>';
- [['route','Colis en route','Envoyé'],['res','Réservations','Réservation']].forEach(function(x){var L=f(function(o){return o.statut===x[2]});if(L.length)h+=groupe(x[1],x[0],L,(OUV[x[0]]?'Masquer':'Afficher')+' '+ic('bas'),OUV[x[0]]?L.map(function(o){return ligneAction(o)}).join(''):'','OUV.'+x[0]+'=!OUV.'+x[0]+';rendre()',x[0])});
+ [['relais','Au point relais',auRelais,'route'],['route','Colis en route',enRoute,'route'],['res','Réservations',function(o){return o.statut==='Réservation'},'res']].forEach(function(x){var L=f(x[2]);if(L.length)h+=groupe(x[1],x[3],L,(OUV[x[0]]?'Masquer':'Afficher')+' '+ic('bas'),OUV[x[0]]?L.map(function(o){return ligneAction(o,x[0]==='relais')}).join(''):'','OUV.'+x[0]+'=!OUV.'+x[0]+';rendre()',x[0])});
  return h}
 var SELG=[],SELT={1:['préparé','Livres préparés'],4:['remis','Livres remis'],5:['payé','Paiements encaissés']};
 function ligneSel(o){var on=SEL.L.indexOf(o)>=0;return '<div class="row" role="checkbox" aria-checked="'+on+'" onclick="cocher('+idx(o)+')"><i class="cb'+(on?' y':'')+'">'+(on?ic('ok'):'')+'</i><div class="l"><div class="nm">'+esc(o.client)+'</div><div class="sb">'+(o.livres>1?'<span>'+plur(nLiv(o),'livre')+'</span>':'')+(doit(o)?'<span class="due">'+eur(o.montant)+' à payer</span>':o.canal==='Cadeau'?'<span>cadeau</span>':'<span>payé</span>')+'</div></div></div>'}
@@ -351,26 +378,25 @@ function filtrer(k){SEL=null;FIL=k;FILN=0;ANIM=true;rendre()}
 /* État actuel (à gauche) et état suivant (dans le bouton) */
 function ini(o){return String(o.client||'?').split(/[^0-9A-Za-z\u00C0-\u024F]+/).filter(Boolean).slice(0,2).map(function(m){return m.charAt(0).toUpperCase()}).join('')||'?'}
 function etat(o,gd){return '<span class="av s-'+ton(o)+(gd?' gd':'')+'" title="'+esc(etape(o))+'">'+esc(ini(o))+(gd?'':'<i class="g g-'+ton(o)+'">'+ic(PI[etape(o)]||'res')+'</i>')+'</span>'}
-function futurs(o){var s=o.statut;return s==='Réservation'?(prep(o)?['rem','rem']:['prep','prep']):s==='À préparer'?['pret',o.colis?'depot':'num']:s==='Préparé'?(o.colis?['route','route']:['pret','depot']):s==='À remettre'&&!prep(o)?['rem','rem']:['ok','ok']}
+function futurs(o){var s=o.statut;if(s==='Envoyé'&&v3()&&!relaisLe(o))return ['route','relais'];return s==='Réservation'?(prep(o)?['rem','rem']:['prep','prep']):s==='À préparer'?['pret',o.colis?'depot':'num']:s==='Préparé'?(o.colis?['route','route']:['pret','depot']):s==='À remettre'&&!prep(o)?['rem','rem']:['ok','ok']}
 function futur(o){var f=futurs(o);return '<span class="g g-'+f[0]+'">'+ic(f[1])+'</span>'}
 function question(c){return '<span>'+c.charAt(0).toUpperCase()+c.slice(1)+'\u00a0?</span>'}
 function bouton(o,i,p){return '<button class="go mk" aria-label="'+esc(p.g+' : '+o.client)+'" title="Passera dans : '+esc(apres(o))+'" onclick="event.stopPropagation();agir('+i+')">'+futur(o)+(p.c?question(p.c):p.t)+'</button>'}
 function boutonPaye(o,i){return '<button class="go mk" aria-label="'+esc('Marquer comme payé : '+o.client)+'" onclick="event.stopPropagation();payer('+i+')"><span class="g g-ok">'+ic('ok')+'</span>'+question('payé')+'</button>'}
 function payer(i){maj(i,{paye:'Oui'},'Paiement encaissé')}
 function ligneAction(o,relance){var i=idx(o),p=prochaine(o),s=[];
- if(o.livres>1)s.push('<span>'+plur(nLiv(o),'livre')+'</span>');if(o.canal==='Cadeau')s.push('<span>cadeau</span>');if(dedi(o)&&!prep(o))s.push('<span>'+esc(dedi(o))+'</span>');
+ if(o.livres>1)s.push('<span>'+plur(nLiv(o),'livre')+'</span>');if(o.canal==='Cadeau')s.push('<span>cadeau</span>');if(auRelais(o))s.push('<span>depuis le '+esc(jour(relaisLe(o)))+(cv(o,'Rappel')?', rappel le '+esc(jour(cv(o,'Rappel'))):'')+'</span>');if(dedi(o)&&!prep(o))s.push('<span>'+esc(dedi(o))+'</span>');
  if(doit(o))s.push('<span class="due">'+eur(o.montant)+' à payer</span>');else if(o.canal==='En direct'&&o.statut==='À remettre')s.push('<span class="pv">déjà payé</span>');if(aEnvoyer(o)&&alerte(o))s.push('<span class="due">adresse à vérifier</span>');
  return '<div class="row" onclick="fiche('+i+')">'+etat(o)+'<div class="l"><div class="nm">'+esc(o.client)+'</div><div class="sb">'+s.join('')+'</div></div><div class="r">'+
-  (relance&&doit(o)?'<button class="go ic rl" aria-label="Relancer '+esc(o.client)+'" onclick="event.stopPropagation();relancer('+i+')">'+ic('bulle')+'</button>':'')+
+  (relance&&(doit(o)||auRelais(o))?'<button class="go ic'+(auRelais(o)?'':' rl')+'" aria-label="Rappel à '+esc(o.client)+'" onclick="event.stopPropagation();feuilleRappel('+i+')">'+ic('bulle')+'</button>':'')+
   (relance&&doit(o)?boutonPaye(o,i):p?bouton(o,i,p):'')+'</div></div>'}
 
 /* ---------- Colis ---------- */
-function colis(){var O=D.orders,g=function(t){return O.filter(t)},h='',nb=function(f){return O.filter(f).length},env=nb(aEnvoyer),rt=nb(function(o){return o.statut==='Envoyé'});
+function colis(){var O=D.orders,g=function(t){return O.filter(t)},h='',nb=function(f){return O.filter(f).length},env=nb(aEnvoyer),rt=nb(enRoute),ar=nb(auRelais);
  [['À préparer','prep',g(function(o){return o.statut==='À préparer'}),'prep'],['Livraison à encoder','pret',g(function(o){return o.statut==='Préparé'&&!o.colis}),'num'],['À déposer','pret',g(function(o){return o.statut==='Préparé'&&!!o.colis}),'depot']].forEach(function(x){if(x[2].length)h+=groupe(x[0],x[1],x[2],'','','',x[3])+x[2].map(carteColis).join('')});
- var r=g(function(o){return o.statut==='Envoyé'});
- if(r.length)h+=groupe('En route','route',r,'',r.map(function(o){var i=idx(o);return '<div class="row" onclick="fiche('+i+')">'+etat(o)+'<div class="l"><div class="nm">'+esc(o.client)+'</div><div class="sb"><span>'+esc(o.colis||'sans n° de colis')+'</span></div></div><div class="r">'+(o.colis?'<a class="go ic" style="color:inherit" aria-label="Suivre le colis" target="_blank" rel="noopener" href="'+esc(suivi(o))+'" onclick="event.stopPropagation()">'+ic('suivi')+'</a>':'')+bouton(o,i,prochaine(o))+'</div></div>'}).join(''),'','route');
+ [['Au point relais',g(auRelais),'relais'],['En route',g(enRoute),'route']].forEach(function(x){var r=x[1];if(r.length)h+=groupe(x[0],'route',r,'',r.map(function(o){var i=idx(o);return '<div class="row" onclick="fiche('+i+')">'+etat(o)+'<div class="l"><div class="nm">'+esc(o.client)+'</div><div class="sb"><span>'+esc(o.colis||'sans n° de colis')+'</span></div></div><div class="r">'+(o.colis?'<a class="go ic" style="color:inherit" aria-label="Suivre le colis" target="_blank" rel="noopener" href="'+esc(suivi(o))+'" onclick="event.stopPropagation()">'+ic('suivi')+'</a>':'')+(x[2]==='relais'?'<button class="go ic" aria-label="Rappel à '+esc(o.client)+'" onclick="event.stopPropagation();feuilleRappel('+i+')">'+ic('bulle')+'</button>':'')+bouton(o,i,prochaine(o))+'</div></div>'}).join(''),'',x[2])});
  var c=function(n,t){return '<span><b>'+n+'</b>'+t+'</span>'};
- var H='<section class="hero col"><div class="hd">Mondial Relay</div><div class="hn or">'+env+'</div><div class="hs2">colis à envoyer</div><div class="leg4">'+c(nb(function(o){return o.statut==='À préparer'}),'à préparer')+c(nb(function(o){return o.statut==='Préparé'&&!o.colis}),'à encoder')+c(nb(function(o){return o.statut==='Préparé'&&!!o.colis}),'à déposer')+c(rt,'en route')+'</div></section>';
+ var H='<section class="hero col"><div class="hd">Mondial Relay</div><div class="hn or">'+env+'</div><div class="hs2">colis à envoyer</div><div class="leg4">'+c(nb(function(o){return o.statut==='À préparer'}),'à préparer')+c(nb(function(o){return o.statut==='Préparé'&&!o.colis}),'à encoder')+c(nb(function(o){return o.statut==='Préparé'&&!!o.colis}),'à déposer')+c(rt,'en route')+(v3()?c(ar,'au relais'):'')+'</div></section>';
  return H+(h?'<div class="cl">'+h+'</div>':'<div class="empty"><b>Aucun colis en cours</b>Les commandes à envoyer apparaîtront ici.</div>')}
 function contenu(o){var V=o.v||[],c=[plur(nLiv(o),'livre')];if(dedi(o))c.push(dedi(o));if(o.mp==='Oui')c.push('marque-page');if(V[29]==='Oui')c.push('carte merci');if(V[30]==='Oui')c.push('papier de soie');if(V[31]==='Oui')c.push('étiquette');return c}
 function carteColis(o){var i=idx(o),a=alerte(o),p=prochaine(o),cle=(o.id||'r'+o.row).replace(/[^A-Za-z0-9]/g,'')+(o.colis?1:0),ouvA=OUVA[cle]==null?(o.statut==='Préparé'&&!o.colis)||!!a:OUVA[cle];
@@ -391,7 +417,7 @@ function remplir(){var O=D.orders,q=sansAccent(Q).trim(),b=q?O.filter(function(o
  var L=b.filter(FILTRES.filter(function(f){return f[0]===FT})[0][2]);
  if(!L.length)h+='<div class="empty"><b>Aucune commande</b>'+(q?'Rien ne correspond à « '+esc(Q)+' ».':'')+'</div>';
  else if(q||FT)h+='<div class="box" style="margin-top:14px">'+L.map(function(o){return ligne(o,!!q||FT==='colis'||FT==='enc')}).join('')+'</div>';
- else [['Colis à préparer','prep','À préparer'],['Livres à préparer','prep','À remettre',function(o){return !prep(o)}],['Colis préparés','pret','Préparé'],['À remettre','rem','À remettre',prep],['À encaisser','enc','À encaisser'],['Colis en route','route','Envoyé'],['Réservations','res','Réservation'],['Terminées','ok','Terminé']].forEach(function(g){var G=L.filter(function(o){return o.statut===g[2]&&(!g[3]||g[3](o))});if(G.length)h+=groupe(g[0],g[1],G,'',G.map(function(o){return ligne(o)}).join(''),'',{pret:'envoi',enc:'euro'}[g[1]]||g[1])});
+ else [['Colis à préparer','prep','À préparer'],['Livres à préparer','prep','À remettre',function(o){return !prep(o)}],['Colis préparés','pret','Préparé'],['À remettre','rem','À remettre',prep],['À encaisser','enc','À encaisser'],['Au point relais','route','Envoyé',function(o){return !!relaisLe(o)},'relais'],['Colis en route','route','Envoyé',function(o){return !relaisLe(o)}],['Réservations','res','Réservation'],['Terminées','ok','Terminé']].forEach(function(g){var G=L.filter(function(o){return o.statut===g[2]&&(!g[3]||g[3](o))});if(G.length)h+=groupe(g[0],g[1],G,'',G.map(function(o){return ligne(o)}).join(''),'',g[4]||{pret:'envoi',enc:'euro'}[g[1]]||g[1])});
  x.innerHTML=h+'<button class="link" onclick="corbeille()">'+ic('poub')+'Voir la corbeille</button>';courant();if(sl)x.querySelector('.hs').scrollLeft=sl}
 function ligne(o,st){var s=[o.canal==='À confirmer'?'Réservation':o.canal];if(o.date)s.push(jour(o.date));if(o.livres>1)s.push(plur(nLiv(o),'livre'));
  var m=doit(o)?['à payer','due']:o.statut==='Réservation'?['réservé','']:o.canal==='Cadeau'?['cadeau','']:o.canal==='Bibliothèque royale'?['dépôt légal','']:['payé','pv'];
@@ -427,21 +453,23 @@ function hautFiche(o){var i=idx(o),p=prochaine(o),V=o.v||[],b=V[24]!==''&&V[24]!
  if(aEnvoyer(o)&&alerte(o))h+='<div class="al">'+ic('alerte')+esc(alerte(o))+'</div>';
  if(p)h+='<div class="btns"><button class="btn b-'+futurs(o)[0]+'" onclick="agir('+i+')">'+futur(o)+p.g+'</button></div>'+suivant(o);
  if(o.statut!=='Réservation')h+='<div class="box" style="margin-top:14px">'+parcours(o)+'</div>';
- var q='';if(doit(o))q+='<button class="btn" onclick="relancer('+i+')">'+ic('bulle')+'Relancer</button>';if(x&&adresse(o))q+='<button class="btn" onclick="copierAdr('+i+')">'+ic('copie')+'Copier l\'adresse</button>';if(o.colis&&dep(o))q+='<a class="btn" target="_blank" rel="noopener" href="'+esc(suivi(o))+'">'+ic('suivi')+'Suivre le colis</a>';
- return h+(q?'<div class="qa">'+q+'</div>':'')}
+ var q='';if(doit(o)||auRelais(o))q+='<button class="btn" onclick="feuilleRappel('+i+')">'+ic('bulle')+'Rappel</button>';if(x&&adresse(o))q+='<button class="btn" onclick="copierAdr('+i+')">'+ic('copie')+'Copier l\'adresse</button>';if(o.colis&&dep(o))q+='<a class="btn" target="_blank" rel="noopener" href="'+esc(suivi(o))+'">'+ic('suivi')+'Suivre le colis</a>';
+ return h+(q?'<div class="qa">'+q+'</div>':'')+(cv(o,'Rappel')?'<p class="apr">Dernier rappel le '+esc(jour(cv(o,'Rappel')))+'</p>':'')}
 /* Parcours de la commande : étapes faites en couleur, prochaine étape entourée ; mini = lecture seule */
 function parcours(o,mini){var i=idx(o),E=[['prepare','Préparé',prep(o),'','prep','prep']],suiv=false;
- if(expedie(o)){E.push(['colis','N° saisi',!!o.colis,mini?'':o.colis,'pret','num']);E.push(['depose','Déposé',dep(o),'','route','depot']);E.push(['livre','Livré',o.livre==='Oui','','ok','livre'])}else E.push(['livre','Remis',o.livre==='Oui','','rem','rem']);
+ if(expedie(o)){E.push(['colis','N° saisi',!!o.colis,mini?'':o.colis,'pret','num']);E.push(['depose','Déposé',dep(o),'','route','depot']);if(v3())E.push(['relais','Au relais',!!relaisLe(o)||o.livre==='Oui',mini?'':jour(relaisLe(o)),'route','relais']);E.push(['livre','Livré',o.livre==='Oui','','ok','livre'])}else E.push(['livre','Remis',o.livre==='Oui','','rem','rem']);
  /* Payé vient en premier quand c'est réglé d'avance (colis, cadeau), sinon juste avant la remise */
  var P2=o.canal==='Cadeau'?['','Payé',true,mini?'':'par toi','ok','cadeau']:o.canal==='Bibliothèque royale'?['','Offert',true,mini?'':'dépôt légal','ok','cadeau']:['paye','Payé',o.paye==='Oui',mini?'':o.paiement||'','ok','euro'];
  E.splice(expedie(o)||gratuit(o.canal)?0:1,0,P2);
  return '<div class="tl'+(mini?' mini':'')+'">'+E.map(function(e){var nx=!e[2]&&!suiv;if(nx&&(e[0]!=='paye'||expedie(o)))suiv=true;var c='stp'+(e[2]?' y':nx?' nx':''),d='<i'+(e[2]?' class="g-'+e[4]+'"':'')+'>'+ic(e[5])+'</i><span>'+e[1]+(e[3]?'<small>'+esc(e[3])+'</small>':'')+'</span>';
   return mini?'<div class="'+c+'">'+d+'</div>':'<button class="'+c+'"'+(e[0]?' role="checkbox" aria-checked="'+e[2]+'" title="Touche pour corriger" onclick="basculer('+i+',\''+e[0]+'\')"':' disabled')+'>'+d+'</button>'}).join('')+'</div>'}
+function sansRelais(o,ch){if(relaisLe(o))ch['Au relais']='';return ch}
 function basculer(i,k){var o=D.orders[i],x=expedie(o);
  if(k==='colis')return feuilleColis(i);
+ if(k==='relais')return relaisLe(o)?maj(i,{'Au relais':''},'Point relais décoché'):maj(i,{'Au relais':aujourdhui(),'Envoyé':'Oui',prepare:'Oui'},'Disponible au point relais');
  if(k==='paye')return maj(i,{paye:o.paye==='Oui'?'Non':'Oui'},o.paye==='Oui'?'Paiement décoché':'Paiement encaissé');
- if(k==='prepare'){if(!prep(o))return maj(i,chPrep(o),'Préparé');return maj(i,x?{prepare:'Non','Envoyé':'Non',livre:'Non'}:{prepare:'Non',livre:'Non'},'Remis à préparer')}
- if(k==='depose')return dep(o)?maj(i,{'Envoyé':'Non',livre:'Non'},'Dépôt décoché'):maj(i,{'Envoyé':'Oui',prepare:'Oui'},'Colis déposé, en route');
+ if(k==='prepare'){if(!prep(o))return maj(i,chPrep(o),'Préparé');return maj(i,sansRelais(o,x?{prepare:'Non','Envoyé':'Non',livre:'Non'}:{prepare:'Non',livre:'Non'}),'Remis à préparer')}
+ if(k==='depose')return dep(o)?maj(i,sansRelais(o,{'Envoyé':'Non',livre:'Non'}),'Dépôt décoché'):maj(i,{'Envoyé':'Oui',prepare:'Oui'},'Colis déposé, en route');
  if(o.livre==='Oui')return maj(i,{livre:'Non'},x?'Livraison décochée':'Remise décochée');livrer(i)}
 function rafraichirFiche(){if(MODE!=='fiche'||!FO)return;var j=retrouve(FO);if(j<0){if(!DIRTY)fermer();return}FO=D.orders[j];el('ftop').innerHTML=hautFiche(FO);
  var a=document.activeElement;if(DIRTY||(a&&el('fform').contains(a)&&/INPUT|SELECT/.test(a.tagName)))return;
