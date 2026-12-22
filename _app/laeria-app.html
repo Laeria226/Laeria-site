@@ -43,11 +43,11 @@ h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:75
 .go .ck{width:17px;height:17px;border-radius:50%;border:2px solid var(--accent);flex:none}.go.ic{width:44px;padding:0;justify-content:center}
 .pill{display:inline-block;font-size:12.5px;font-weight:650;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .s-prep{background:var(--prep-b);color:var(--prep)}.s-pret{background:var(--pret-b);color:var(--pret)}.s-route{background:var(--route-b);color:var(--route)}.s-rem{background:var(--rem-b);color:var(--rem)}.s-enc{background:var(--enc-b);color:var(--enc)}.s-ok{background:var(--ok-b);color:var(--ok)}.s-res{background:var(--res-b);color:var(--res)}
-.g{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:9px;color:#fff;font-style:normal}.g svg.i{width:15px;height:15px;stroke-width:2.4}
+.g{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:7px;color:#fff;font-style:normal}.g svg.i{width:12px;height:12px;stroke-width:2.6}
 .g-prep{background:linear-gradient(140deg,#f9a53a,#e2560e)}.g-rem{background:linear-gradient(140deg,#5ba4ff,#2454dc)}.g-pret{background:linear-gradient(140deg,#2fc4bd,#08737f)}.g-enc{background:linear-gradient(140deg,#ff7d85,#cf2344)}.g-route{background:linear-gradient(140deg,#ab82ff,#6237cc)}.g-res{background:linear-gradient(140deg,#a7adb8,#666d79)}.g-ok{background:linear-gradient(140deg,#4ccb87,#17804a)}
-.gh .gt{min-width:0;line-height:1.25}.gh .gt small{display:block;font-size:13.5px;font-weight:500;color:var(--muted)}.gh .g{align-self:flex-start;margin-top:-2px}
-.go.tn{gap:6px}.go.tn svg.i{width:15px;height:15px;stroke-width:3}.pill svg.i{width:12px;height:12px;stroke-width:2.6;vertical-align:-1.5px;margin-right:4px}.apr{text-align:center;font-size:13.5px;color:var(--muted);margin:7px 0 0}
-.tile .g{width:22px;height:22px;border-radius:7px;margin-bottom:5px}.tile .g svg.i{width:13px;height:13px}.tile.zero .g{background:var(--line);color:var(--muted)}
+.gh .gt{min-width:0;line-height:1.25}.gh .gt small{display:block;font-size:13.5px;font-weight:500;color:var(--muted)}.gh .g{align-self:flex-start;margin-top:1px}
+.fait{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:-4px -6px -4px -10px;border:0;background:none;padding:0;flex:none;border-radius:50%}.fait i{width:25px;height:25px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center}.fait svg.i{width:14px;height:14px;stroke-width:3.2;opacity:0}.fait:active i{background:currentColor}.fait:focus-visible{outline:2px solid currentColor}@media (hover:hover){.fait:hover svg.i{opacity:.75}}.c-prep{color:var(--prep)}.c-rem{color:var(--rem)}.c-pret{color:var(--pret)}.c-enc{color:var(--enc)}.c-route{color:var(--route)}.pill svg.i{width:12px;height:12px;stroke-width:2.6;vertical-align:-1.5px;margin-right:4px}.apr{text-align:center;font-size:13.5px;color:var(--muted);margin:7px 0 0}
+.tile .g{margin-bottom:5px}.tile.zero .g{background:var(--line);color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:44px 16px}.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:15px;padding:10px 14px;font-weight:650;font-size:16px;background:var(--btn);color:var(--btnt);text-decoration:none;text-align:center}
 .btn.soft{background:var(--soft);color:var(--ink)}.btn.red{background:var(--enc-b);color:var(--enc)}.btn:disabled{opacity:.5}.btns{display:flex;gap:8px;margin-top:10px}.stackb{display:grid;gap:8px;margin-top:14px}
@@ -203,12 +203,12 @@ function chPrep(o){var ch={prepare:'Oui'};if(expedie(o)&&!(num(o.v&&o.v[32])>0))
 function chLivre(o){return expedie(o)?{livre:'Oui',prepare:'Oui','Envoyé':'Oui'}:{livre:'Oui',prepare:'Oui'}}
 function prochaine(o){var s=o.statut;
  if(s==='Réservation')return{t:'Confirmer',g:'Confirmer la vente',f:function(i){maj(i,{canal:'En direct'},'Vente confirmée')}};
- if(s==='À préparer'||(s==='À remettre'&&!prep(o)))return{t:'C\'est prêt',g:'Marquer comme préparé',f:function(i){maj(i,chPrep(o),expedie(o)?'Préparé, livraison à encoder':'Préparé, à remettre')}};
+ if(s==='À préparer'||(s==='À remettre'&&!prep(o)))return{c:1,g:'Marquer comme préparé',f:function(i){maj(i,chPrep(o),expedie(o)?'Préparé, livraison à encoder':'Préparé, à remettre')}};
  if(s==='Préparé'&&!o.colis)return{t:'Saisir le n°',g:'Saisir le n° de colis',saisie:1,f:feuilleColis};
- if(s==='Préparé')return{t:'C\'est déposé',g:'Marquer comme déposé',f:function(i){maj(i,{'Envoyé':'Oui',prepare:'Oui'},'Colis déposé, en route')}};
- if(s==='Envoyé')return{t:'C\'est livré',g:'Marquer comme livré',f:livrer};
- if(s==='À remettre')return{t:'C\'est remis',g:'Marquer comme remis',f:livrer};
- if(s==='À encaisser')return{t:'C\'est payé',g:'Marquer comme payé',f:function(i){maj(i,{paye:'Oui'},'Paiement encaissé')}};
+ if(s==='Préparé')return{c:1,g:'Marquer comme déposé',f:function(i){maj(i,{'Envoyé':'Oui',prepare:'Oui'},'Colis déposé, en route')}};
+ if(s==='Envoyé')return{c:1,g:'Marquer comme livré',f:livrer};
+ if(s==='À remettre')return{c:1,g:'Marquer comme remis',f:livrer};
+ if(s==='À encaisser')return{c:1,g:'Marquer comme payé',f:function(i){maj(i,{paye:'Oui'},'Paiement encaissé')}};
  return null}
 function agir(i){var o=D.orders[i],p=prochaine(o);if(p)p.f(i)}
 function livrer(i){var o=D.orders[i];if(doit(o))feuilleRemis(i);else maj(i,chLivre(o),expedie(o)?'Colis livré':'Livre remis')}
@@ -267,9 +267,9 @@ function accueil(){var O=D.orders,f=function(t){return O.filter(t)},du=f(doit),p
  if(FIL==='enc')return h+liste(du,'Paiements attendus','enc',eur(eu));
  h+='<button class="stock" onclick="aller(\'stats\')"><span><b>'+st+'</b> <small>livres restants sur '+tir+'</small></span><span class="gauge'+(st<20?' low':'')+'"><i style="width:'+Math.min(100,st/tir*100)+'%"></i></span></button>';
  if(al.length)h+='<button class="ban" onclick="aller(\'envois\')">'+ic('alerte')+(al.length>1?al.length+' adresses à vérifier':'1 adresse à vérifier')+' avant l\'envoi</button>';
- var G=[['Colis à préparer','prep',f(function(o){return o.statut==='À préparer'}),'Ensuite : n° de colis','prep'],['Livres à préparer','prep',rem0,'Ensuite : à remettre','prep'],
-  ['Livraison à encoder','pret',col.filter(function(o){return !o.colis}),'Ensuite : à déposer','num'],['Colis à déposer','pret',col.filter(function(o){return !!o.colis}),'Ensuite : en route','camion'],['À remettre','rem',rem,'Ensuite : terminé','rem'],
-  ['À encaisser','enc',f(function(o){return o.statut==='À encaisser'}),'Ensuite : terminé','euro'],['Colis en route','route',f(function(o){return o.statut==='Envoyé'}),'Ensuite : terminé','route']],n=0,s='';
+ var G=[['Colis à préparer','prep',f(function(o){return o.statut==='À préparer'}),'Coche quand c\'est prêt','prep'],['Livres à préparer','prep',rem0,'Coche quand c\'est prêt','prep'],
+  ['Livraison à encoder','pret',col.filter(function(o){return !o.colis}),'Colis prêt, il manque le n°','num'],['Colis à déposer','pret',col.filter(function(o){return !!o.colis}),'Coche quand c\'est déposé','camion'],['À remettre','rem',rem,'Coche quand c\'est remis','rem'],
+  ['À encaisser','enc',f(function(o){return o.statut==='À encaisser'}),'Coche quand c\'est payé','euro'],['Colis en route','route',f(function(o){return o.statut==='Envoyé'}),'Coche quand c\'est livré','route']],n=0,s='';
  if(SEL&&(!G[SEL.g]||!G[SEL.g][2].length))SEL=null;
  G.forEach(function(g,k){if(!g[2].length)return;if(k<6)n++;var on=SEL&&SEL.g===k,multi=SELT[k]&&g[2].length>1;s+=groupe(g[0],g[1],g[2],on?'<button class="lk" onclick="toutSel()">'+(SEL.L.length===g[2].length?'Aucun':'Tous')+'</button><button class="lk" onclick="choix(-1)">Annuler</button>':multi?'<button class="lk" onclick="choix('+k+')">Sélectionner</button>':'',g[2].map(function(o){return on?ligneSel(o):ligneAction(o,k===5)}).join(''),'',g[4],g[3])});SELG=SEL?G[SEL.g][2]:[];
  if(!n)s='<div class="empty"><b>Tout est fait</b>Rien à préparer, à remettre ou à encaisser.</div>'+s;
@@ -289,18 +289,20 @@ function finSel(p){var g=SEL.g,r=document.querySelector('input[name=pm]:checked'
 function moyens(c){return '<div class="t">Moyen de paiement (facultatif)</div><div class="cks">'+['Espèces','Wero','Virement','Carte'].map(function(p){return '<label><input type="radio" name="pm" value="'+p+'"'+(c===p?' checked':'')+'><span>'+p+'</span></label>'}).join('')+'</div>'}
 function filtrer(k){SEL=null;FIL=FIL===k?'':k;rendre()}
 function liste(L,t,cl,hint){return (L.length?groupe(t,cl,L,hint,L.map(function(o){return ligneAction(o,FIL==='enc')}).join('')):'<div class="empty"><b>Rien ici</b></div>')+'<button class="link" onclick="filtrer(FIL)">Tout afficher</button>'}
+/* Rond à cocher quand l'étape est faite, comme dans Rappels */
+function rond(o,i,p){return '<button class="fait c-'+ton(o)+'" aria-label="'+esc(p.g+' : '+o.client)+'" title="'+esc(p.g)+'" onclick="event.stopPropagation();agir('+i+')"><i>'+ic('ok')+'</i></button>'}
 function ligneAction(o,relance){var i=idx(o),p=prochaine(o),s=[];
  if(o.livres>1)s.push('<span>'+plur(nLiv(o),'livre')+'</span>');if(o.canal==='Cadeau')s.push('<span>cadeau</span>');if(dedi(o)&&!prep(o))s.push('<span>'+esc(dedi(o))+'</span>');
  if(doit(o))s.push('<span class="due">'+eur(o.montant)+' à payer</span>');if(aEnvoyer(o)&&alerte(o))s.push('<span class="due">adresse à vérifier</span>');
- return '<div class="row" onclick="fiche('+i+')"><div class="l"><div class="nm">'+esc(o.client)+'</div><div class="sb">'+s.join('')+'</div></div><div class="r">'+
+ return '<div class="row" onclick="fiche('+i+')">'+(p&&p.c?rond(o,i,p):'')+'<div class="l"><div class="nm">'+esc(o.client)+'</div><div class="sb">'+s.join('')+'</div></div><div class="r">'+
   (relance&&doit(o)?'<button class="go ic" aria-label="Relancer '+esc(o.client)+'" onclick="event.stopPropagation();relancer('+i+')">'+ic('bulle')+'</button>':'')+
-  (p?'<button class="go tn s-'+ton(o)+'" onclick="event.stopPropagation();agir('+i+')">'+(p.saisie?'':ic('ok'))+p.t+'</button>':'')+'</div></div>'}
+  (p&&!p.c?'<button class="go" onclick="event.stopPropagation();agir('+i+')">'+p.t+'</button>':'')+'</div></div>'}
 
 /* ---------- Colis ---------- */
 function colis(){var O=D.orders,g=function(t){return O.filter(t)},h='';
  [['À préparer','prep',g(function(o){return o.statut==='À préparer'}),'prep'],['Livraison à encoder','pret',g(function(o){return o.statut==='Préparé'&&!o.colis}),'num'],['À déposer','pret',g(function(o){return o.statut==='Préparé'&&!!o.colis}),'camion']].forEach(function(x){if(x[2].length)h+=groupe(x[0],x[1],x[2],'','','',x[3])+x[2].map(carteColis).join('')});
  var r=g(function(o){return o.statut==='Envoyé'});
- if(r.length)h+=groupe('En route','route',r,'',r.map(function(o){var i=idx(o);return '<div class="row" onclick="fiche('+i+')"><div class="l"><div class="nm">'+esc(o.client)+'</div><div class="sb"><span>'+esc(o.colis||'sans n° de colis')+'</span></div></div><div class="r">'+(o.colis?'<a class="go ic" style="color:inherit" aria-label="Suivre le colis" target="_blank" rel="noopener" href="'+esc(suivi(o))+'" onclick="event.stopPropagation()">'+ic('camion')+'</a>':'')+'<button class="go tn s-route" onclick="event.stopPropagation();agir('+i+')">'+ic('ok')+'C\'est livré</button></div></div>'}).join(''),'','route');
+ if(r.length)h+=groupe('En route','route',r,'Coche quand c\'est livré',r.map(function(o){var i=idx(o);return '<div class="row" onclick="fiche('+i+')">'+rond(o,i,prochaine(o))+'<div class="l"><div class="nm">'+esc(o.client)+'</div><div class="sb"><span>'+esc(o.colis||'sans n° de colis')+'</span></div></div><div class="r">'+(o.colis?'<a class="go ic" style="color:inherit" aria-label="Suivre le colis" target="_blank" rel="noopener" href="'+esc(suivi(o))+'" onclick="event.stopPropagation()">'+ic('camion')+'</a>':'')+'</div></div>'}).join(''),'','route');
  return h?'<div class="cl">'+h+'</div>':'<div class="empty"><b>Aucun colis en cours</b>Les commandes à envoyer apparaîtront ici.</div>'}
 function contenu(o){var V=o.v||[],c=[plur(nLiv(o),'livre')];if(dedi(o))c.push(dedi(o));if(o.mp==='Oui')c.push('marque-page');if(V[29]==='Oui')c.push('carte merci');if(V[30]==='Oui')c.push('papier de soie');if(V[31]==='Oui')c.push('étiquette');return c.join(', ')}
 function carteColis(o){var i=idx(o),a=alerte(o),p=prochaine(o);
