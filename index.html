@@ -550,8 +550,10 @@ footer p{color:var(--parch-dim);font-style:italic;margin-top:.4rem}
 .pz *,.pz *::before,.pz *::after{animation-play-state:paused!important}
 
 </style>
-<link rel="preload" as="image" href="img/ouverture-paysage-m2.webp?v=1" imagesrcset="img/ouverture-paysage-m2.webp?v=1 1800w, img/ouverture-paysage.webp?v=6 3200w" imagesizes="100vw" media="(max-width:1100px) and (orientation:landscape)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-paysage.webp?v=6" media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-m.webp?v=3" media="(max-width:700px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="img/ouverture-paysage-m3.webp?v=1" imagesrcset="img/ouverture-paysage-m3.webp?v=1 1800w, img/ouverture-paysage-7.webp?v=1 3200w" imagesizes="100vw" media="(max-width:1100px) and (orientation:landscape)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-paysage-7.webp?v=1" media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-m.webp?v=3" media="(max-width:700px) and (orientation:portrait)" fetchpriority="high">
 <link rel="stylesheet" href="/css/laeria-bronze.css?v=30">
+<link rel="stylesheet" href="/css/habillage.css?v=1">
+<link rel="preload" href="/fonts/LaeriaGrave.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-ipic");setTimeout(function(){var i=document.querySelector(".ipic");if(i)i.classList.add("ok")},6500)</script>
 <style>
 .hero-in h1,.laeria h2.laeria-mot{font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif;font-weight:400;letter-spacing:.04em}
@@ -1489,7 +1491,7 @@ window.LAERIA_VAULT=(function(){
   <div class="istage">
     <div class="iworld" aria-hidden="true"></div>
     <div class="igrain" aria-hidden="true"></div>
-    <div class="icam"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/ouverture-m2.webp?v=1"><source media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" srcset="img/ouverture-paysage.webp?v=6 3200w" sizes="100vw"><img class="ipic" src="img/ouverture-paysage.webp?v=6" srcset="img/ouverture-paysage-m2.webp?v=1 1800w, img/ouverture-paysage.webp?v=6 3200w" sizes="100vw" width="3200" height="1786" alt="Le chêne-serrure de Laëria : son tronc s'ouvre sur une rivière au soleil couchant, sous un ciel violet." fetchpriority="high" draggable="false"></picture></div>
+    <div class="icam"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/ouverture-m3.webp?v=1"><source media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" srcset="img/ouverture-paysage-7.webp?v=1 3200w" sizes="100vw"><img class="ipic" src="img/ouverture-paysage-7.webp?v=1" srcset="img/ouverture-paysage-m3.webp?v=1 1800w, img/ouverture-paysage-7.webp?v=1 3200w" sizes="100vw" width="3200" height="1786" alt="Le chêne-serrure de Laëria : son tronc s'ouvre sur une rivière au soleil couchant, sous un ciel violet." fetchpriority="high" draggable="false"></picture></div>
     <div class="iglow" aria-hidden="true"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/ouverture-lueur2.webp?v=1"><img src="img/ouverture-lueur-paysage.webp?v=2" alt="" width="784" height="437" draggable="false"></picture></div>
     <div class="ivig" aria-hidden="true"></div>
     <div class="irays" aria-hidden="true"></div>
@@ -1978,7 +1980,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 
 <footer>
   <div class="wrap">
-    <div class="ornament" style="width:min(360px,80%);margin-inline:auto" aria-hidden="true"><svg><use href="#star"/></svg></div>
+    <div class="arbre" aria-hidden="true"><i></i><img src="/img/offre-arbre.webp?v=1" alt="" width="760" height="709" loading="lazy"></div>
     <div class="t"><span class="lt-mot">Laëria</span><span class="lt-sub">Le Nouveau Monde</span></div>
     <p>Récit d’un passage entre les mondes · Tome I · Charles Vanni</p>
     <nav class="fnav" aria-label="Pages du site"><a href="/le-livre/">Le livre</a><a href="/carte/">La carte</a><a href="/personnages/">Personnages</a><a href="/lexique/">Lexique</a><a href="/extrait/">Extrait</a><a href="/conditions-de-vente/">Conditions de vente</a></nav>
@@ -2992,6 +2994,8 @@ setTimeout(go,260)});</script>
 <img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
 <div class="cv-body"><p class="cv-eb" id="merci-eb"></p><p class="cv-h" id="merci-h"></p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
 <div id="merci-txt"></div></div></div></div>
+<script src="/js/serrure-secrets.js?v=1" defer></script>
+<script src="/js/habillage.js?v=1" defer></script>
 <script src="/js/merci-pop.js?v=4"></script>
 </body>
 </html>
