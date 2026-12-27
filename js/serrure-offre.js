@@ -209,15 +209,15 @@
   }
   function boucle(now){ if(fini) return; try{ dessine(now); }catch(e){ fin(); return; } if(!fini) raf=requestAnimationFrame(boucle); }
 
-  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle, sur une basse discrète (cloche lourde ralentie et grondement, CC0) ; la même basse, seule, pendant l'attente. ---- */
-  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=4').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
+  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle, sur les cloches lourdes ralenties (CC0), nettoyées et sans saturation ; la même basse, seule, pendant l'attente. ---- */
+  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=5').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
     .then(function(b){ return new Promise(function(ok,non){ var p=new OA(2,44100,44100).decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).catch(function(){ return null; }) : null;   /* téléchargé et décodé d'avance : le son part dès l'appui */
   var A=window.AudioContext||window.webkitAudioContext, AC=null, son=null, veille=null, muet=false;
   function contexte(){ if(!AC&&A) AC=new A(); return AC; }
   /* l'attente : la même basse en boucle. Un navigateur ne laisse jouer un son qu'après un geste : on essaie à l'arrivée, puis au tout premier contact. */
   function ecoute(){ if(parti||muet||calm||veille||!A||!window.fetch) return; try{ var a=contexte(), p=a.resume(); if(p&&p.then) p.then(function(){ ambiance(a); },function(){}); }catch(e){} }
   function ambiance(a){ if(parti||muet||veille||a!==AC||a.state!=='running') return; var moi=veille={};
-    fetch('/audio/serrure-attente.mp3?v=2').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,non){ var p=a.decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).then(function(b){
+    fetch('/audio/serrure-attente.mp3?v=3').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,non){ var p=a.decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).then(function(b){
       if(parti||muet||a!==AC) return; var x=a.createBufferSource(), g=moi.g=a.createGain(), n=2*BAT, ph=((performance.now()-t0)/1000-PREM)%n; if(ph<0) ph+=n;      /* calé sur l'onde de lumière */
       x.buffer=b; x.loop=true; x.loopStart=.3; x.loopEnd=.3+n; g.gain.setValueAtTime(.0001,a.currentTime); g.gain.linearRampToValueAtTime(1,a.currentTime+.9); x.connect(g); g.connect(a.destination); x.start(0,.3+ph); moi.x=x; }).catch(function(){}); }
   function taitVeille(d){ if(veille&&veille.g) try{ var q=AC.currentTime, g=veille.g.gain; g.cancelScheduledValues(q); g.setTargetAtTime(0,q,d); veille.x.stop(q+d*8); }catch(e){} }
