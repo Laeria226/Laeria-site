@@ -196,8 +196,8 @@
   }
   function boucle(now){ if(fini) return; try{ dessine(now); }catch(e){ fin(); return; } if(!fini) raf=requestAnimationFrame(boucle); }
 
-  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle. Rien n'est ajouté. ---- */
-  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=2').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
+  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle, sur une basse discrète (cloche lourde ralentie et grondement, CC0). Rien d'autre. ---- */
+  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=3').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
     .then(function(b){ return new Promise(function(ok,non){ var p=new OA(2,44100,44100).decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).catch(function(){ return null; }) : null;   /* téléchargé et décodé d'avance : le son part dès l'appui */
   var son=null;
   function sonne(){
