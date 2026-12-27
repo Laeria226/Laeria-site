@@ -33,13 +33,12 @@ h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 18px rgba(226
 .tresse{height:10px;margin:1.7rem auto 0;max-width:352px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='10' fill='none' stroke='%23cda262' stroke-width='1.1'%3E%3Cpath d='M0 5C4 .5 12 .5 16 5S28 9.500 32 5'/%3E%3Cpath d='M0 5C4 9.500 12 9.500 16 5S28 .5 32 5'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M8 3.200L9.600 5 8 6.800 6.400 5zM24 3.200L25.600 5 24 6.800 22.400 5z'/%3E%3C/svg%3E") center/32px 10px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
 .hook{font-style:italic;font-size:1.3rem;line-height:1.35;color:#fff0cc;margin:.9rem auto 0;max-width:22em;text-wrap:balance}
 .cov{position:relative;margin:1.7rem auto 1.1rem;width:min(56vw,232px)}
-.cov::before{content:"";position:absolute;inset:-18% -48%;background:radial-gradient(closest-side,rgba(255,226,176,.5) 0,rgba(226,168,96,.34) 45%,rgba(190,120,66,.12) 72%,rgba(190,120,66,0));z-index:0}
+.cov::before{content:"";position:absolute;top:-18%;bottom:-18%;left:50%;width:min(196%,100vw);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,226,176,.5) 0,rgba(226,168,96,.34) 45%,rgba(190,120,66,.12) 72%,rgba(190,120,66,0));z-index:0}
 .cov::after{content:"";position:absolute;left:3%;right:-7%;bottom:-6.5%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.3) 60%,transparent);z-index:0}
-.cov canvas{position:absolute;left:-48%;top:-18%;width:196%;height:136%;z-index:2;pointer-events:none}
+.cov canvas{position:absolute;left:50%;top:-18%;width:min(196%,100vw);height:136%;transform:translateX(-50%);z-index:2;pointer-events:none}
 /* le livre en relief : couverture, tranche, pages, quatrième */
 .bks{position:relative;z-index:1;perspective:1500px}
 .bkb{transform-style:preserve-3d;animation:balance 11s ease-in-out infinite}
-.seuil .bkb{animation-play-state:paused}
 .bk{--w:min(56vw,232px);--h:calc(var(--w)*1.5);--d:calc(var(--w)*.1);position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(31deg) rotateX(3deg)}
 .bk>*{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .bk-f{inset:0;overflow:hidden;transform:translateZ(calc(var(--d)/2))}
@@ -98,8 +97,7 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 .foot{margin:1.6rem 0 0;font-size:.85rem;color:rgba(239,228,204,.55)}
 .foot a{color:var(--or2)}
 #seuil{display:none}
-html{scrollbar-gutter:stable}html.seuil{background:#0b0815}html.seuil,html.seuil body{overflow:hidden}
-.seuil #seuil,#seuil.ouvre{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,38px);padding:20px;background:#0b0815;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.seuil #seuil,#seuil.ouvre{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;box-sizing:border-box;touch-action:none;overscroll-behavior:contain;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,38px);padding:20px 20px calc(20px + 100lvh - 100svh);background:#0b0815;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #seuil canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #seuil-s{width:min(80vw,350px,44vh);aspect-ratio:900/1117;flex:none}
 #seuil-b{position:relative;border:0;background:none;padding:0;color:#fff0cc;font:italic 400 1.42rem/1.35 "EB Garamond",Georgia,serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .45s ease,transform .6s ease;outline:0}
@@ -174,7 +172,7 @@ html{scrollbar-gutter:stable}html.seuil{background:#0b0815}html.seuil,html.seuil
 
   <p class="foot"><a href="/">Découvrir tout le site</a> · <a href="/conditions-de-vente/">Conditions de vente</a> · contact@laeria.com</p>
 </main>
-<script src="/js/serrure-offre.js?v=3"></script>
+<script src="/js/serrure-offre.js?v=6"></script>
 <script>
 /* quelques grains de sable dans la lumière, autour de la couverture ; à l'arrêt hors écran */
 (function(){
