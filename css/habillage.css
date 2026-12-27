@@ -342,3 +342,5 @@ html body .hero-in .down.down{margin-top:.8rem}html body .hero-in .down.down::af
 @media(max-width:350px){html body .hbook .hb-cta .hero-buy.hero-buy{width:100%!important;max-width:calc(100vw - 76px)!important}}
 /* extrait sur tablette : l'illustration ne touche pas le cadre */
 @media(min-width:761px) and (max-width:1020px){html body main .split.split{gap:62px!important;grid-template-columns:minmax(0,220px) minmax(0,1fr)!important}}
+/* fiche de la carte : chapitre et lieu sur une seule ligne (seul Gaermorë, plus long, passe a la ligne) */
+@media(max-width:680px){html body #placeWhere{letter-spacing:.08em!important;font-size:clamp(.54rem,2.6vw,.64rem)!important}}

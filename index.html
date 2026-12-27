@@ -552,7 +552,7 @@ footer p{color:var(--parch-dim);font-style:italic;margin-top:.4rem}
 </style>
 <link rel="preload" as="image" href="img/ouverture-paysage-m3.webp?v=1" imagesrcset="img/ouverture-paysage-m3.webp?v=1 1800w, img/ouverture-paysage-7.webp?v=1 3200w" imagesizes="100vw" media="(max-width:1100px) and (orientation:landscape)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-paysage-7.webp?v=1" media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-m.webp?v=3" media="(max-width:700px) and (orientation:portrait)" fetchpriority="high">
 <link rel="stylesheet" href="/css/laeria-bronze.css?v=30">
-<link rel="stylesheet" href="/css/habillage.css?v=17">
+<link rel="stylesheet" href="/css/habillage.css?v=19">
 <link rel="preload" href="/fonts/LaeriaGrave.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-ipic");setTimeout(function(){var i=document.querySelector(".ipic");if(i)i.classList.add("ok")},6500)</script>
 <style>
@@ -2422,7 +2422,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     function unfocus(){focused=null;card.hidden=true;mark(null);label.innerHTML=defLabel;label.hidden=false;setL(50,50,150);settle();}
     function focusW(id){
       var L=LOCS[id];if(!L)return;focused=id;frame.classList.remove('follow');mark(id);
-      document.getElementById('placeWhere').textContent=L.where;(function(e){var t=e.textContent.split(' · ');if(t.length<2)return;e.textContent='';t.forEach(function(x,i){var s=document.createElement('span');s.style.whiteSpace='nowrap';s.textContent=x;if(i)e.appendChild(document.createTextNode(' '));if(i)s.textContent='· '+x;e.appendChild(s)});var k=e.children,a=k[0],b=k[1];requestAnimationFrame(function(){if(b.isConnected&&b.getBoundingClientRect().top>a.getBoundingClientRect().top+4)b.textContent=t[1]})})(document.getElementById('placeWhere'));
+      document.getElementById('placeWhere').textContent=L.where;
       document.getElementById('placeName').textContent=L.name;
       document.getElementById('placeText').textContent=L.text;
       var sealedOk=!L.sealed||document.querySelector('#chapitres .sealed.open');
