@@ -9,15 +9,19 @@
   var fini=false, parti=0, garde=0, raf=0;
   page.inert=true;
   function libere(){ if(!html.classList.contains('seuil')) return; page.inert=false; html.classList.remove('seuil'); try{ dispatchEvent(new Event('seuil-passe')); }catch(e){} }
-  function fin(){ if(fini) return; fini=true; silence(); cancelAnimationFrame(raf); clearTimeout(garde); libere(); box.remove(); removeEventListener('resize',taille); }
+  function fin(){ if(fini) return; fini=true; silence(); cancelAnimationFrame(raf); clearTimeout(garde); libere(); box.remove(); removeEventListener('resize',recale); }
   function fondu(){ silence(); box.style.transition='opacity .7s ease'; box.style.opacity='0'; libere(); setTimeout(fin,720); }
+  if(window.scrollY) scrollTo(0,0);
+  function retient(e){ if(html.classList.contains('seuil')&&e.cancelable) e.preventDefault(); }                 /* on bloque le geste, jamais la page : rien ne se recale quand la serrure s'efface */
+  box.addEventListener('touchmove',retient,{passive:false}); box.addEventListener('wheel',retient,{passive:false});
+  addEventListener('keydown',function(e){ if([' ','PageDown','PageUp','End','Home','ArrowDown','ArrowUp'].indexOf(e.key)>=0&&!(e.key===' '&&document.activeElement===document.getElementById('seuil-b'))) retient(e); });
   function memo(){ try{ sessionStorage.setItem('offre-seuil','1'); }catch(e){} }
 
-  var ctx=cv.getContext('2d'), D=1, W=0, H=0, lx=0, ly=0, lw=0, pieces=null, points=null, tuiles=null, t0=performance.now(), avant=0;
+  var ctx=cv.getContext('2d'), D=1, W=0, H=0, HV=0, lx=0, ly=0, lw=0, pieces=null, points=null, tuiles=null, t0=performance.now(), avant=0;
   var CX=.49, CY=.62, FX=.4899, FY=.545;           /* centre de la serrure, centre du trou (largeur de la serrure = 1) */
   function taille(){
     D=Math.min(window.devicePixelRatio||1,2); W=box.clientWidth; H=box.clientHeight;
-    cv.width=Math.round(W*D); cv.height=Math.round(H*D);
+    HV=Math.min(H,window.innerHeight||H); cv.width=Math.round(W*D); cv.height=Math.round(H*D);
     var r=spot.getBoundingClientRect(), b=box.getBoundingClientRect(); lx=r.left-b.left; ly=r.top-b.top; lw=r.width;
   }
 
@@ -54,23 +58,25 @@
   function doux(t,a,d){ var x=borne((t-a)/d); return x*x*x*(x*(x*6-15)+10); }
   function cran(t,a,d){ var x=borne((t-a)/d); if(x<=0) return 0; if(x>=1) return 1; x-=1; return 1+2.4*x*x*x+1.4*x*x; }
   /* cinq gorges se décalent, du trou vers l'extérieur, puis s'enclenchent une à une ; les deux panneaux (les pênes) se rétractent au clac */
-  var DEC=.16, DP=.14, ENC=1.08, EP=.165, CLAC=2.12, OUV=CLAC+.5, FIN=OUV+4.9;
+  var CRAN1=.13, CRAN2=.44, CLAC=1, CLAC2=1.27, OUV=1.62, FIN=OUV+4.9;     /* les instants exacts de audio/serrure-offre.mp3 : la clé, deux crans, deux verrous, puis les gonds */
+  var PRISE=[CRAN2-.03,CRAN2,CLAC-.05,CLAC-.02,CLAC];                       /* quand chaque cadre s'enclenche */
   var GORGE=[[-.030,1.6],[.027,-1.3],[-.026,1.9],[.024,-1.5],[-.021,1.2]];                              /* décalage et inclinaison de chaque cadre, du plus grand au plus petit */
   function verrou(t,a){ var x=borne((t-a+.13)/.13), y=t-a; return (1-x*x*x)-(y>0?.13*Math.exp(-y*20)*Math.sin(y*58):0); }   /* 1 = décalé, 0 = enclenché */
   function eclair(t,a){ var y=t-a; return y<0?0:Math.exp(-y*5.5); }
-  function choc(t){ var x=t-CLAC; return x<0?0:Math.exp(-x*13)*Math.cos(x*62); }
+  function coup(x){ return x<0?0:Math.exp(-x*13)*Math.cos(x*62); }
+  function choc(t){ return coup(t-CLAC)+.6*coup(t-CLAC2); }
   function pose(k,t){                                /* décalage, rotation, échelle (repère de la serrure) */
     var p={x:0,y:0,r:0,s:1}, o=doux(t,OUV-.15,1.5);
     if(k<2){ p.s=1-.012*choc(t)+.55*o; }                                                        /* le contour reste en place */
-    else if(k<4){ var c=k==2?-1:1, e=doux(t,.2,.55)*verrou(t,ENC+5*EP);
-      p.y=c*.02*e; p.x=c*(-.007*e+.05*cran(t,CLAC-.05,.16)+.36*o); p.r=c*.16*o; p.s=1+.18*o; }
-    else { var i=k-4, d=doux(t,DEC+(4-i)*DP,.3)*verrou(t,ENC+i*EP); p.y=GORGE[i][0]*d; p.x=.004*(i%2?1:-1)*d; p.r=GORGE[i][1]*Math.PI/180*d; p.s=1-.02*choc(t)+.06*cran(t,CLAC,.4)+.12*o; }
+    else if(k<4){ var c=k==2?-1:1, fer=k==2?CLAC:CLAC2, e=doux(t,.04,.24)*verrou(t,fer-.02);
+      p.y=c*.02*e; p.x=c*(-.007*e+.05*cran(t,fer-.04,.15)+.36*o); p.r=c*.16*o; p.s=1+.18*o; }
+    else { var i=k-4, d=doux(t,.01+(4-i)*.03,.2)*verrou(t,PRISE[i]); p.y=GORGE[i][0]*d; p.x=.004*(i%2?1:-1)*d; p.r=GORGE[i][1]*Math.PI/180*d; p.s=1-.02*choc(t)+.06*cran(t,CLAC,.4)+.12*o; }
     return p;
   }
-  function zoom(t){ var x=borne((t-OUV)/1.75); x=x*x*(1.6-.6*x); return Math.exp(x*Math.log(Math.max(W,H*.8)/(lw*.2)*3.1))*(1+.16*doux(t,0,1.3)); }
+  function zoom(t){ var x=borne((t-OUV)/1.75); x=x*x*(1.6-.6*x); return Math.exp(x*Math.log(Math.max(W,H*.84)/(lw*.2)*3.15))*(1+.16*doux(t,0,1.2)); }
   function cadre(t){                                 /* passage du repère serrure à l'écran, avec avancée dans le trou */
     var z=zoom(t), g=doux(t,OUV,1.3), fx=lx+FX*lw, fy=ly+FY*lw;
-    return {z:z,k:lw*z,fx:fx+(W/2-fx)*g,fy:fy+(H*.5-fy)*g+5*choc(t)};
+    return {z:z,k:lw*z,fx:fx+(W/2-fx)*g,fy:fy+(HV*.5-fy)*g+5*choc(t)};
   }
   function courbe(c,p){                              /* contour du trou lissé, net même en très gros plan */
     var n=p.length, a=p[n-1], b=p[0]; c.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);
@@ -143,11 +149,12 @@
   }
 
   /* ---- une image ---- */
-  var leger=0;
+  var leger=0, cv2=null;
+  function prepare(){ if(D<=1.3||W>=900) return; cv2=document.createElement('canvas'); cv2.width=Math.round(W*1.3); cv2.height=Math.round(H*1.3); cv2.style.visibility='hidden'; cv.parentNode.insertBefore(cv2,cv.nextSibling); cv2.getContext('2d').clearRect(0,0,1,1); }
   function dessine(now){
-    var dt=Math.min(.05,(now-avant)/1000||.016); avant=now; if(parti&&!leger&&(now-parti)/1000>OUV+.55){ leger=1; if(D>1.3&&W<900){ D=1.3; cv.width=Math.round(W*D); cv.height=Math.round(H*D); } } var s=(now-t0)/1000, t=parti?(now-parti)/1000:0, k, g;
+    var dt=Math.min(.05,(now-avant)/1000||.016); avant=now; if(parti&&!leger&&(now-parti)/1000>OUV+.55){ leger=1; if(cv2){ var vieux=cv; cv=cv2; ctx=cv.getContext('2d'); D=1.3; cv.style.visibility='visible'; setTimeout(function(){ vieux.remove(); vieux.width=vieux.height=0; },220); } } var s=(now-t0)/1000, t=parti?(now-parti)/1000:0, k, g;
     var m=cadre(t), z0=dt&&parti?zoom(Math.max(0,t-dt)):1, vie=borne(s/1.1), souffle=.5+.5*Math.sin(s*1.5);
-    var L=parti? .3+.2*doux(t,.3,1.5)+.5*doux(t,CLAC+.02,.7) : .26+.07*souffle;
+    var L=parti? .3+.2*doux(t,.1,.9)+.5*doux(t,CLAC2+.02,.6) : .26+.07*souffle;
     var ch=borne((L-.42)/.5), tn=function(a,b,o){ return 'rgba('+a.map(function(v,i){return Math.round(v+(b[i]-v)*ch);}).join(',')+','+Math.min(1,o)+')'; };
     ctx.setTransform(D,0,0,D,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.clearRect(0,0,W,H);
     if(t<OUV+2.8){
@@ -171,7 +178,7 @@
       /* pièces de la serrure */
       if(pieces&&t<OUV+1.5) for(k=8;k>=0;k--){ var o=vie*(1-doux(t,OUV+(k<2?.15:k<4?.3:.45),.8)); if(o<=0) continue; var q=pose(k,t), c=centre(k), b=pieces[k];
         ctx.save(); ctx.globalAlpha=o; applique(ctx,m,q,c[0],c[1]); ctx.drawImage(b.im,b.x,b.y,b.w,b.h);
-        var ec=!parti?0:k<4?.75*eclair(t,CLAC):.85*eclair(t,ENC+(k-4)*EP)+.4*eclair(t,CLAC); if(ec>.03){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=o*ec; ctx.drawImage(b.im,b.x,b.y,b.w,b.h); } ctx.restore(); }
+        var ec=!parti?0:k<4?.75*eclair(t,k==3?CLAC2:CLAC):.85*eclair(t,PRISE[k-4])+.4*eclair(t,CLAC); if(ec>.03){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=o*ec; ctx.drawImage(b.im,b.x,b.y,b.w,b.h); } ctx.restore(); }
       /* la lumière déborde sur les traits */
       if(L>.35&&t<OUV+1.6){ var hb=lw*.5*Math.min(m.z,4), ob=(L-.35)*.34/(m.z*m.z); ctx.globalCompositeOperation='lighter'; g=ctx.createRadialGradient(m.fx,m.fy,0,m.fx,m.fy,hb); g.addColorStop(0,'rgba(226,190,142,'+ob+')'); g.addColorStop(1,'rgba(150,96,50,0)'); ctx.fillStyle=g; ctx.fillRect(m.fx-hb,m.fy-hb,hb*2,hb*2); ctx.globalCompositeOperation='source-over'; }
       effrite(t,m);
@@ -189,26 +196,15 @@
   }
   function boucle(now){ if(fini) return; try{ dessine(now); }catch(e){ fin(); return; } if(!fini) raf=requestAnimationFrame(boucle); }
 
-  /* ---- vieille serrure : enregistrements libres (CC0) de clés, loquets, portes et gonds, assemblés dans audio/serrure-offre.mp3 ; puis la lumière et le sable, fabriqués sur place ---- */
-  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=1').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
+  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle. Rien n'est ajouté. ---- */
+  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=2').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
     .then(function(b){ return new Promise(function(ok,non){ var p=new OA(2,44100,44100).decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).catch(function(){ return null; }) : null;   /* téléchargé et décodé d'avance : le son part dès l'appui */
-  function serrure(a,moi){ if(!pret) return; var t0=performance.now();
-    pret.then(function(b){ if(!b||son!==moi) return; var tard=(performance.now()-t0)/1000; if(tard>CLAC) return; var s=a.createBufferSource(), g=a.createGain(); s.buffer=b; g.gain.value=1.4; s.connect(g); g.connect(moi.sortie); s.start(0,tard>.06?tard:0); }).catch(function(){}); }
   var son=null;
-  function note(a,q,f,f2,v,d,m,type){ var o=a.createOscillator(), g=a.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,q); o.frequency.exponentialRampToValueAtTime(f2,q+d); g.gain.setValueAtTime(.0001,q); g.gain.exponentialRampToValueAtTime(v,q+(m||.004)); g.gain.exponentialRampToValueAtTime(.0001,q+d); o.connect(g); g.connect(son.entree); o.start(q); o.stop(q+d+.03); }
-  function frotte(a,q,d,v,f){                       /* pierre et métal qui glissent, irréguliers */
-    var n=Math.ceil(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), x=b.getChannelData(0), i, y=0, h=0; for(i=0;i<n;i++){ if(i%900===0) h=.35+Math.random()*.65; y+=(h-y)*.004; x[i]=(Math.random()*2-1)*y*Math.sin(Math.PI*i/n); }
-    var s=a.createBufferSource(), p=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; p.type='bandpass'; p.frequency.value=f; p.Q.value=1.1; g.gain.value=v; s.connect(p); p.connect(g); g.connect(son.entree); s.start(q); }
   function sonne(){
     try{
-      var A=window.AudioContext||window.webkitAudioContext; if(!A) return; var a=new A(); if(a.resume) a.resume();
-      var g=a.createGain(), e=a.createGain(), rv=a.createConvolver(), rg=a.createGain(), n=Math.ceil(a.sampleRate*2.6), b=a.createBuffer(2,n,a.sampleRate), i, c, x, y;
-      for(c=0;c<2;c++){ x=b.getChannelData(c); y=0; for(i=0;i<n;i++){ var al=.45*Math.pow(1-i/n,1.5)+.05; y+=al*((Math.random()*2-1)-y); x[i]=y*Math.pow(1-i/n,3.2); } }   /* résonance de crypte */
-      rv.buffer=b; rg.gain.value=.75; g.gain.value=.6; e.connect(g); e.connect(rv); rv.connect(rg); rg.connect(g); g.connect(a.destination); son={a:a,sortie:g,entree:e};
-      serrure(a,son);
-      var q=a.currentTime+.01+CLAC;
-      [146.8,220,293.7,440,659.3].forEach(function(f,k){ note(a,q+.25+k*.09,f,f*1.004,[.11,.085,.06,.032,.016][k],3.3,1.3); note(a,q+.25+k*.09,f*1.006,f*1.002,[.08,.06,.045,.022,.01][k],3.3,1.5); });   /* la lumière */
-      frotte(a,q+.35,2.6,.16,2600);                                                                        /* le sable */
+      var A=window.AudioContext||window.webkitAudioContext; if(!A||!pret) return; var a=new A(); if(a.resume) a.resume();
+      var g=a.createGain(), moi=son={a:a,sortie:g}, d0=performance.now(); g.gain.value=.9; g.connect(a.destination);
+      pret.then(function(b){ if(!b||son!==moi) return; var tard=(performance.now()-d0)/1000; if(tard>CLAC) return; var s=a.createBufferSource(); s.buffer=b; s.connect(g); s.start(0,tard>.06?tard:0); }).catch(function(){});
     }catch(e){}
   }
   function silence(){ if(!son) return; try{ son.sortie.gain.setTargetAtTime(0,son.a.currentTime,.03); var a=son.a; setTimeout(function(){ a.close(); },250); }catch(e){} son=null; }
@@ -217,11 +213,12 @@
     if(parti){ if(performance.now()-parti>500) fondu(); return; }   /* un second appui passe l'animation */
     memo(); parti=performance.now(); box.classList.add('ouvre');
     if(calm||!pieces){ fondu(); return; }
-    sonne(); box.style.background='none'; garde=setTimeout(fin,11000);
+    prepare(); sonne(); box.style.background='none'; garde=setTimeout(fin,11000);
   }
   box.addEventListener('click',entre);
   addEventListener('keydown',function(e){ if(!fini&&e.key==='Escape'){ memo(); fondu(); } });
-  addEventListener('resize',taille);
+  function recale(){ if(box.clientWidth===W&&(parti||box.clientHeight===H)) return; taille(); }     /* une fois l'ouverture lancée, seul un vrai changement de largeur compte */
+  addEventListener('resize',recale);
   taille(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!fini&&!parti) taille(); });
   var img=new Image(); img.onload=function(){ if(fini) return; try{ decoupe(img); t0=performance.now(); (window.requestIdleCallback||function(f){ setTimeout(f,350); })(function(){ try{ if(!fini) faitTuiles(); }catch(e){} },{timeout:1500}); }catch(e){} }; img.src='/img/serrure-lignes.webp?v=1';
   try{ btn.focus({preventScroll:true}); }catch(e){}
