@@ -552,7 +552,7 @@ footer p{color:var(--parch-dim);font-style:italic;margin-top:.4rem}
 </style>
 <link rel="preload" as="image" href="img/ouverture-paysage-m3.webp?v=1" imagesrcset="img/ouverture-paysage-m3.webp?v=1 1800w, img/ouverture-paysage-7.webp?v=1 3200w" imagesizes="100vw" media="(max-width:1100px) and (orientation:landscape)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-paysage-7.webp?v=1" media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-m.webp?v=3" media="(max-width:700px) and (orientation:portrait)" fetchpriority="high">
 <link rel="stylesheet" href="/css/laeria-bronze.css?v=30">
-<link rel="stylesheet" href="/css/habillage.css?v=19">
+<link rel="stylesheet" href="/css/habillage.css?v=20">
 <link rel="preload" href="/fonts/LaeriaGrave.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-ipic");setTimeout(function(){var i=document.querySelector(".ipic");if(i)i.classList.add("ok")},6500)</script>
 <style>
@@ -1468,7 +1468,7 @@ window.LAERIA_VAULT=(function(){
   var done=false,cbs=[];
   function go(){ if(done) return; done=true;
     var r=document.documentElement.style;
-    r.setProperty('--sol','url(/img/sol-racines.webp?v=2)'); r.setProperty('--serrure','url(/img/serrure.webp?v=4)');
+    r.setProperty('--sol','url(/img/sol-racines.webp?v=2)'); r.setProperty('--serrure','url(/img/serrure-or.webp?v=1)');
     cbs.splice(0).forEach(function(f){ try{ f(); }catch(e){} }); }
   function arm(){
     /* on observe tous les carnets scellés (il y en a un dans les chapitres, un dans « Le livre ») et le coffre */
@@ -2268,46 +2268,12 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 
   /* ---------- Sceaux : la cire se fend, la lumière passe ---------- */
   function lift(fig){
-    if(fig.classList.contains('open')||fig.classList.contains('cracking'))return;
+    if(fig.classList.contains('open')||fig.classList.contains('ouvre')||fig.classList.contains('attend'))return;
     var img=fig.querySelector('img');if(img&&img.dataset.alt)img.alt=img.dataset.alt;var fullSrc=img&&img.dataset.full;if(fullSrc){var pre=new Image();pre.src=fullSrc;}
     var cap=fig.querySelector('figcaption');
     function fin(){if(fullSrc&&img){img.src=fullSrc;img.removeAttribute('data-full');}fig.classList.add('open');if(cap&&fig.dataset.cap)cap.textContent=fig.dataset.cap;}
-    var wax=fig.querySelector('.wax'),cover=fig.querySelector('.seal-cover');
-    if(reduce||!wax){fin();return;}
-    var LUM=window.SceauLumiere&&SceauLumiere.get(fig);
-    if(LUM){
-      /* lumière derrière le sceau : montée, fissure, éblouissement, extinction */
-      fig.classList.add('cracking');LUM.charge();
-      setTimeout(function(){fig.classList.add('breaking');LUM.burst();setTimeout(fin,750);},1100);
-      return;
-    }
-    fig.classList.add('cracking');
-    /* tout est rattaché au médaillon lui-même : le centre est exact */
-    var gl=cover.querySelector('.seal-glow');if(gl){gl.removeAttribute('style');wax.appendChild(gl);}
-    var gx=(wax.getBoundingClientRect().left+wax.offsetWidth/2-cover.getBoundingClientRect().left)+'px',gy=(wax.getBoundingClientRect().top+wax.offsetHeight/2-cover.getBoundingClientRect().top)+'px';
-    setTimeout(function(){
-      fig.classList.add('breaking');
-      /* le médaillon se brise en éclats */
-      var N=11,ang=[],i;for(i=0;i<N;i++)ang.push(i/N*6.2832+(Math.random()-.5)*.25);
-      for(i=0;i<N;i++){
-        var a1=ang[i],a2=ang[(i+1)%N]+(i===N-1?6.2832:0),am=(a1+a2)/2,r=80,rm=34+Math.random()*26;
-        function P(a,rr){return (50+Math.cos(a)*rr).toFixed(1)+'% '+(50+Math.sin(a)*rr).toFixed(1)+'%';}
-        var sh=document.createElement('i');sh.className='shard';sh.setAttribute('aria-hidden','true');
-        sh.style.clipPath='polygon(50% 50%,'+P(a1,r)+','+P(am,rm+30)+','+P(a2,r)+')';
-        var d=(150+Math.random()*190),dx=Math.cos(am)*d,dy=Math.sin(am)*d;
-        sh.style.setProperty('--dx',dx.toFixed(0)+'px');sh.style.setProperty('--dy',dy.toFixed(0)+'px');
-        sh.style.setProperty('--rot',((Math.random()-.5)*260).toFixed(0)+'deg');
-        sh.style.animationDelay=(Math.random()*.06)+'s';
-        wax.appendChild(sh);
-      }
-      ['seal-flash','seal-ring','seal-ring r2'].forEach(function(c){var e=document.createElement('i');e.className=c;e.setAttribute('aria-hidden','true');wax.appendChild(e);});
-      var W=fig.offsetWidth,H=fig.offsetHeight;
-      for(var k=0;k<26;k++){var m=document.createElement('i');m.className='mote';
-        m.style.left=(parseFloat(gx)+(Math.random()-.5)*W*.5)+'px';m.style.top=(parseFloat(gy)+(Math.random()-.5)*H*.3)+'px';
-        m.style.setProperty('--dx',((Math.random()-.5)*W*.5)+'px');m.style.setProperty('--dy',(-H*(.2+Math.random()*.45))+'px');
-        m.style.setProperty('--t',(1.6+Math.random()*1.4)+'s');m.style.animationDelay=(Math.random()*.5)+'s';cover.appendChild(m);}
-      setTimeout(fin,520);
-    },900);
+    if(reduce||!window.SerrureSecrets){fin();return;}
+    SerrureSecrets.ouvre(fig,fin);
   }
   document.querySelectorAll('[data-seal]').forEach(function(fig){
     var c=fig.querySelector('.seal-cover');if(c)c.addEventListener('click',function(e){e.stopPropagation();lift(fig);});
@@ -2685,7 +2651,6 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 })();
 </script>
 <script src="/js/laeria-sweep.js?v=14" defer></script>
-<script src="/js/sceau-lumiere.js?v=10" defer></script>
 <script src="/js/intro-stars.js?v=5" defer></script>
 <script>
 /* barre d'état du téléphone : sombre sur l'écran d'ouverture (plus de bande violette), violette ensuite */
@@ -2856,10 +2821,9 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 })();
 </script>
 <script>
-/* sceau-carnet : carnet fermé par la serrure ; à l'ouverture la serrure se désintègre en particules dorées */
+/* sceau-carnet : carnet fermé par la serrure (ouverture : js/serrure-secrets.js) */
 (function(){
     var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var plate=new Image();LAERIA_VAULT.then(function(){plate.src='img/serrure.webp?v=4';});
   document.querySelectorAll('[data-seal]').forEach(function(fig){
     var cover=fig.querySelector('.seal-cover'),wax=fig.querySelector('.wax');if(!cover||!wax)return;
     var cnb=document.createElement('div');cnb.className='cnb';
@@ -2874,63 +2838,17 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       g.classList.remove('idle');g.style.setProperty('--mx',Math.max(0,Math.min(100,(t.clientX-r.left)/r.width*100)).toFixed(0)+'%');g.style.setProperty('--my',Math.max(0,Math.min(100,(t.clientY-r.top)/r.height*100)).toFixed(0)+'%')}
     cover.addEventListener('pointermove',mv,{passive:true});
     cover.addEventListener('pointerleave',function(){if(!reduce){g.style.removeProperty('--mx');g.style.removeProperty('--my');g.classList.add('idle')}});
-    /* désintégration */
-    /* désintégration : tout le carnet (serrure comprise) s'effrite en poussière d'or, soufflée de la gauche vers la droite.
-       prep() calcule les grains pendant la montée de la lumière ; go() les lâche à l'ouverture. */
-    var job=null;
-    function nz(x,y){return Math.sin(x*.045+Math.sin(y*.031)*2.1)*.5+Math.sin(y*.052-x*.019+1.3)*.35+Math.sin((x+y)*.11)*.15}
-    function prep(){
-      if(reduce||!plate.complete||!plate.naturalWidth||!im.complete||!im.naturalWidth||job)return;
-      var fr=fig.getBoundingClientRect(),cr=cnb.getBoundingClientRect(),wr=wax.getBoundingClientRect();if(!cr.width)return;
-      var M=70,CW=Math.ceil(cr.width+M*2),CH=Math.ceil(cr.height+M*2),dpr=Math.min(devicePixelRatio||1,(matchMedia("(pointer:coarse)").matches?1.5:2)),PW=Math.ceil(CW*dpr),PH=Math.ceil(CH*dpr);
-      var rem=document.createElement('canvas');rem.width=PW;rem.height=PH;var o=rem.getContext('2d');
-      o.setTransform(dpr,0,0,dpr,0,0);var ir=im.getBoundingClientRect();o.drawImage(im,ir.left-cr.left+M,ir.top-cr.top+M,ir.width,ir.height);
-      o.drawImage(plate,wr.left-cr.left+M,wr.top-cr.top+M,wr.width,wr.height);o.globalCompositeOperation='lighter';o.globalAlpha=.25;o.drawImage(plate,wr.left-cr.left+M,wr.top-cr.top+M,wr.width,wr.height);o.globalCompositeOperation='source-over';o.globalAlpha=1;
-      var data=o.getImageData(0,0,PW,PH).data,P=[],step=Math.max(2,Math.round(1.9*dpr)),sq=step/dpr+.9,wx=.9,wy=-.44,span=Math.max(cr.width,cr.height);
-      var last=0;
-      for(var y=0;y<PH;y+=step)for(var x=0;x<PW;x+=step){var k=(y*PW+x)*4,al=data[k+3];if(al<8)continue;
-        var px=x/dpr-CW/2,py=y/dpr-CH/2,u0=((px*wx+py*wy)/span+.7)/1.4+nz(px,py)*.16,dl=Math.max(0,u0)*1.5+Math.random()*.18;if(dl>last)last=dl;
-        /* pixels pâles (bords, traits fins) : effacés au passage du souffle, sans grain visible, pour ne laisser aucun morceau */
-        if(al<110){P.push({x:px,y:py,dl:dl,gh:1,off:0});continue}
-        var sp=70+Math.random()*260,an=Math.atan2(wy,wx)+(Math.random()-.5)*.8;
-        P.push({x:px,y:py,r:data[k],g:data[k+1],b:data[k+2],dl:dl,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp*.7-14-Math.random()*40,sz:.5+Math.random()*1.1,ph:Math.random()*6.28,off:0})}
-      job={fr:fr,cr:cr,M:M,CW:CW,CH:CH,PW:PW,PH:PH,dpr:dpr,rem:rem,o:o,P:P,sq:sq,last:last};
-    }
-    function go(){
-      if(!job)prep();if(!job)return;var J=job,CW=J.CW,CH=J.CH,dpr=J.dpr,P=J.P,o=J.o,sq=J.sq;
-      var cv=document.createElement('canvas');cv.className='seal-part';cv.width=J.PW;cv.height=J.PH;
-      cv.style.cssText+=';left:'+(J.cr.left-J.fr.left-J.M)+'px;top:'+(J.cr.top-J.fr.top-J.M)+'px;width:'+CW+'px;height:'+CH+'px';fig.appendChild(cv);fig._cv=cv;
-      var c=cv.getContext('2d'),t0=performance.now(),D=4.6;
-      (function f(now){if(!cv.parentNode)return;var t=(now-t0)/1000;c.setTransform(dpr,0,0,dpr,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.clearRect(0,0,CW,CH);
-        o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='destination-out';
-        for(var i=0;i<P.length;i++){var p=P[i];if(!p.off&&t>=p.dl){p.off=1;var q=sq*dpr;o.fillRect(Math.floor((CW/2+p.x)*dpr-q*.2),Math.floor((CH/2+p.y)*dpr-q*.2),Math.ceil(q),Math.ceil(q))}}
-        if(!J.clr&&t>J.last+.05){J.clr=1;o.clearRect(0,0,J.PW,J.PH);cv.style.transition='filter .6s ease';cv.style.filter='drop-shadow(0 8px 16px rgba(0,0,0,0))'}
-        /* fin du souffle : les derniers fragments du carnet s'estompent au lieu de rester en points sombres */
-        if(!J.clr){c.globalAlpha=t<J.last*.55?1:Math.max(0,1-(t-J.last*.55)/(J.last*.45));c.drawImage(J.rem,0,0,CW,CH);c.globalAlpha=1}
-        c.globalCompositeOperation='lighter';
-        for(i=0;i<P.length;i++){p=P[i];if(!p.off||p.gh)continue;var u=(t-p.dl)/2.3;if(u>=1)continue;
-          var e=1-Math.pow(1-u,2.2),sw=Math.sin(t*2.4+p.ph+p.y*.02)*14*e,dx=p.vx*e*1.5+sw,dy=p.vy*e*1.5-26*u*u+Math.cos(t*2+p.ph)*8*e;
-          var gold=Math.min(1,.4+u*9),r=p.r+(255-p.r)*gold,gg=p.g+(220-p.g)*gold,b=p.b+(140-p.b)*gold;
-          c.globalAlpha=Math.min(1,(1-u)*(1-u)*1.6*(.8+.2*Math.sin(t*14+p.ph)));c.fillStyle='rgb('+(r|0)+','+(gg|0)+','+(b|0)+')';
-          var z=p.sz*(1-u*.4);c.beginPath();c.arc(CW/2+p.x+dx,CH/2+p.y+dy,z,0,6.283);c.fill()}
-        if(t<D)requestAnimationFrame(f);else cv.remove()})(t0);
-    }
     /* remettre le sceau : le carnet se referme, la serrure redevient neuve */
     fig._reseal=function(){
-      job=null;fig._prep=fig._dis=0;if(fig._cv){fig._cv.remove();fig._cv=null}
+      if(fig._mec)fig._mec();
       cnb.style.transition='none';
-      fig.classList.remove('open','cracking','breaking');
+      fig.classList.remove('open','ouvre');
       var im2=fig.querySelector(':scope>img');if(im2){im2.style.transition='none'}
       void fig.offsetWidth;cnb.style.transition='';if(im2)im2.style.transition='';
-      if(fig._lum&&fig._lum.reset)fig._lum.reset();
       fig.dataset.resealed=1;
     };
     var rb=document.createElement('button');rb.type='button';rb.className='seal-re';rb.textContent='Refermer';
     rb.addEventListener('click',function(e){e.stopPropagation();fig._reseal()});fig.appendChild(rb);
-    new MutationObserver(function(){
-      if(fig.classList.contains('cracking')&&!fig._prep){fig._prep=1;prep()}
-      if(fig.classList.contains('breaking')&&!fig._dis){fig._dis=1;go()}
-    }).observe(fig,{attributes:true,attributeFilter:['class']});
   });
 })();
 </script>
@@ -2994,7 +2912,7 @@ setTimeout(go,260)});</script>
 <img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
 <div class="cv-body"><p class="cv-eb" id="merci-eb"></p><p class="cv-h" id="merci-h"></p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
 <div id="merci-txt"></div></div></div></div>
-<script src="/js/serrure-secrets.js?v=2" defer></script>
+<script src="/js/serrure-secrets.js?v=3" defer></script>
 <script src="/js/habillage.js?v=2" defer></script>
 <script src="/js/merci-pop.js?v=5"></script>
 </body>

@@ -226,7 +226,7 @@ html body .sealed.cracking .seal-glow{opacity:1;transform:scale(.16)}
 html body .sealed .wax::before{inset:-45%;background:radial-gradient(circle,rgba(255,220,130,.6) 0,rgba(255,196,90,.3) 38%,rgba(255,180,70,0) 68%)}
 html body .wax .seal-flash{animation-delay:.14s}
 
-/* v15 : sceau — lumière WebGL derrière le médaillon (js/sceau-lumiere.js) ; l'ancien effet reste en secours */
+/* v15 : sceau — lumière WebGL derrière le médaillon (retirée : voir js/serrure-secrets.js) */
 html.seal-gl body .sealed .seal-gl{position:absolute;left:0;right:0;bottom:0;top:1.77%;width:100%;height:98.23%;z-index:6;pointer-events:none}
 html.seal-gl body .sealed .wax::before,html.seal-gl body .sealed .seal-glow{display:none!important}
 html.seal-gl body .sealed .wax .h.r{display:block}
