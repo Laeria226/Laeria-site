@@ -11,18 +11,19 @@
   function libere(){ if(!html.classList.contains('seuil')) return; page.inert=false; html.classList.remove('seuil'); try{ dispatchEvent(new Event('seuil-passe')); }catch(e){} }
   function fin(){ if(fini) return; fini=true; silence(); cancelAnimationFrame(raf); clearTimeout(garde); libere(); box.remove(); removeEventListener('resize',recale); }
   function fondu(){ silence(); box.style.transition='opacity .7s ease'; box.style.opacity='0'; libere(); setTimeout(fin,720); }
-  if(window.scrollY) scrollTo(0,0);
+  try{ history.scrollRestoration='manual'; }catch(e){} if(window.scrollY) scrollTo(0,0);
+  addEventListener('scroll',function(){ if(html.classList.contains('seuil')&&window.scrollY) scrollTo(0,0); });
   function retient(e){ if(html.classList.contains('seuil')&&e.cancelable) e.preventDefault(); }                 /* on bloque le geste, jamais la page : rien ne se recale quand la serrure s'efface */
   box.addEventListener('touchmove',retient,{passive:false}); box.addEventListener('wheel',retient,{passive:false});
   addEventListener('keydown',function(e){ if([' ','PageDown','PageUp','End','Home','ArrowDown','ArrowUp'].indexOf(e.key)>=0&&!(e.key===' '&&document.activeElement===document.getElementById('seuil-b'))) retient(e); });
   function memo(){ try{ sessionStorage.setItem('offre-seuil','1'); }catch(e){} }
 
-  var ctx=cv.getContext('2d'), D=1, W=0, H=0, HV=0, lx=0, ly=0, lw=0, pieces=null, points=null, tuiles=null, t0=performance.now(), avant=0;
+  var ctx=cv.getContext('2d'), D=1, W=0, H=0, HV=0, OY=0, SY=0, vus=0, lx=0, ly=0, lw=0, pieces=null, points=null, tuiles=null, t0=performance.now(), avant=0;
   var CX=.49, CY=.62, FX=.4899, FY=.545;           /* centre de la serrure, centre du trou (largeur de la serrure = 1) */
   function taille(){
     D=Math.min(window.devicePixelRatio||1,2); W=box.clientWidth; H=box.clientHeight;
     HV=Math.min(H,window.innerHeight||H); cv.width=Math.round(W*D); cv.height=Math.round(H*D);
-    var r=spot.getBoundingClientRect(), b=box.getBoundingClientRect(); lx=r.left-b.left; ly=r.top-b.top; lw=r.width;
+    var r=spot.getBoundingClientRect(), b=box.getBoundingClientRect(); OY=Math.max(0,-box.offsetTop); lx=r.left-b.left; ly=r.top-b.top; lw=r.width; SY=spot.offsetTop;
   }
 
   /* ---- découpe du dessin en pièces mobiles ---- */
@@ -76,7 +77,7 @@
   function zoom(t){ var x=borne((t-OUV)/1.75); x=x*x*(1.6-.6*x); return Math.exp(x*Math.log(Math.max(W,H*.84)/(lw*.2)*3.15))*(1+.16*doux(t,0,1.2)); }
   function cadre(t){                                 /* passage du repère serrure à l'écran, avec avancée dans le trou */
     var z=zoom(t), g=doux(t,OUV,1.3), fx=lx+FX*lw, fy=ly+FY*lw;
-    return {z:z,k:lw*z,fx:fx+(W/2-fx)*g,fy:fy+(HV*.5-fy)*g+5*choc(t)};
+    return {z:z,k:lw*z,fx:fx+(W/2-fx)*g,fy:fy+(OY+HV*.5-fy)*g+5*choc(t)};
   }
   function courbe(c,p){                              /* contour du trou lissé, net même en très gros plan */
     var n=p.length, a=p[n-1], b=p[0]; c.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);
@@ -162,6 +163,7 @@
   var leger=0, cv2=null;
   function prepare(){ if(D<=1.3||W>=900) return; cv2=document.createElement('canvas'); cv2.width=Math.round(W*1.3); cv2.height=Math.round(H*1.3); cv2.style.visibility='hidden'; cv.parentNode.insertBefore(cv2,cv.nextSibling); cv2.getContext('2d').clearRect(0,0,1,1); }
   function dessine(now){
+    if(!parti&&++vus%12===0&&(spot.offsetTop!==SY||box.clientWidth!==W)) taille();                 /* les barres du navigateur ont bougé : la serrure reste au-dessus de son texte */
     var dt=Math.min(.05,(now-avant)/1000||.016); avant=now; if(parti&&!leger&&(now-parti)/1000>OUV+.55){ leger=1; if(cv2){ var vieux=cv; cv=cv2; ctx=cv.getContext('2d'); D=1.3; cv.style.visibility='visible'; setTimeout(function(){ vieux.remove(); vieux.width=vieux.height=0; },220); } } var s=(now-t0)/1000, t=parti?(now-parti)/1000:0, k, g;
     var m=cadre(t), z0=dt&&parti?zoom(Math.max(0,t-dt)):1, vie=borne(s/1.1), souffle=.5+.5*Math.sin(s*1.5);
     var L=.24+.05*souffle+.27*pouls(s); if(parti) L=.3+(L-.3)*(1-doux(t,0,.6))+.2*doux(t,.1,.9)+.5*doux(t,CLAC2+.02,.6);
@@ -201,36 +203,35 @@
       if(t>.2&&t<OUV+1.35){ var nb=(t<CLAC?1.6:t<OUV?10:19)*N*dt*60; nb=(nb|0)+(Math.random()<nb%1?1:0); for(k=0;k<nb;k++) seme(m,t<CLAC?.6:1.5); } if(points&&t>OUV-.35) libereLignes(t);
       if(bord&&bord[2]<1&&t<OUV+2.75){ var ne=26*N*dt*60; ne=(ne|0)+(Math.random()<ne%1?1:0); if(grains.length<(W<700?2600:4600)) envole(m,ne); } }
     poudre(t,dt,z0,m,s);
-    if(parti&&t>OUV+1.75&&html.classList.contains('seuil')){ libere(); box.style.pointerEvents='none'; }
+    if(parti&&t>OUV+2.2&&html.classList.contains('seuil')){ libere(); box.style.pointerEvents='none'; }
     if(parti&&t>FIN){ fin(); return; }
     if(parti&&t>FIN-1.4) cv.style.opacity=doux(FIN-t,0,1.4);
   }
   function boucle(now){ if(fini) return; try{ dessine(now); }catch(e){ fin(); return; } if(!fini) raf=requestAnimationFrame(boucle); }
 
   /* ---- le son : la serrure choisie (« Grand portail »), telle quelle, sur une basse discrète (cloche lourde ralentie et grondement, CC0) ; la même basse, seule, pendant l'attente. ---- */
-  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=3').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
+  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=4').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
     .then(function(b){ return new Promise(function(ok,non){ var p=new OA(2,44100,44100).decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).catch(function(){ return null; }) : null;   /* téléchargé et décodé d'avance : le son part dès l'appui */
   var A=window.AudioContext||window.webkitAudioContext, AC=null, son=null, veille=null, muet=false;
   function contexte(){ if(!AC&&A) AC=new A(); return AC; }
-  /* l'attente : la même basse en boucle. Un navigateur ne laisse jouer un son qu'après un geste : on essaie à l'arrivée, puis au premier glissement du doigt ou à la première touche. */
+  /* l'attente : la même basse en boucle. Un navigateur ne laisse jouer un son qu'après un geste : on essaie à l'arrivée, puis au tout premier contact. */
   function ecoute(){ if(parti||muet||calm||veille||!A||!window.fetch) return; try{ var a=contexte(), p=a.resume(); if(p&&p.then) p.then(function(){ ambiance(a); },function(){}); }catch(e){} }
   function ambiance(a){ if(parti||muet||veille||a!==AC||a.state!=='running') return; var moi=veille={};
-    fetch('/audio/serrure-attente.mp3?v=1').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,non){ var p=a.decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).then(function(b){
+    fetch('/audio/serrure-attente.mp3?v=2').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,non){ var p=a.decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).then(function(b){
       if(parti||muet||a!==AC) return; var x=a.createBufferSource(), g=moi.g=a.createGain(), n=2*BAT, ph=((performance.now()-t0)/1000-PREM)%n; if(ph<0) ph+=n;      /* calé sur l'onde de lumière */
-      x.buffer=b; x.loop=true; x.loopStart=.3; x.loopEnd=.3+n; g.gain.setValueAtTime(.0001,a.currentTime); g.gain.linearRampToValueAtTime(.85,a.currentTime+1.4); x.connect(g); g.connect(a.destination); x.start(0,.3+ph); moi.x=x; }).catch(function(){}); }
+      x.buffer=b; x.loop=true; x.loopStart=.3; x.loopEnd=.3+n; g.gain.setValueAtTime(.0001,a.currentTime); g.gain.linearRampToValueAtTime(1,a.currentTime+.9); x.connect(g); g.connect(a.destination); x.start(0,.3+ph); moi.x=x; }).catch(function(){}); }
   function taitVeille(d){ if(veille&&veille.g) try{ var q=AC.currentTime, g=veille.g.gain; g.cancelScheduledValues(q); g.setTargetAtTime(0,q,d); veille.x.stop(q+d*8); }catch(e){} }
   function sonne(){
     try{
       if(!pret||!contexte()) return; var a=AC; a.resume(); taitVeille(.16);
-      var g=a.createGain(), moi=son={sortie:g}, d0=performance.now(); g.gain.value=.9; g.connect(a.destination);
+      var g=a.createGain(), moi=son={sortie:g}, d0=performance.now(); g.gain.value=1; g.connect(a.destination);
       pret.then(function(b){ if(!b||son!==moi) return; var tard=(performance.now()-d0)/1000; if(tard>CLAC) return; var s=a.createBufferSource(); s.buffer=b; s.connect(g); s.start(0,tard>.06?tard:0); }).catch(function(){});
     }catch(e){}
   }
   function silence(){ muet=true; if(!AC) return; try{ taitVeille(.05); if(son) son.sortie.gain.setTargetAtTime(0,AC.currentTime,.03); var a=AC; setTimeout(function(){ a.close(); },300); }catch(e){} AC=son=null; }
-  var y0=0; box.addEventListener('touchstart',function(e){ y0=e.touches[0].clientY; },{passive:true});
-  box.addEventListener('touchend',function(e){ if(Math.abs(e.changedTouches[0].clientY-y0)>10) ecoute(); });
+  ['touchend','pointerup','mousedown'].forEach(function(n){ addEventListener(n,ecoute,true); }); addEventListener('pageshow',ecoute); addEventListener('focus',ecoute);     /* le tout premier contact suffit, où que ce soit ; un simple appui, lui, ouvre la serrure */
   addEventListener('keydown',function(e){ if(['Enter',' ','Escape'].indexOf(e.key)<0) ecoute(); });
-  document.addEventListener('visibilitychange',function(){ if(AC) try{ if(document.hidden) AC.suspend(); else AC.resume(); }catch(e){} });
+  document.addEventListener('visibilitychange',function(){ if(AC) try{ if(document.hidden) AC.suspend(); else AC.resume(); }catch(e){} if(!document.hidden) ecoute(); });
 
   function entre(){
     if(parti){ if(performance.now()-parti>500) fondu(); return; }   /* un second appui passe l'animation */
@@ -240,7 +241,7 @@
   }
   box.addEventListener('click',entre);
   addEventListener('keydown',function(e){ if(!fini&&e.key==='Escape'){ memo(); fondu(); } });
-  function recale(){ if(box.clientWidth===W&&(parti||box.clientHeight===H)) return; taille(); }     /* une fois l'ouverture lancée, seul un vrai changement de largeur compte */
+  function recale(){ if(box.clientWidth===W&&(parti||(box.clientHeight===H&&spot.offsetTop===SY))) return; taille(); }     /* une fois l'ouverture lancée, seul un vrai changement de largeur compte */
   addEventListener('resize',recale);
   taille(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!fini&&!parti) taille(); });
   var img=new Image(); img.onload=function(){ if(fini) return; try{ decoupe(img); preparTraits(img); t0=performance.now(); ecoute(); (window.requestIdleCallback||function(f){ setTimeout(f,350); })(function(){ try{ if(!fini) faitTuiles(); }catch(e){} },{timeout:1500}); }catch(e){} }; img.src='/img/serrure-lignes.webp?v=1';
