@@ -149,12 +149,22 @@
   }
 
   /* ---- une image ---- */
+  /* en attendant l'appui : la lueur respire et une onde de lumière court sur les traits, du trou vers le contour, au rythme de la basse */
+  var BAT=4.6, PREM=1.2, traits=null, onde=null;
+  function battement(s){ return calm||s<PREM?-1:(s-PREM)%BAT; }
+  function pouls(s){ var x=battement(s); return x<0?0:(1-Math.exp(-x*5))*Math.exp(-x*1.1)*1.35; }
+  function preparTraits(img){ var w=Math.min(900,Math.round(lw*D)), h=Math.round(w*1117/900), c; traits=document.createElement('canvas'); onde=document.createElement('canvas'); traits.width=onde.width=w; traits.height=onde.height=h;
+    c=traits.getContext('2d'); c.drawImage(img,0,0,w,h); c.globalCompositeOperation='source-in'; c.fillStyle='#f4d5a0'; c.fillRect(0,0,w,h); }
+  function court(s,m,o){ var x=battement(s)/2.7; if(!traits||x<=0||x>=1||o<.02) return; var w=onde.width, c=onde.getContext('2d'), q=.06+.66*(1-Math.pow(1-x,1.7)), f=Math.sin(Math.PI*Math.pow(x,.6));
+    var g=c.createRadialGradient(FX*w,FY*w,Math.max(0,q-.2)*w,FX*w,FY*w,(q+.07)*w); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.72,'#000'); g.addColorStop(1,'rgba(0,0,0,0)');
+    c.globalCompositeOperation='copy'; c.fillStyle=g; c.fillRect(0,0,w,onde.height); c.globalCompositeOperation='source-in'; c.drawImage(traits,0,0);
+    ctx.save(); ctx.setTransform(D,0,0,D,0,0); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=.56*f*o; ctx.drawImage(onde,m.fx-FX*m.k,m.fy-FY*m.k,m.k,m.k*1117/900); ctx.restore(); }
   var leger=0, cv2=null;
   function prepare(){ if(D<=1.3||W>=900) return; cv2=document.createElement('canvas'); cv2.width=Math.round(W*1.3); cv2.height=Math.round(H*1.3); cv2.style.visibility='hidden'; cv.parentNode.insertBefore(cv2,cv.nextSibling); cv2.getContext('2d').clearRect(0,0,1,1); }
   function dessine(now){
     var dt=Math.min(.05,(now-avant)/1000||.016); avant=now; if(parti&&!leger&&(now-parti)/1000>OUV+.55){ leger=1; if(cv2){ var vieux=cv; cv=cv2; ctx=cv.getContext('2d'); D=1.3; cv.style.visibility='visible'; setTimeout(function(){ vieux.remove(); vieux.width=vieux.height=0; },220); } } var s=(now-t0)/1000, t=parti?(now-parti)/1000:0, k, g;
     var m=cadre(t), z0=dt&&parti?zoom(Math.max(0,t-dt)):1, vie=borne(s/1.1), souffle=.5+.5*Math.sin(s*1.5);
-    var L=parti? .3+.2*doux(t,.1,.9)+.5*doux(t,CLAC2+.02,.6) : .26+.07*souffle;
+    var L=.24+.05*souffle+.27*pouls(s); if(parti) L=.3+(L-.3)*(1-doux(t,0,.6))+.2*doux(t,.1,.9)+.5*doux(t,CLAC2+.02,.6);
     var ch=borne((L-.42)/.5), tn=function(a,b,o){ return 'rgba('+a.map(function(v,i){return Math.round(v+(b[i]-v)*ch);}).join(',')+','+Math.min(1,o)+')'; };
     ctx.setTransform(D,0,0,D,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.clearRect(0,0,W,H);
     if(t<OUV+2.8){
@@ -179,6 +189,7 @@
       if(pieces&&t<OUV+1.5) for(k=8;k>=0;k--){ var o=vie*(1-doux(t,OUV+(k<2?.15:k<4?.3:.45),.8)); if(o<=0) continue; var q=pose(k,t), c=centre(k), b=pieces[k];
         ctx.save(); ctx.globalAlpha=o; applique(ctx,m,q,c[0],c[1]); ctx.drawImage(b.im,b.x,b.y,b.w,b.h);
         var ec=!parti?0:k<4?.75*eclair(t,k==3?CLAC2:CLAC):.85*eclair(t,PRISE[k-4])+.4*eclair(t,CLAC); if(ec>.03){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=o*ec; ctx.drawImage(b.im,b.x,b.y,b.w,b.h); } ctx.restore(); }
+      if(!parti||t<.2) court(s,m,vie*(1-doux(t,0,.18)));
       /* la lumière déborde sur les traits */
       if(L>.35&&t<OUV+1.6){ var hb=lw*.5*Math.min(m.z,4), ob=(L-.35)*.34/(m.z*m.z); ctx.globalCompositeOperation='lighter'; g=ctx.createRadialGradient(m.fx,m.fy,0,m.fx,m.fy,hb); g.addColorStop(0,'rgba(226,190,142,'+ob+')'); g.addColorStop(1,'rgba(150,96,50,0)'); ctx.fillStyle=g; ctx.fillRect(m.fx-hb,m.fy-hb,hb*2,hb*2); ctx.globalCompositeOperation='source-over'; }
       effrite(t,m);
@@ -196,18 +207,30 @@
   }
   function boucle(now){ if(fini) return; try{ dessine(now); }catch(e){ fin(); return; } if(!fini) raf=requestAnimationFrame(boucle); }
 
-  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle, sur une basse discrète (cloche lourde ralentie et grondement, CC0). Rien d'autre. ---- */
+  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle, sur une basse discrète (cloche lourde ralentie et grondement, CC0) ; la même basse, seule, pendant l'attente. ---- */
   var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=3').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
     .then(function(b){ return new Promise(function(ok,non){ var p=new OA(2,44100,44100).decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).catch(function(){ return null; }) : null;   /* téléchargé et décodé d'avance : le son part dès l'appui */
-  var son=null;
+  var A=window.AudioContext||window.webkitAudioContext, AC=null, son=null, veille=null, muet=false;
+  function contexte(){ if(!AC&&A) AC=new A(); return AC; }
+  /* l'attente : la même basse en boucle. Un navigateur ne laisse jouer un son qu'après un geste : on essaie à l'arrivée, puis au premier glissement du doigt ou à la première touche. */
+  function ecoute(){ if(parti||muet||calm||veille||!A||!window.fetch) return; try{ var a=contexte(), p=a.resume(); if(p&&p.then) p.then(function(){ ambiance(a); },function(){}); }catch(e){} }
+  function ambiance(a){ if(parti||muet||veille||a!==AC||a.state!=='running') return; var moi=veille={};
+    fetch('/audio/serrure-attente.mp3?v=1').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,non){ var p=a.decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).then(function(b){
+      if(parti||muet||a!==AC) return; var x=a.createBufferSource(), g=moi.g=a.createGain(), n=2*BAT, ph=((performance.now()-t0)/1000-PREM)%n; if(ph<0) ph+=n;      /* calé sur l'onde de lumière */
+      x.buffer=b; x.loop=true; x.loopStart=.3; x.loopEnd=.3+n; g.gain.setValueAtTime(.0001,a.currentTime); g.gain.linearRampToValueAtTime(.85,a.currentTime+1.4); x.connect(g); g.connect(a.destination); x.start(0,.3+ph); moi.x=x; }).catch(function(){}); }
+  function taitVeille(d){ if(veille&&veille.g) try{ var q=AC.currentTime, g=veille.g.gain; g.cancelScheduledValues(q); g.setTargetAtTime(0,q,d); veille.x.stop(q+d*8); }catch(e){} }
   function sonne(){
     try{
-      var A=window.AudioContext||window.webkitAudioContext; if(!A||!pret) return; var a=new A(); if(a.resume) a.resume();
-      var g=a.createGain(), moi=son={a:a,sortie:g}, d0=performance.now(); g.gain.value=.9; g.connect(a.destination);
+      if(!pret||!contexte()) return; var a=AC; a.resume(); taitVeille(.16);
+      var g=a.createGain(), moi=son={sortie:g}, d0=performance.now(); g.gain.value=.9; g.connect(a.destination);
       pret.then(function(b){ if(!b||son!==moi) return; var tard=(performance.now()-d0)/1000; if(tard>CLAC) return; var s=a.createBufferSource(); s.buffer=b; s.connect(g); s.start(0,tard>.06?tard:0); }).catch(function(){});
     }catch(e){}
   }
-  function silence(){ if(!son) return; try{ son.sortie.gain.setTargetAtTime(0,son.a.currentTime,.03); var a=son.a; setTimeout(function(){ a.close(); },250); }catch(e){} son=null; }
+  function silence(){ muet=true; if(!AC) return; try{ taitVeille(.05); if(son) son.sortie.gain.setTargetAtTime(0,AC.currentTime,.03); var a=AC; setTimeout(function(){ a.close(); },300); }catch(e){} AC=son=null; }
+  var y0=0; box.addEventListener('touchstart',function(e){ y0=e.touches[0].clientY; },{passive:true});
+  box.addEventListener('touchend',function(e){ if(Math.abs(e.changedTouches[0].clientY-y0)>10) ecoute(); });
+  addEventListener('keydown',function(e){ if(['Enter',' ','Escape'].indexOf(e.key)<0) ecoute(); });
+  document.addEventListener('visibilitychange',function(){ if(AC) try{ if(document.hidden) AC.suspend(); else AC.resume(); }catch(e){} });
 
   function entre(){
     if(parti){ if(performance.now()-parti>500) fondu(); return; }   /* un second appui passe l'animation */
@@ -220,7 +243,7 @@
   function recale(){ if(box.clientWidth===W&&(parti||box.clientHeight===H)) return; taille(); }     /* une fois l'ouverture lancée, seul un vrai changement de largeur compte */
   addEventListener('resize',recale);
   taille(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!fini&&!parti) taille(); });
-  var img=new Image(); img.onload=function(){ if(fini) return; try{ decoupe(img); t0=performance.now(); (window.requestIdleCallback||function(f){ setTimeout(f,350); })(function(){ try{ if(!fini) faitTuiles(); }catch(e){} },{timeout:1500}); }catch(e){} }; img.src='/img/serrure-lignes.webp?v=1';
+  var img=new Image(); img.onload=function(){ if(fini) return; try{ decoupe(img); preparTraits(img); t0=performance.now(); ecoute(); (window.requestIdleCallback||function(f){ setTimeout(f,350); })(function(){ try{ if(!fini) faitTuiles(); }catch(e){} },{timeout:1500}); }catch(e){} }; img.src='/img/serrure-lignes.webp?v=1';
   try{ btn.focus({preventScroll:true}); }catch(e){}
   if(!ctx) return; raf=requestAnimationFrame(boucle);
 })();
