@@ -85,3 +85,129 @@ html body h2.laeria-mot:not(:has(.l)),html body .lt-mot:not(:has(.l)),html body 
 html body .syl b .l.l.l.l.l.l,html body .syl b .l.l.l.l.l.l::before,html body .syl b:not(:has(.l)){font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif!important}
 /* marge de peinture : le trema depasse de la ligne */
 html body .itit .l.l.l.l.l.l::before,html body h1.htit .l.l.l.l.l.l::before,html body h2.laeria-mot .l.l.l.l.l.l::before,html body .lt-mot .l.l.l.l.l.l::before,html body .syl b .l.l.l.l.l.l::before{top:-.2em!important;padding:.2em 0!important;bottom:auto!important;right:auto!important}
+
+/* =====================================================================
+   VERSION POUSSEE : tout le site dans le metal de la serrure
+   ===================================================================== */
+/* --- ciel : nuit violette eclairee d'ambre (plus de rose ni d'orange vifs) --- */
+html body .ciel{background-image:
+ radial-gradient(70vw 26vw at 50% 360px,rgba(214,156,92,.24),transparent 70%),
+ radial-gradient(60vw 24vw at 86% 1300px,rgba(128,88,206,.30),transparent 70%),
+ radial-gradient(64vw 24vw at 14% 14%,rgba(205,140,76,.16),transparent 70%),
+ radial-gradient(70vw 28vw at 86% 24%,rgba(122,82,200,.28),transparent 70%),
+ radial-gradient(64vw 24vw at 16% 36%,rgba(205,140,76,.17),transparent 70%),
+ radial-gradient(80vw 28vw at 78% 50%,rgba(130,84,190,.26),transparent 70%),
+ radial-gradient(70vw 26vw at 20% 64%,rgba(205,140,76,.18),transparent 70%),
+ radial-gradient(76vw 28vw at 76% 78%,rgba(120,76,176,.26),transparent 70%),
+ radial-gradient(80vw 24vw at 40% 90%,rgba(214,156,92,.22),transparent 70%),
+ linear-gradient(180deg,#3a2b66 0,#35225c 8%,#3a2360 24%,#45275f 42%,#4a2958 58%,#42264f 74%,#302043 88%,#241732 94%,#241732 100%)!important}
+html body .vault.vault-open::before,html body .vault::before{background:linear-gradient(180deg,#241732 0,rgba(36,23,50,.6) 130px,rgba(36,23,50,0) 420px),linear-gradient(180deg,rgba(12,9,20,.55),rgba(12,9,20,.82)),var(--sol,none) center/cover no-repeat!important}
+html body .ciel .soleil,html body .ciel .vallee{opacity:.2;filter:none}
+
+/* --- plaques gravees a la place des voiles flous --- */
+html body .panel .body::before,html body .book-body.book-body.book-body::before,html body .cast.cast.cast::before,html body .page.page.page::before,html body main .grid.grid.grid::before,html body .hbook::before,html body .specs::before{
+  content:"";position:absolute;inset:-34px!important;z-index:-1;pointer-events:none;box-sizing:border-box;background:none!important;-webkit-mask:none!important;mask:none!important;
+  border:27px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch;opacity:1;filter:none}
+html body .panel .body,html body .book-body,html body .cast,html body .page{padding:0!important}
+html body .cta.cta,html body .offre.offre{background:none!important;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch!important}
+html body .cta::before,html body .offre::before{display:none!important}
+html body .cn-in::before,html body .cast-head::before{opacity:.55}
+@media(max-width:860px){
+  html body .panel .body::before,html body .book-body.book-body.book-body::before,html body .cast.cast.cast::before,html body .page.page.page::before,html body main .grid.grid.grid::before{inset:-22px -10px!important;border-width:20px}
+  html body .panel .body,html body .book-body,html body .page{padding:6px 10px!important}
+  html body .panel .wrap,html body .book .wrap,html body .excerpt .wrap{row-gap:56px!important}
+}
+/* --- cartouche du livre a l'accueil --- */
+html body .hbook{position:relative;isolation:isolate;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:20px 30px!important}
+html body .hbook::before{inset:-2px!important}
+@media(max-width:680px){html body .hbook{padding:22px 14px 22px!important}html body .hbook::before{border-width:20px}}
+
+/* --- titres de section : centres, volutes dessous --- */
+html body #personnages h2,html body #livre h2,html body #secrets h2,html body .cn-in h2,html body main section h2.g,html body main>section>.wrap>h2{text-align:center}
+html body #personnages h2::after,html body #secrets h2::after,html body #livre h2::after,html body .cn-in h2::after,html body main>section>.wrap>h2::after{content:"";display:block;width:min(56%,200px);aspect-ratio:780/155;margin:.7rem auto .2rem;background:url(/img/offre-volutes.webp?v=1) center/contain no-repeat}
+html body #personnages .cast-head,html body #livre .book-body>.eyebrow,html body main>section>.wrap>h2+.dim{text-align:center;justify-items:center;margin-inline:auto}
+html body #personnages .cast-head>*{margin-inline:auto;text-align:center}
+html body main>section>.wrap>h2+*{margin-top:0}
+html body main .grid{margin-top:58px!important}
+
+/* --- fiches : filet au losange entre chaque --- */
+html body .cast,html body main .grid{gap:0 clamp(10px,2vw,28px)}
+html body .card.card{border:0!important;position:relative;padding-bottom:2rem!important}
+html body .card.card:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:6px;width:min(70%,160px);height:10px;translate:-50% 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='10' fill='none'%3E%3Cpath stroke='%23cda262' stroke-opacity='.7' d='M0 5H66M94 5H160'/%3E%3Cpath fill='%23e6cc93' d='M80 .5L84.5 5 80 9.500 75.500 5zM70 3L72 5 70 7 68 5zM90 3L92 5 90 7 88 5z'/%3E%3C/svg%3E") center/160px 10px no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+html body .role,html body .place-tag,html body .specs dt,html body .chap .tag{color:#cfb6ea!important}
+
+/* --- fiche technique, chapitres, questions --- */
+html body .specs div,html body .chap,html body main details:not(.lg){border:0!important;border-bottom:1px solid transparent!important;border-image:linear-gradient(90deg,transparent,rgba(205,162,98,.7) 20%,rgba(205,162,98,.7) 80%,transparent) 1!important}
+html body summary::before{color:var(--ag2)!important}
+
+/* --- chiffres romains graves --- */
+html body .roman{color:rgba(18,10,22,.5)!important;-webkit-text-fill-color:rgba(18,10,22,.5);-webkit-text-stroke:1.4px var(--ag2)!important;filter:drop-shadow(0 0 14px rgba(226,176,104,.4))!important}
+html body .panel .epi{border-color:rgba(205,162,98,.5)!important}
+
+/* --- carte : grand cadre ouvrage --- */
+html body .mapbox{position:relative}
+html body .mapbox::before{content:"";position:absolute;inset:-30px;z-index:-1;pointer-events:none;border:27px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch}
+@media(max-width:860px){html body .mapbox::before{inset:-14px -6px;border-width:16px}}
+
+/* --- petits boutons, menus deroulants, barres : meme metal sombre, filet double --- */
+html body .seal-btn,html body .flipbtn,html body .seal-re{color:var(--ag1)!important;background:linear-gradient(180deg,#2a1b38,#150d22)!important;border:1px solid var(--ag2)!important;border-radius:0!important;box-shadow:inset 0 0 0 3px #150d22,inset 0 0 0 4px rgba(205,162,98,.5),0 6px 18px rgba(0,0,0,.45),0 0 18px rgba(226,176,104,.22)!important;text-shadow:0 1px 2px #000!important;padding:14px 22px!important;font-weight:600!important}
+html body .seal-btn:hover,html body .flipbtn:hover{background:linear-gradient(180deg,#3a2649,#1d122d)!important;color:#fff6e0!important}
+html body .legend .lg{border:1px solid rgba(205,162,98,.75)!important;border-radius:0!important;background:rgba(19,11,32,.86)!important;box-shadow:inset 0 0 0 3px rgba(19,11,32,1),inset 0 0 0 4px rgba(205,162,98,.35)!important}
+html body .legend .lg summary h3{color:var(--ag1)!important}html body .legend .lg summary::after{border-color:var(--ag2)!important}
+html body .locate{color:var(--ag2)!important;border-color:rgba(205,162,98,.6)!important}
+html body .snav,html body .nav>.wrap{border-color:rgba(205,162,98,.6)!important}
+html body .snav{background:rgba(19,11,32,.88)!important;box-shadow:inset 0 0 0 3px rgba(19,11,32,.9),inset 0 0 0 4px rgba(205,162,98,.28),0 8px 24px rgba(0,0,0,.4)!important}
+html body .cmd-offre,html body #merci-back .cv-st{border-radius:0!important;border-color:rgba(205,162,98,.55)!important;background:rgba(10,6,18,.5)!important}
+html body .back{border:0!important;box-shadow:none!important;padding:0!important}
+html body .back .back-hook{color:var(--ag1)!important}
+
+/* --- pages annexes --- */
+html body .specs::before{border-width:27px}
+html body main>section>.wrap>.specs{position:relative;isolation:isolate;margin-top:56px}
+html body .book-body .specs::before{display:none!important}
+html body main details:not(.lg){padding-block:1.1rem}
+html body header.hero .wrap::before{opacity:.6}
+html body .split img,html body .map{outline:1px solid rgba(205,162,98,.8);outline-offset:7px;box-shadow:0 0 0 3px rgba(205,162,98,.5),0 18px 44px rgba(0,0,0,.5)!important}
+html body footer::before{opacity:.7}
+@media(max-width:860px){html body main>section>.wrap>.specs::before{inset:-20px -10px!important;border-width:20px}html body main>section>.wrap>.specs{padding-inline:12px}html body main .grid{padding-inline:12px}html body .split img{max-width:250px}}
+
+html body main .grid+p{margin-top:56px!important;text-align:center}
+html body img.map{-webkit-mask:none!important;mask:none!important;outline:0!important;box-shadow:none!important;box-sizing:border-box;border:27px solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch!important;border-radius:0}
+html body main details:not(.lg){border:1px solid rgba(205,162,98,.75)!important;border-image:none!important;background:rgba(19,11,32,.86)!important;box-shadow:inset 0 0 0 3px rgba(19,11,32,1),inset 0 0 0 4px rgba(205,162,98,.35)!important;padding:1rem 1.3rem!important;margin-bottom:12px}
+@media(max-width:860px){html body img.map{border-width:18px!important;margin-inline:-8px;width:calc(100% + 16px);max-width:none}html body main .split .page{margin-top:34px}}
+
+/* --- fond grave : branches et serrure du dessin en filigrane, sur la nuit de la page offre --- */
+html body{background-color:#170f26}
+html body .ciel{background-image:
+ var(--fb,url(/img/fond-branches.webp?v=1)),var(--fs,url(/img/fond-serrure.webp?v=1)),
+ radial-gradient(70vw 30vw at 50% 340px,rgba(214,156,92,.20),transparent 70%),
+ radial-gradient(80vw 34vw at 50% 22%,rgba(112,74,170,.26),transparent 70%),
+ radial-gradient(70vw 28vw at 50% 40%,rgba(205,140,76,.13),transparent 70%),
+ radial-gradient(80vw 34vw at 50% 60%,rgba(112,74,170,.24),transparent 70%),
+ radial-gradient(70vw 28vw at 50% 80%,rgba(205,140,76,.15),transparent 70%),
+ linear-gradient(180deg,#2f2154 0,#291b47 5%,#231739 16%,#21152f 50%,#1d1230 80%,#170f26 95%,#170f26 100%)!important;
+ background-repeat:repeat-y,repeat-y,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat!important;
+ background-size:620px auto,600px auto,auto,auto,auto,auto,auto,auto!important;
+ background-position:left 900px,right 1700px,0 0,0 0,0 0,0 0,0 0,0 0!important}
+@media(max-width:860px){html body .ciel{--fb:url(/img/fond-branches-m.webp?v=1);--fs:url(/img/fond-serrure-m.webp?v=1);background-size:300px auto,300px auto,auto,auto,auto,auto,auto,auto!important}}
+html body .ciel .w{opacity:.13!important}
+html body .ciel .orn,html body .ciel .arch,html body .ciel .archm{filter:sepia(.35) saturate(.75) brightness(.82)}
+html body .vault.vault-open::before,html body .vault::before{background:linear-gradient(180deg,#170f26 0,rgba(23,15,38,.6) 130px,rgba(23,15,38,0) 420px),linear-gradient(180deg,rgba(12,9,20,.55),rgba(12,9,20,.82)),var(--sol,none) center/cover no-repeat!important}
+/* --- conditions de vente --- */
+html body main.doc{background:none!important;box-shadow:none!important;border:27px solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media(max-width:860px){html body main.doc{border-width:20px!important;padding:14px 8px 26px!important}}
+html body main.doc::before{display:none!important}
+
+/* --- accueil apres le Voile : meme nuit, lumiere d'ambre au centre --- */
+html body .iworld::before{background:
+ var(--fb,url(/img/fond-branches.webp?v=1)) left -140px top 40px/620px auto no-repeat,var(--fs,url(/img/fond-serrure.webp?v=1)) right -60px top 0/620px auto no-repeat,
+ radial-gradient(70vw 62vh at 50% 34%,rgba(214,156,92,.30),transparent 72%),
+ radial-gradient(90vw 70vh at 50% 60%,rgba(112,74,170,.42),transparent 74%),
+ linear-gradient(180deg,#1d1334 0,#2b1c4a 45%,#2f2154 100%)!important}
+@media(max-width:860px){html body .iworld::before{background:
+ var(--fb) left -40px top 60px/300px auto no-repeat,var(--fs) right -40px top 320px/300px auto no-repeat,
+ radial-gradient(110vw 52vh at 50% 26%,rgba(214,156,92,.28),transparent 72%),
+ radial-gradient(150vw 60vh at 50% 62%,rgba(112,74,170,.40),transparent 74%),
+ linear-gradient(180deg,#1d1334 0,#2b1c4a 45%,#2f2154 100%)!important}
+ html body .iworld{--fb:url(/img/fond-branches-m.webp?v=1);--fs:url(/img/fond-serrure-m.webp?v=1)}}
+html body .book{background:linear-gradient(180deg,rgba(23,15,38,0) calc(100% - 300px),#170f26)!important}
