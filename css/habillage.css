@@ -324,3 +324,21 @@ html body .hb-price b,html body .of-price b,html body .cmd-prix{font-family:Cinz
 html body .hb-price b,html body .of-price b{font-size:1.55rem!important;line-height:1.1!important}
 /* chapitre et lieu : sur deux lignes, le point de separation disparait */
 html body .place-tag.deux .pt{display:none}html body .place-tag.deux .lieu{display:block}
+/* accueil sur telephone : le texte tient entre la barre du menu et le bas de l'ecran (le cadre depasse de 90 px en haut, expres) */
+@media(max-width:680px){
+html body .ihero.ihero{padding:154px 16px 8px;align-items:safe center}
+html body .ihero.ihero>.hero-in{top:0}
+html body .hero-in .eyebrow.eyebrow{letter-spacing:.14em;font-size:clamp(.56rem,2.65vw,.68rem);margin-bottom:.4rem;white-space:nowrap}
+html body .hero-in .tag.tag{font-size:clamp(1.02rem,4.7vw,1.2rem);white-space:nowrap}
+}
+@media(max-width:680px) and (max-height:760px){
+html body .hero-in h1.htit.htit{font-size:clamp(2.7rem,15vw,4rem);margin-top:.35rem}
+html body .hero-in .sub.sub{margin-top:.55rem;font-size:.95rem}
+html body .hero-in .tag.tag{margin-top:.45rem}
+html body .hero-in .author.author{margin-top:.7rem;font-size:.78rem}
+html body .ihero .hbook.hbook{margin-top:1rem;padding-block:10px 12px;gap:8px 10px}
+html body .hero-in .down.down{margin-top:.8rem}html body .hero-in .down.down::after{height:16px}
+}
+@media(max-width:350px){html body .hbook .hb-cta .hero-buy.hero-buy{width:100%!important;max-width:calc(100vw - 76px)!important}}
+/* extrait sur tablette : l'illustration ne touche pas le cadre */
+@media(min-width:761px) and (max-width:1020px){html body main .split.split{gap:62px!important;grid-template-columns:minmax(0,220px) minmax(0,1fr)!important}}

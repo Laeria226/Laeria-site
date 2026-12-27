@@ -552,7 +552,7 @@ footer p{color:var(--parch-dim);font-style:italic;margin-top:.4rem}
 </style>
 <link rel="preload" as="image" href="img/ouverture-paysage-m3.webp?v=1" imagesrcset="img/ouverture-paysage-m3.webp?v=1 1800w, img/ouverture-paysage-7.webp?v=1 3200w" imagesizes="100vw" media="(max-width:1100px) and (orientation:landscape)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-paysage-7.webp?v=1" media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-m.webp?v=3" media="(max-width:700px) and (orientation:portrait)" fetchpriority="high">
 <link rel="stylesheet" href="/css/laeria-bronze.css?v=30">
-<link rel="stylesheet" href="/css/habillage.css?v=15">
+<link rel="stylesheet" href="/css/habillage.css?v=17">
 <link rel="preload" href="/fonts/LaeriaGrave.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-ipic");setTimeout(function(){var i=document.querySelector(".ipic");if(i)i.classList.add("ok")},6500)</script>
 <style>
@@ -2226,11 +2226,11 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
         var on=!!(menu&&menu.classList.contains('on')),dot=!!(menu&&menu.classList.contains('dot')),wide=innerWidth>=681;
         if(on&&!dot&&wide){var br=menu.getBoundingClientRect(),sz=44,bl=Math.round(br.left-sz-12);
           if(bl>=6){snd.classList.remove('inbar');snd.classList.add('beside');toBody();
-            snd.style.left=bl+'px';snd.style.top=Math.round(br.top+(br.height-sz)/2)+'px';return;}}
+            snd.style.left=bl+'px';snd.style.top=Math.round(menu.offsetTop+(menu.offsetHeight-sz)/2)+'px';return;}}
         snd.classList.remove('inbar','beside');toBody();
         var w=snd.offsetWidth||22,st=menu&&menu.querySelector('.snav-star');
         if(on&&st){var r=menu.getBoundingClientRect(),q=st.getBoundingClientRect();
-          snd.style.left=Math.max(6,Math.round(q.left+q.width/2-w/2))+'px';snd.style.top=Math.round(r.bottom+6)+'px';}
+          snd.style.left=Math.max(6,Math.round(q.left+q.width/2-w/2))+'px';snd.style.top=(menu.offsetTop+menu.offsetHeight+6)+'px';}
         else{snd.style.left=(12+21-Math.round(w/2))+'px';snd.style.top='calc(14px + env(safe-area-inset-top,0px))';}}
       /* le menu se replie et se déplie en animation : on suit son mouvement le temps qu'il dure */
       function run(){cancelAnimationFrame(follow);var t0=performance.now();(function f(n){layout();if(n-t0<900)follow=requestAnimationFrame(f);})(t0);}
@@ -2422,7 +2422,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     function unfocus(){focused=null;card.hidden=true;mark(null);label.innerHTML=defLabel;label.hidden=false;setL(50,50,150);settle();}
     function focusW(id){
       var L=LOCS[id];if(!L)return;focused=id;frame.classList.remove('follow');mark(id);
-      document.getElementById('placeWhere').textContent=L.where;
+      document.getElementById('placeWhere').textContent=L.where;(function(e){var t=e.textContent.split(' · ');if(t.length<2)return;e.textContent='';t.forEach(function(x,i){var s=document.createElement('span');s.style.whiteSpace='nowrap';s.textContent=x;if(i)e.appendChild(document.createTextNode(' '));if(i)s.textContent='· '+x;e.appendChild(s)});var k=e.children,a=k[0],b=k[1];requestAnimationFrame(function(){if(b.isConnected&&b.getBoundingClientRect().top>a.getBoundingClientRect().top+4)b.textContent=t[1]})})(document.getElementById('placeWhere'));
       document.getElementById('placeName').textContent=L.name;
       document.getElementById('placeText').textContent=L.text;
       var sealedOk=!L.sealed||document.querySelector('#chapitres .sealed.open');
