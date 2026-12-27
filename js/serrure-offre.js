@@ -209,7 +209,7 @@
   }
   function boucle(now){ if(fini) return; try{ dessine(now); }catch(e){ fin(); return; } if(!fini) raf=requestAnimationFrame(boucle); }
 
-  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle, sur une basse grave reconstruite note à note (harmoniques de 66,5 Hz : profonde même sur un petit haut-parleur, sans grésillement) ; la même basse, seule, pendant l'attente. ---- */
+  /* ---- le son : la serrure choisie (« Grand portail »), telle quelle, sur les cloches lourdes ralenties (CC0), nettoyées et sans saturation ; la même basse, seule, pendant l'attente. ---- */
   var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=5').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
     .then(function(b){ return new Promise(function(ok,non){ var p=new OA(2,44100,44100).decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).catch(function(){ return null; }) : null;   /* téléchargé et décodé d'avance : le son part dès l'appui */
   var A=window.AudioContext||window.webkitAudioContext, AC=null, son=null, veille=null, muet=false;
