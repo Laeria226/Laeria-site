@@ -167,28 +167,24 @@
   }
   function boucle(now){ if(fini) return; try{ dessine(now); }catch(e){ fin(); return; } if(!fini) raf=requestAnimationFrame(boucle); }
 
-  /* ---- son d'un mécanisme ancien, fabriqué sur place : frottement, gorges de bronze, clac profond, puis le souffle ---- */
+  /* ---- vieille serrure : enregistrements libres (CC0) de clés, loquets, portes et gonds, assemblés dans audio/serrure-offre.mp3 ; puis la lumière et le sable, fabriqués sur place ---- */
+  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext, pret=window.fetch&&window.Promise&&OA? fetch('/audio/serrure-offre.mp3?v=1').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(function(b){ return new Promise(function(ok,non){ var p=new OA(2,44100,44100).decodeAudioData(b,ok,non); if(p&&p.catch) p.catch(non); }); }).catch(function(){ return null; }) : null;   /* téléchargé et décodé d'avance : le son part dès l'appui */
+  function serrure(a,moi){ if(!pret) return; var t0=performance.now();
+    pret.then(function(b){ if(!b||son!==moi) return; var tard=(performance.now()-t0)/1000; if(tard>CLAC) return; var s=a.createBufferSource(), g=a.createGain(); s.buffer=b; g.gain.value=1.4; s.connect(g); g.connect(moi.sortie); s.start(0,tard>.06?tard:0); }).catch(function(){}); }
   var son=null;
-  function grain(a,q,f,larg,v,d,p2){ var n=Math.ceil(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), x=b.getChannelData(0), i; for(i=0;i<n;i++) x[i]=(Math.random()*2-1)*Math.pow(1-i/n,p2||3);
-    var s=a.createBufferSource(), p=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; p.type='bandpass'; p.frequency.value=f; p.Q.value=larg; g.gain.value=v; s.connect(p); p.connect(g); g.connect(son.entree); s.start(q); }
   function note(a,q,f,f2,v,d,m,type){ var o=a.createOscillator(), g=a.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,q); o.frequency.exponentialRampToValueAtTime(f2,q+d); g.gain.setValueAtTime(.0001,q); g.gain.exponentialRampToValueAtTime(v,q+(m||.004)); g.gain.exponentialRampToValueAtTime(.0001,q+d); o.connect(g); g.connect(son.entree); o.start(q); o.stop(q+d+.03); }
   function frotte(a,q,d,v,f){                       /* pierre et métal qui glissent, irréguliers */
     var n=Math.ceil(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), x=b.getChannelData(0), i, y=0, h=0; for(i=0;i<n;i++){ if(i%900===0) h=.35+Math.random()*.65; y+=(h-y)*.004; x[i]=(Math.random()*2-1)*y*Math.sin(Math.PI*i/n); }
     var s=a.createBufferSource(), p=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; p.type='bandpass'; p.frequency.value=f; p.Q.value=1.1; g.gain.value=v; s.connect(p); p.connect(g); g.connect(son.entree); s.start(q); }
-  function gorge(a,q,f,v){ grain(a,q,f*4.6,1.6,v*.8,.045); note(a,q,f,f*.72,v*.75,.13,.003,'triangle'); note(a,q,f*2.76,f*2.7,v*.13,.5); note(a,q,f*5.4,f*5.3,v*.045,.35); }   /* choc sourd + partiels de bronze */
   function sonne(){
     try{
       var A=window.AudioContext||window.webkitAudioContext; if(!A) return; var a=new A(); if(a.resume) a.resume();
       var g=a.createGain(), e=a.createGain(), rv=a.createConvolver(), rg=a.createGain(), n=Math.ceil(a.sampleRate*2.6), b=a.createBuffer(2,n,a.sampleRate), i, c, x, y;
       for(c=0;c<2;c++){ x=b.getChannelData(c); y=0; for(i=0;i<n;i++){ var al=.45*Math.pow(1-i/n,1.5)+.05; y+=al*((Math.random()*2-1)-y); x[i]=y*Math.pow(1-i/n,3.2); } }   /* résonance de crypte */
       rv.buffer=b; rg.gain.value=.75; g.gain.value=.6; e.connect(g); e.connect(rv); rv.connect(rg); rg.connect(g); g.connect(a.destination); son={a:a,sortie:g,entree:e};
-      var t=a.currentTime+.01, F=[196,175,156,147,117];
-      frotte(a,t+.1,1.0,.5,420); frotte(a,t+ENC-.2,.95,.32,300);
-      for(i=0;i<5;i++) gorge(a,t+DEC+i*DP+.12,250-i*14,.16);                                                /* les gorges se décalent */
-      for(i=0;i<5;i++) gorge(a,t+ENC+i*EP,F[i],.42+i*.05);                                                 /* elles s'enclenchent, de plus en plus grave */
-      gorge(a,t+ENC+5*EP,104,.5);
-      var q=t+CLAC-.045; grain(a,q,1300,1.2,.6,.05); note(a,q,170,90,.3,.09,.003,'triangle');
-      q+=.045; grain(a,q,520,.7,1.3,.13); note(a,q,92,38,.95,.42); note(a,q,233,228,.2,1.3); note(a,q,349,342,.11,1.1); note(a,q,622,612,.06,.9); note(a,q,1108,1090,.025,.6);   /* le pêne tombe */
+      serrure(a,son);
+      var q=a.currentTime+.01+CLAC;
       [146.8,220,293.7,440,659.3].forEach(function(f,k){ note(a,q+.25+k*.09,f,f*1.004,[.11,.085,.06,.032,.016][k],3.3,1.3); note(a,q+.25+k*.09,f*1.006,f*1.002,[.08,.06,.045,.022,.01][k],3.3,1.5); });   /* la lumière */
       frotte(a,q+.35,2.6,.16,2600);                                                                        /* le sable */
     }catch(e){}
