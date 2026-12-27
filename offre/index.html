@@ -93,7 +93,15 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 .arbre img{position:relative;display:block;width:100%;height:100%}
 @media(prefers-reduced-motion:no-preference){.arbre i,.arbre::before{animation:lueur 4.8s ease-in-out infinite alternate}@keyframes lueur{from{opacity:.72}to{opacity:1}}}
 .fin p.q{font-style:italic;font-size:1.25rem;color:#fff0cc;margin:0 0 .2rem}
-.foot{margin:1.6rem 0 0;font-size:.85rem;color:rgba(239,228,204,.55)}
+/* accès au site : la forme des boutons Commander, en métal sombre pour rester au second plan */
+.voir{margin:1.9rem 0 0}
+.voir p{margin:0 0 .7rem;font-style:italic;font-size:1.08rem;color:rgba(239,228,204,.82)}
+.site{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:260px;max-width:100%;height:52px;margin:0 auto;text-decoration:none;white-space:nowrap;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 52' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f' x2='0' y2='1'%3E%3Cstop stop-color='%232b1c3a'/%3E%3Cstop offset='1' stop-color='%23140c21'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x2='0' y2='1'%3E%3Cstop stop-color='%23e9cf95'/%3E%3Cstop offset='.5' stop-color='%23cda262'/%3E%3Cstop offset='1' stop-color='%23a87c42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1.6 26.0 3.0 24.1 4.8 21.3 6.6 18.6 8.4 15.9 10.5 13.3 12.3 11.0 14.1 8.8 15.9 6.9 17.7 5.3 19.4 4.0 21.2 2.9 22.9 2.1 24.6 1.6 26.3 1.3 233.7 1.3 235.4 1.6 237.1 2.1 238.8 2.9 240.6 4.0 242.3 5.3 244.1 6.9 245.9 8.8 247.7 11.0 249.5 13.3 251.6 15.9 253.4 18.6 255.2 21.3 257.0 24.1 258.4 26.0 257.0 27.9 255.2 30.7 253.4 33.4 251.6 36.1 249.5 38.7 247.7 41.0 245.9 43.2 244.1 45.1 242.3 46.7 240.6 48.0 238.8 49.1 237.1 49.9 235.4 50.4 233.7 50.7 26.3 50.7 24.6 50.4 22.9 49.9 21.2 49.1 19.4 48.0 17.7 46.7 15.9 45.1 14.1 43.2 12.3 41.0 10.5 38.7 8.4 36.1 6.6 33.4 4.8 30.7 3.0 27.9z' fill='url(%23f)' stroke='url(%23o)' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M5.8 26.0 5.8 26.1 7.7 23.2 9.5 20.5 11.2 17.9 13.2 15.4 15.0 13.1 16.7 11.1 18.3 9.3 19.8 7.9 21.4 6.8 22.8 5.9 24.1 5.3 25.4 4.9 26.6 4.7 233.4 4.7 234.6 4.9 235.9 5.3 237.2 5.9 238.6 6.8 240.2 7.9 241.7 9.3 243.3 11.1 245.0 13.1 246.8 15.4 248.8 17.9 250.5 20.5 252.3 23.2 254.2 26.1 254.2 26.0 254.2 25.9 252.3 28.8 250.5 31.5 248.8 34.1 246.8 36.6 245.0 38.9 243.3 40.9 241.7 42.7 240.2 44.1 238.6 45.2 237.2 46.1 235.9 46.7 234.6 47.1 233.4 47.3 26.6 47.3 25.4 47.1 24.1 46.7 22.8 46.1 21.4 45.2 19.8 44.1 18.3 42.7 16.7 40.9 15.0 38.9 13.2 36.6 11.2 34.1 9.5 31.5 7.7 28.8 5.8 25.9z' fill='none' stroke='%23cda262' stroke-opacity='.5' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M17 21.4L20.3 26 17 30.6 13.7 26z' fill='%23d9b679' stroke='none'/%3E%3Cpath d='M17 21.4L20.3 26H13.7z' fill='%23f3dfae' stroke='none'/%3E%3Cpath d='M243 21.4L246.3 26 243 30.6 239.7 26z' fill='%23d9b679' stroke='none'/%3E%3Cpath d='M243 21.4L246.3 26H239.7z' fill='%23f3dfae' stroke='none'/%3E%3C/svg%3E") center/100% 100% no-repeat;color:#ecd6a2;font:600 .72rem/1.25 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;filter:drop-shadow(0 4px 9px rgba(0,0,0,.4));-webkit-tap-highlight-color:transparent}
+.site small{font:400 .82rem/1.25 "EB Garamond",serif;letter-spacing:0;text-transform:none;color:rgba(239,228,204,.86)}
+.site:active{transform:scale(.985)}
+.site:focus-visible{outline:2px solid #f0d6a2;outline-offset:4px}
+@media(hover:hover){.site:hover{color:#fff0cc;filter:brightness(1.18) drop-shadow(0 4px 9px rgba(0,0,0,.4))}}
+.foot{margin:1.7rem 0 0;font-size:.85rem;color:rgba(239,228,204,.55)}
 .foot a{color:var(--or2)}
 @media(max-width:310px){body{padding-left:8px;padding-right:8px}main{overflow-x:clip}}     /* pliants fermés, très étroits */
 #seuil{display:none}
@@ -174,7 +182,11 @@ var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHei
     </div>
   </div>
 
-  <p class="foot"><a href="/">Découvrir tout le site</a> · <a href="/conditions-de-vente/">Conditions de vente</a> · contact@laeria.com</p>
+  <div class="voir">
+    <p>Envie d’explorer l’univers&nbsp;?</p>
+    <a class="site" href="/">Découvrir le site<small>Extrait · personnages · carte</small></a>
+  </div>
+  <p class="foot"><a href="/conditions-de-vente/">Conditions de vente</a> · contact@laeria.com</p>
 </main>
 <script src="/js/serrure-offre.js?v=8"></script>
 <script>
