@@ -42,7 +42,7 @@ function setup(h){
   var last=null;
   function open(){last=document.activeElement;back.classList.add('on');
     if(!reduce){size();setTimeout(function(){burst();if(!raf)raf=requestAnimationFrame(frame)},cmd?120:220);if(cmd)setTimeout(burst,900)}
-    var f=back.querySelector('.mc-dl');if(f&&!matchMedia('(pointer:coarse)').matches)setTimeout(function(){f.focus({preventScroll:true})},500)}
+    var f=back.querySelector('.cv-box');if(f){f.setAttribute('tabindex','-1');f.style.outline='none'}if(f&&!matchMedia('(pointer:coarse)').matches)setTimeout(function(){f.focus({preventScroll:true})},500)}
   function close(){back.classList.remove('on');if(raf){cancelAnimationFrame(raf);raf=0}P=[];cx.clearRect(0,0,W,H);setTimeout(function(){back.hidden=true},500);if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
   back.querySelector('.cv-x').addEventListener('click',close);
   [].forEach.call(back.querySelectorAll('.mc-close'),function(b){b.addEventListener('click',close)});
