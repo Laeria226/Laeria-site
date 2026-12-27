@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <style>
 @font-face{font-family:"Laeria Titre";src:url("/fonts/LaeriaTitre-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-:root{--or:#f1d58a;--or2:#e2bd72;--tx:#efe4cc;--fd:#0b0815;--viol:#1b1030}
+:root{--or:#e3c78d;--or2:#cda567;--tx:#efe4cc;--fd:#0b0815;--viol:#1b1030}
 *{box-sizing:border-box}
 html{background:var(--fd);-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--tx);font-family:"EB Garamond",Georgia,serif;font-size:1.12rem;line-height:1.55;
@@ -25,15 +25,17 @@ body{margin:0;color:var(--tx);font-family:"EB Garamond",Georgia,serif;font-size:
  padding:max(22px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(34px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));min-height:100vh}
 main{max-width:520px;margin:0 auto;text-align:center}
 .k{font-family:Cinzel,serif;font-weight:600;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin:0}
-h1{margin:.5rem 0 .2rem;font-family:"Laeria Titre","Cinzel Decorative",serif;font-weight:400;font-size:clamp(2.6rem,12vw,3.6rem);line-height:1.02;letter-spacing:.08em;color:#f6d98a;
- text-shadow:0 0 22px rgba(255,200,110,.45),0 2px 4px rgba(10,4,12,.9)}
+h1{margin:.75rem auto .55rem;width:min(84%,340px)}
+h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 18px rgba(226,176,104,.32)) drop-shadow(0 2px 3px rgba(6,3,10,.8))}
 .sub{font-family:Cinzel,serif;font-weight:600;font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);margin:0}
-.orn{color:var(--or2);letter-spacing:.5em;margin:.9rem 0 0;font-size:.9rem}
+.vol{display:block;width:min(62%,230px);height:auto;margin:0 auto;opacity:.95}
+.tresse{height:10px;margin:1.7rem auto 0;max-width:352px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='10' fill='none' stroke='%23cda262' stroke-width='1.1'%3E%3Cpath d='M0 5C4 .5 12 .5 16 5S28 9.500 32 5'/%3E%3Cpath d='M0 5C4 9.500 12 9.500 16 5S28 .5 32 5'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M8 3.200L9.600 5 8 6.800 6.400 5zM24 3.200L25.600 5 24 6.800 22.400 5z'/%3E%3C/svg%3E") center/32px 10px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
 .hook{font-style:italic;font-size:1.3rem;line-height:1.35;color:#fff0cc;margin:.9rem auto 0;max-width:22em;text-wrap:balance}
 .cov{position:relative;margin:1.5rem auto .6rem;width:min(62%,250px)}
-.cov::before{content:"";position:absolute;inset:-14% -22%;background:radial-gradient(closest-side,rgba(255,196,110,.34),rgba(255,196,110,0));filter:blur(8px);z-index:0}
-.cov img{position:relative;z-index:1;width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.65),0 0 0 1px rgba(241,213,138,.18)}
-.px{margin:1rem 0 0;font-family:Cinzel,serif;font-weight:600;font-size:1.5rem;letter-spacing:.14em;color:#ffe2ae}
+.cov::before{content:"";position:absolute;inset:-20% -42%;background:radial-gradient(closest-side,rgba(255,226,176,.5) 0,rgba(226,168,96,.34) 45%,rgba(190,120,66,.12) 72%,rgba(190,120,66,0));z-index:0}
+.cov canvas{position:absolute;left:-42%;top:-18%;width:184%;height:136%;z-index:2;pointer-events:none}
+.cov img{position:relative;z-index:1;width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.65),0 0 0 1px rgba(227,199,141,.35),0 0 0 5px rgba(11,8,21,.55),0 0 0 6px rgba(205,162,98,.45)}
+.px{margin:1rem 0 0;font-family:Cinzel,serif;font-weight:600;font-size:1.5rem;letter-spacing:.14em;color:#ecd6a2}
 .px .pl{display:block;font-family:"EB Garamond",serif;font-weight:500;font-size:1.05rem;letter-spacing:0;color:#efe4cc;margin-top:4px}
 .px small{display:block;font-family:"EB Garamond",serif;font-weight:400;font-size:.95rem;letter-spacing:0;color:rgba(239,228,204,.75);margin-top:2px}
 .btns{display:grid;gap:10px;margin:1.1rem auto 0;max-width:290px}
@@ -44,32 +46,38 @@ h1{margin:.5rem 0 .2rem;font-family:"Laeria Titre","Cinzel Decorative",serif;fon
 .btn small b{font-weight:700}
 .btn:hover,.btn:focus-visible{filter:brightness(1.05);box-shadow:inset 0 0 0 1px rgba(143,102,38,.95),inset 0 2px 1px rgba(255,248,222,.75),inset 0 -2px 2px rgba(110,70,15,.3),0 4px 12px rgba(0,0,0,.35),0 0 20px rgba(226,186,98,.4)}
 .btn:active{transform:scale(.985)}
-.of{margin:1.3rem auto 0;border:1px solid rgba(241,213,138,.35);border-radius:12px;padding:.9rem 1rem;background:rgba(255,255,255,.035)}
-.of .t{display:block;font-family:Cinzel,serif;font-weight:600;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-bottom:.35rem}
+.k,.px small,.spec,.rass li{text-wrap:balance}
+.of{margin:1.6rem auto 0;border:27px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.500 22V68C77 68 68 77 68 88.500H22C22 77 13 68 1.500 68V22C13 22 22 13 22 1.500Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.65' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cg fill='%23e6cc93' stroke='none'%3E%3Cpath d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/g%3E%3C/svg%3E") 30 stretch;padding:0 .1rem;background:radial-gradient(closest-side,rgba(205,162,98,.09),rgba(205,162,98,0)) center/100% 100% no-repeat}
 .of b{color:#fff0cc;font-weight:500}
 .perks{list-style:none;margin:.2rem 0 0;padding:0;text-align:left}
 .perks li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:10px;align-items:baseline;padding:.5rem 0;line-height:1.4;color:#fbf3e1}
-.perks li+li{border-top:1px solid rgba(241,213,138,.18)}
+.perks li+li{border-top:1px solid rgba(222,188,126,.18)}
 .perks li:last-child{padding-bottom:.1rem}
 .perks .pk{color:var(--or2);font-size:.8rem;line-height:1}
 .of .perks b{color:#fdf7ea;font-weight:600}
-.perks em{font-style:normal;color:#e2c27a}
-.perks .pill{display:inline-block;margin-top:6px;padding:2px 9px 1px;border:1px solid rgba(241,213,138,.5);border-radius:999px;background:rgba(241,213,138,.07);font-family:Cinzel,serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--or);white-space:nowrap}
+.perks em{font-style:normal;color:#dcbc84}
+.perks .pill{display:inline-block;margin-top:6px;padding:2px 9px 1px;border:1px solid rgba(222,188,126,.5);border-radius:999px;background:rgba(222,188,126,.07);font-family:Cinzel,serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--or);white-space:nowrap}
 .perks .pill:empty{display:none}
 .rass{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.35rem;font-size:1rem;color:rgba(239,228,204,.82)}
 .rass li::before{content:"✦ ";color:var(--or2)}
-h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin:2.2rem 0 .8rem}
+h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin:.75rem 0 .9rem}
+.tete{margin-top:2.3rem}
 .res{text-align:left;margin:0 auto;font-size:1.12rem}
 .res p{margin:.7rem 0}
 .res em{color:#fff0cc}
-.mot{font-family:"Laeria Titre","Cinzel Decorative",serif;font-style:normal;color:#f6d98a;letter-spacing:.04em}
+.mot{font-family:"Laeria Titre","Cinzel Decorative",serif;font-style:normal;color:#e8cc92;letter-spacing:.04em}
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip figure{flex:0 0 62%;max-width:250px;margin:0;scroll-snap-align:center}
-.strip img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 1px rgba(241,213,138,.15)}
+.strip img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 1px rgba(222,188,126,.15)}
 .strip figcaption{font-family:Cinzel,serif;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or2);margin-top:.5rem}
 .spec{font-size:1rem;color:rgba(239,228,204,.8);margin:1.2rem 0 0}
-.fin{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(241,213,138,.2)}
+.fin{margin-top:0;padding-top:1.5rem}
+.arbre{position:relative;width:min(70%,270px);aspect-ratio:760/709;margin:0 auto 1.1rem}
+.arbre::before{content:"";position:absolute;left:10%;right:10%;top:24%;height:62%;background:radial-gradient(closest-side,rgba(248,216,160,.42),rgba(205,140,76,.14) 60%,rgba(205,140,76,0))}
+.arbre i{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff8e8 0,#f6e2b8 9%,#dcb47a 21%);clip-path:polygon(48.46% 43.43%,47.02% 44.13%,46.33% 44.63%,45.53% 45.45%,44.99% 46.22%,44.63% 47.00%,44.30% 48.20%,44.30% 50.21%,44.77% 51.88%,45.64% 53.31%,47.20% 54.75%,44.81% 67.65%,55.12% 67.69%,52.77% 54.75%,54.25% 53.43%,54.86% 52.54%,55.26% 51.65%,55.66% 49.90%,55.66% 48.74%,55.41% 47.42%,54.90% 46.18%,54.43% 45.45%,53.71% 44.67%,52.84% 44.05%,51.57% 43.51%,50.74% 43.32%,49.69% 43.24%)}
+.arbre img{position:relative;display:block;width:100%;height:100%}
+@media(prefers-reduced-motion:no-preference){.arbre i,.arbre::before{animation:lueur 4.8s ease-in-out infinite alternate}@keyframes lueur{from{opacity:.72}to{opacity:1}}}
 .fin p.q{font-style:italic;font-size:1.25rem;color:#fff0cc;margin:0 0 .2rem}
 .foot{margin:1.6rem 0 0;font-size:.85rem;color:rgba(239,228,204,.55)}
 .foot a{color:var(--or2)}
@@ -94,15 +102,14 @@ html.seuil,html.seuil body{overflow:hidden}
 </div>
 <main>
   <p class="k">Un roman de Charles Vanni</p>
-  <h1>Laëria</h1>
+  <h1><img src="/img/offre-laeria.webp?v=1" width="900" height="268" alt="Laëria"></h1>
   <p class="sub">Le Nouveau Monde</p>
-  <p class="orn" aria-hidden="true">✦</p>
-  <p class="k" style="margin-top:.9rem">Fantasy initiatique, magique et onirique</p>
+  <p class="k" style="margin-top:1.1rem">Fantasy initiatique, magique et onirique</p>
   <p class="hook">Et si le monde que l’on croit connaître n’était que l’écho d’un autre&nbsp;?</p>
 
-  <div class="cov"><img src="/img/cover-s.webp?v=1" width="260" height="390" alt="Couverture de Laëria, Le Nouveau Monde" fetchpriority="high"></div>
+  <div class="cov"><img src="/img/cover-s.webp?v=1" width="260" height="390" alt="Couverture de Laëria, Le Nouveau Monde" fetchpriority="high"><canvas id="sable" aria-hidden="true"></canvas></div>
 
-  <p class="px">19,90&nbsp;€<small>226 pages · 15 illustrations en couleur · grand format 16 × 24 cm</small></p>
+  <p class="px">19,90&nbsp;€<small>226 pages · 15 illustrations en couleur · grand format 16&nbsp;×&nbsp;24&nbsp;cm</small></p>
 
   <div class="btns" id="cmd">
     <a class="btn" id="b-fr" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
@@ -110,12 +117,11 @@ html.seuil,html.seuil body{overflow:hidden}
   </div>
 
   <div class="of" id="of" hidden>
-    <span class="t">Offre de lancement</span>
     <ul class="perks">
       <li><span class="pk" aria-hidden="true">✦</span><span><b>Dédicace personnalisée</b> <em>offerte</em></span></li>
       <li><span class="pk" aria-hidden="true">✦</span><span><b>Marque-page</b> <em>offert aux 10 premiers</em><br><span class="pill" id="of-m"></span></span></li>
     </ul>
-    <div id="of-s" style="margin-top:.55rem;padding-top:.5rem;border-top:1px solid rgba(241,213,138,.18);font-size:.95rem;color:rgba(239,228,204,.75)" hidden></div>
+    <div id="of-s" style="margin-top:.55rem;padding-top:.5rem;border-top:1px solid rgba(222,188,126,.18);font-size:.95rem;color:rgba(239,228,204,.75)" hidden></div>
   </div>
 
   <ul class="rass">
@@ -124,14 +130,14 @@ html.seuil,html.seuil body{overflow:hidden}
     <li>Un exemplaire emballé avec soin, comme un cadeau</li>
   </ul>
 
-  <h2>L’histoire</h2>
+  <div class="tete"><img class="vol" src="/img/offre-volutes.webp?v=1" width="780" height="155" alt="" loading="lazy"><h2>L’histoire</h2></div>
   <div class="res">
     <p>Un matin, plus rien ne répond. Plus de réseau, plus de repères, seulement un silence si vaste qu’il donne le vertige. Dans ce monde qui vacille, un homme découvre que quelque chose d’ancien s’éveille sous la surface&nbsp;: <span class="mot">Laëria</span>, une force que l’on ne voit pas, mais que l’on ressent jusque dans le souffle.</p>
     <p>Guidé par des rencontres qui n’ont rien du hasard, il franchit le Voile et parcourt des terres que personne n’a cartographiées…</p>
     <p><em>Un récit initiatique, mystique et envoûtant.</em></p>
   </div>
 
-  <h2>Dans le livre</h2>
+  <div class="tete"><img class="vol" src="/img/offre-volutes.webp?v=1" width="780" height="155" alt="" loading="lazy"><h2>Dans le livre</h2></div>
   <div class="strip" role="list">
     <figure role="listitem"><img loading="lazy" src="/img/cite.webp" width="1000" height="1589" alt="Illustration : la Cité des Échos"><figcaption>La Cité des Échos</figcaption></figure>
     <figure role="listitem"><img loading="lazy" src="/img/basalte.webp" width="1000" height="1589" alt="Illustration : la Plaine de Basalte"><figcaption>La Plaine de Basalte</figcaption></figure>
@@ -140,7 +146,9 @@ html.seuil,html.seuil body{overflow:hidden}
   </div>
   <p class="spec">Un prologue, sept chapitres, une carte en double page et un lexique.</p>
 
+  <div class="tresse" aria-hidden="true"></div>
   <div class="fin">
+    <div class="arbre" aria-hidden="true"><i></i><img src="/img/offre-arbre.webp?v=1" width="760" height="709" alt="" loading="lazy"></div>
     <p class="q">Prêt à franchir le Voile&nbsp;?</p>
     <div class="btns">
       <a class="btn" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
@@ -152,6 +160,19 @@ html.seuil,html.seuil body{overflow:hidden}
 </main>
 <script src="/js/serrure-offre.js?v=1"></script>
 <script>
+/* quelques grains de sable dans la lumière, autour de la couverture ; à l'arrêt hors écran */
+(function(){
+  var c=document.getElementById('sable'); if(!c||!c.getContext||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var x=c.getContext('2d'),D=Math.min(devicePixelRatio||1,2),W,H,g=[],vu=false,raf=0,av=0,T=['#fff3da','#ecd6a2','#d2a968'];
+  function taille(){W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;}
+  function ne(a){return {x:Math.random()*W,y:Math.random()*H,v:4+Math.random()*9,p:Math.random()*6.3,d:.9+Math.random()*1.5,m:5+Math.random()*6,l:a?Math.random()*8:0,c:T[Math.random()*3|0]};}
+  function tour(n){raf=0;if(!vu)return;var dt=Math.min(.05,(n-av)/1000);av=n;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+    for(var i=0;i<g.length;i++){var q=g[i];q.l+=dt;if(q.l>q.m||q.y<0){g[i]=ne();continue;}q.y-=q.v*dt;q.x+=Math.sin(n/1900+q.p)*5*dt;
+      var u=(q.x/W-.5)*2,w=(q.y/H-.5)*2,o=Math.sin(Math.PI*q.l/q.m)*Math.max(0,1-u*u*.9-w*w*.6)*1.15;if(Math.abs(u)<.5&&Math.abs(w)<.7)o*=.45;x.globalAlpha=Math.min(1,o);x.fillStyle=q.c;x.fillRect(q.x,q.y,q.d,q.d);}
+    raf=requestAnimationFrame(tour);}
+  taille();for(var i=0;i<90;i++)g.push(ne(1));addEventListener('resize',taille);
+  new IntersectionObserver(function(e){vu=e[e.length-1].isIntersecting;if(vu&&!raf){av=performance.now();raf=requestAnimationFrame(tour);}}).observe(c);
+})();
 (function(){
   try{
     fetch('/stock.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
