@@ -1,6 +1,6 @@
 /* ===== Habillage gravé (d'après les dessins de l'auteur) : titre, volutes, tresse, cadre, arbre. Chargé en dernier. ===== */
 @font-face{font-family:"Laeria Grave";src:url("/fonts/LaeriaGrave.woff2") format("woff2");font-weight:400;font-display:block}
-html:root{--gold:#dcb878;--ag1:#f3e0b6;--ag2:#dcb878;--ag3:#bd8d55}
+html:root{--plaque:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E");--gold:#dcb878;--ag1:#f3e0b6;--ag2:#dcb878;--ag3:#bd8d55}
 
 /* --- « Laëria » gravé : silhouette sombre + traits d'or, le reflet continue de passer --- */
 html body .itit .l.l.l.l.l,html body h1.htit .l.l.l.l.l,html body h2.laeria-mot .l.l.l.l.l,html body .lt-mot .l.l.l.l.l,html body .syl b .l.l.l.l.l{
@@ -107,9 +107,9 @@ html body .ciel .soleil,html body .ciel .vallee{opacity:.2;filter:none}
 /* --- plaques gravees a la place des voiles flous --- */
 html body .panel .body::before,html body .book-body.book-body.book-body::before,html body .cast.cast.cast::before,html body .page.page.page::before,html body main .grid.grid.grid::before,html body .hbook::before,html body .specs::before{
   content:"";position:absolute;inset:-34px!important;z-index:-1;pointer-events:none;box-sizing:border-box;background:none!important;-webkit-mask:none!important;mask:none!important;
-  border:27px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch;opacity:1;filter:none}
+  border:27px solid transparent;border-image:var(--plaque) 30 fill stretch;opacity:1;filter:none}
 html body .panel .body,html body .book-body,html body .cast,html body .page{padding:0!important}
-html body .cta.cta,html body .offre.offre{background:none!important;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch!important}
+html body .cta.cta,html body .offre.offre{background:none!important;border-image:var(--plaque) 30 fill stretch!important}
 html body .cta::before,html body .offre::before{display:none!important}
 html body .cn-in::before,html body .cast-head::before{opacity:.55}
 @media(max-width:860px){
@@ -146,7 +146,7 @@ html body .panel .epi{border-color:rgba(205,162,98,.5)!important}
 
 /* --- carte : grand cadre ouvrage --- */
 html body .mapbox{position:relative}
-html body .mapbox::before{content:"";position:absolute;inset:-30px;z-index:-1;pointer-events:none;border:27px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch}
+html body .mapbox::before{content:"";position:absolute;inset:-30px;z-index:-1;pointer-events:none;border:27px solid transparent;border-image:var(--plaque) 30 fill stretch}
 @media(max-width:860px){html body .mapbox::before{inset:-14px -6px;border-width:16px}}
 
 /* --- petits boutons, menus deroulants, barres : meme metal sombre, filet double --- */
@@ -172,7 +172,7 @@ html body footer::before{opacity:.7}
 @media(max-width:860px){html body main>section>.wrap>.specs::before{inset:-20px -10px!important;border-width:20px}html body main>section>.wrap>.specs{padding-inline:12px}html body main .grid{padding-inline:12px}html body .split img{max-width:250px}}
 
 html body main .grid+p{margin-top:56px!important;text-align:center}
-html body img.map{-webkit-mask:none!important;mask:none!important;outline:0!important;box-shadow:none!important;box-sizing:border-box;border:27px solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch!important;border-radius:0}
+html body img.map{-webkit-mask:none!important;mask:none!important;outline:0!important;box-shadow:none!important;box-sizing:border-box;border:27px solid transparent!important;border-image:var(--plaque) 30 fill stretch!important;border-radius:0}
 html body main details:not(.lg){border:1px solid rgba(205,162,98,.75)!important;border-image:none!important;background:rgba(19,11,32,.86)!important;box-shadow:inset 0 0 0 3px rgba(19,11,32,1),inset 0 0 0 4px rgba(205,162,98,.35)!important;padding:1rem 1.3rem!important;margin-bottom:12px}
 @media(max-width:860px){html body img.map{border-width:18px!important;margin-inline:-8px;width:calc(100% + 16px);max-width:none}html body main .split .page{margin-top:34px}}
 
@@ -191,7 +191,7 @@ html body .ciel .w{opacity:.13!important}
 html body .ciel .orn,html body .ciel .arch,html body .ciel .archm{filter:sepia(.35) saturate(.75) brightness(.82)}
 html body .vault.vault-open::before,html body .vault::before{background:linear-gradient(180deg,#120a1e 0,rgba(18,10,30,.6) 130px,rgba(18,10,30,0) 420px),linear-gradient(180deg,rgba(12,9,20,.55),rgba(12,9,20,.82)),var(--sol,none) center/cover no-repeat!important}
 /* --- conditions de vente --- */
-html body main.doc{background:none!important;box-shadow:none!important;border:27px solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23cda262'%3E%3Cpath fill='%23130b20' fill-opacity='.86' stroke-width='1.3' d='M22 1.5H68C68 13 77 22 88.5 22V68C77 68 68 77 68 88.5H22C22 77 13 68 1.5 68V22C13 22 22 13 22 1.5Z'/%3E%3Cpath stroke-width='.7' stroke-opacity='.6' d='M26 6H64C66 16 74 24 84 26V64C74 66 66 74 64 84H26C24 74 16 66 6 64V26C16 24 24 16 26 6Z'/%3E%3Cpath fill='%23e6cc93' stroke='none' d='M10 5l3 5-3 5-3-5zM80 5l3 5-3 5-3-5zM10 75l3 5-3 5-3-5zM80 75l3 5-3 5-3-5z'/%3E%3C/svg%3E") 30 fill stretch!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body main.doc{background:none!important;box-shadow:none!important;border:27px solid transparent!important;border-image:var(--plaque) 30 fill stretch!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media(max-width:860px){html body main.doc{border-width:20px!important;padding:14px 8px 26px!important}}
 html body main.doc::before{display:none!important}
 
@@ -201,3 +201,126 @@ html body .iworld::before{background:
  radial-gradient(max(95vw,560px) 70vh at 50% 60%,rgba(96,48,132,.46),transparent 74%),
  linear-gradient(180deg,#1a0f2a 0,#28163d 45%,#321b4b 100%)!important}
 html body .book{background:linear-gradient(180deg,rgba(18,10,30,0) calc(100% - 300px),#120a1e)!important}
+
+/* =====================================================================
+   FINITIONS : alignements, rythme, couleurs, profondeur
+   ===================================================================== */
+/* --- volutes : une seule taille, un seul rythme, jamais en double --- */
+html body h2:has(+ .ornament)::after{display:none!important}
+html body main section h2::after,html body section h2::after{width:200px!important;margin:.75rem calc(50% - 100px) 0!important}
+html body main .ornament.ornament{width:200px!important;height:40px;margin:0 auto!important;background-size:contain!important;background-position:center!important}
+html body .atlas-head,html body .chapters-head .wrap{gap:.9rem!important}
+html body .page .ornament.ornament{margin:1.1rem auto 1.4rem!important}
+html body .lead{text-wrap:balance}
+
+/* --- arbres : prune et vieux rose, plus de gris --- */
+html body .ciel .orn,html body .ciel .arch,html body .ciel .archm{filter:saturate(.95) brightness(.84) hue-rotate(6deg)}
+
+/* --- plaques : lumiere d'ambre en haut, ombre portee --- */
+html body .panel .body.body::before,html body .book-body.book-body::before,html body .cast.cast::before,html body .page.page::before,html body main .grid.grid::before{box-shadow:0 34px 60px -30px rgba(4,1,10,.85)}
+html body .panel .body::after,html body .book-body::after,html body .cast::after,html body .page::after{content:"";position:absolute;inset:-28px;z-index:-1;pointer-events:none;background:radial-gradient(72% 240px at 50% 0,rgba(214,156,92,.17),transparent 72%),radial-gradient(70% 260px at 50% 100%,rgba(112,62,160,.16),transparent 72%)}
+@media(max-width:860px){html body .panel .body::after,html body .book-body::after,html body .cast::after,html body .page::after{inset:-18px -6px}}
+
+/* --- chapitres : colonnes egales, en-tete centre et chiffre grave entre deux filets --- */
+@media(min-width:861px){
+  html body .panel .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(56px,7vw,110px)!important;max-width:1120px}
+  html body .panel .plate{max-width:404px!important}
+}
+html body .panel .body{justify-items:center!important}
+html body .panel .body>*{max-width:33rem}
+html body .panel .body>p:not(.place-tag):not(.epi){width:100%;text-align:left}
+html body .panel .place-tag,html body .panel h3{text-align:center;text-wrap:balance}
+html body .panel .epi{width:100%;text-align:center;text-wrap:balance;padding-top:1.1rem!important;margin-top:.2rem}
+html body .roman.roman{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;font-family:var(--f-label)!important;font-weight:500;font-size:clamp(2.7rem,4.4vw,3.4rem)!important;line-height:1.1!important;letter-spacing:.06em;color:var(--ag2)!important;-webkit-text-fill-color:var(--ag2);-webkit-text-stroke:0!important;text-shadow:0 1px 0 rgba(255,240,205,.35),0 -1px 1px rgba(40,18,4,.9);filter:drop-shadow(0 0 14px rgba(226,176,104,.38))!important}
+html body .roman.roman::before,html body .roman.roman::after{content:"";flex:none;width:clamp(44px,16%,84px);height:9px;background:linear-gradient(90deg,transparent,var(--ag3)) center/100% 1px no-repeat,conic-gradient(from 45deg,var(--ag2) 0 0) 100% 50%/0 0 no-repeat}
+html body .roman.roman::after{transform:scaleX(-1)}
+
+/* --- carte : la legende respire sous le cadre --- */
+html body .mapbox{margin-bottom:58px!important}
+@media(max-width:860px){html body .mapbox{margin-bottom:30px!important}}
+html body .mlabel{text-wrap:balance}
+
+/* --- fiche technique : lignes alignees, intitule a gauche, valeur a droite --- */
+html body .specs.specs{grid-template-columns:minmax(0,1fr)!important}
+html body .specs.specs div{display:grid;grid-template-columns:clamp(104px,30%,170px) minmax(0,1fr);gap:16px;align-items:baseline;padding:.78rem 0!important}
+html body .specs.specs div:last-child{border-bottom:0!important}
+html body .specs.specs dd{margin:0!important}
+html body .specs.specs dt{letter-spacing:.18em}
+html body main>section>.wrap>.specs.specs{max-width:680px;margin-inline:auto}
+
+/* --- livre : couverture qui accompagne la lecture, offre au centre --- */
+@media(min-width:861px){html body .book .wrap{align-items:start!important}html body .book-cover{position:sticky;top:110px}}
+html body .book-body .order{display:grid;justify-items:center}
+html body .book-body .offre{margin-inline:auto!important}
+
+/* --- fiches : intitules sur une meme ligne de base, pas de filet sous la derniere rangee --- */
+@media(min-width:861px){
+  html body .card.card{display:flex;flex-direction:column}
+  html body .card.card .role,html body .card.card .tag{min-height:2.9em;display:flex;align-items:flex-end;line-height:1.45;letter-spacing:.18em}
+  html body .card.card.tease .role{min-height:0;justify-content:center}
+}
+@media(min-width:1000px){html body main .grid>.card:nth-child(3n+1):nth-last-child(-n+3)::after,html body main .grid>.card:nth-child(3n+1):nth-last-child(-n+3)~.card::after{display:none!important}}
+
+/* --- chapitres de la page Le livre : meme plaque --- */
+html body .chaps{position:relative;isolation:isolate;margin-top:54px}
+html body .chaps::before{content:"";position:absolute;inset:-34px;z-index:-1;pointer-events:none;border:27px solid transparent;border-image:var(--plaque) 30 fill stretch;box-shadow:0 34px 60px -30px rgba(4,1,10,.85)}
+html body .chaps .chap{text-align:center;justify-items:center;padding-block:1.5rem!important}
+html body .chaps .chap:first-child{padding-top:.6rem!important}html body .chaps .chap:last-child{border:0!important;padding-bottom:.6rem!important}
+html body .chaps .chap p{max-width:40em}
+@media(max-width:860px){html body .chaps{padding-inline:12px;margin-top:44px}html body .chaps::before{inset:-20px -10px;border-width:20px}}
+
+/* --- secrets : colonne centree --- */
+html body #secrets .gate{justify-items:center;text-align:center;margin-inline:auto}
+
+/* --- accueil : le titre respire --- */
+html body .hero-in .eyebrow{margin-bottom:.55rem}
+
+/* --- derniers jaunes et saumons ramenes a l'or antique et au cuivre --- */
+html body .cn-note b,html body main p a,html body main li a,html body .doc a,html body .doc .back,html body .of-stock,html body .hb-kind,html body .pill,html body .perks .pk,html body .perks em,html body .floatbuy,html body #cmd-back .cv-x,html body #merci-back .cv-x{color:var(--ag2)!important}
+html body .hook,html body .hero-in .sub,html body .hero-in .eyebrow,html body .perks b{color:var(--ag1)!important}
+html body .snav a.sec,html body a.sec,html body #secrets .gate .eyebrow{color:#dba074!important}
+html body .cv-eb,html body .cmd-offre .t{color:#cfb6ea!important}
+html body .doc h1{background-image:linear-gradient(180deg,var(--ag1),var(--ag2) 55%,var(--ag3))!important}
+html body .doc h2{color:var(--ag2)!important}
+/* phare de Lemura : plus de bord net sur le fond sombre */
+html body .fx-lemura .l1{-webkit-mask-image:linear-gradient(180deg,transparent,#000 50%,transparent);mask-image:linear-gradient(180deg,transparent,#000 50%,transparent)}
+html body .lieu{display:inline-block;max-width:100%}
+html body .seal-msg,html body footer p,html body .cn-note{text-wrap:balance}
+html body main p,html body main li{text-wrap:pretty}
+html body .lead,html body .mlabel,html body .epi.epi,html body .cn-note.cn-note{text-wrap:balance}
+/* --- page 404, remerciement et conditions : memes lettres, meme cadre, memes volutes que le reste --- */
+html body .box>h1.box-t,html body .box>h1,html body main.doc>h1,html body .doc h1{font-family:Cinzel,Georgia,serif!important;font-weight:600!important;font-size:clamp(1.35rem,4.6vw,2rem)!important;letter-spacing:.08em!important;text-transform:uppercase;line-height:1.25!important;-webkit-text-stroke:0!important;text-shadow:none!important;text-wrap:balance}
+html body .box>h1{background-image:linear-gradient(180deg,var(--ag1),var(--ag2) 55%,var(--ag3))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body .box .trait.trait,html body .doc .trait.trait{display:block!important;width:200px!important;max-width:none!important;height:40px;margin:.7rem auto 1rem!important;background:url(/img/offre-volutes.webp?v=1) center/contain no-repeat}
+html body .box .trait>*,html body .doc .trait>*{display:none!important}
+html body .box.box{background:none!important;box-shadow:none!important;border:27px solid transparent!important;border-image:var(--plaque) 30 fill stretch!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:20px 26px 16px!important;max-width:640px}
+html body .box img{transform:none!important;border:0!important;border-radius:2px!important;outline:1px solid rgba(205,162,98,.8);outline-offset:6px;box-shadow:0 0 0 3px rgba(205,162,98,.5),0 18px 40px rgba(0,0,0,.55)!important;margin-top:8px!important}
+html body .box .eb,html body .doc .eb{font-size:.68rem!important;letter-spacing:.3em!important}
+html body .box p,html body .box .status{text-wrap:pretty}
+html body .box .status{border-radius:3px!important;border:1px solid rgba(205,162,98,.45)!important;box-shadow:inset 0 0 0 3px rgba(12,7,20,.9),inset 0 0 0 4px rgba(205,162,98,.22)!important;background:rgba(10,6,18,.6)!important}
+html body .box p a,html body .box .back,html body .box .status b{color:var(--ag2)!important}
+/* bouton de la page 404 : le meme or que les boutons Commander */
+html body .box .dl{background:linear-gradient(180deg,#f6e8bf 0%,#e8cb88 22%,#d4aa5a 48%,#c09441 52%,#d3a959 76%,#ecd394 100%)!important;color:#3a2005!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;gap:.5em;width:290px;max-width:100%;height:56px;padding:0 18px!important;font-weight:600;font-size:.76rem;letter-spacing:.16em;border:0!important;text-shadow:0 1px 0 rgba(255,244,210,.8),0 -1px 0 rgba(70,40,8,.2)!important;box-shadow:inset 0 0 0 1px rgba(143,102,38,.95),inset 0 2px 1px rgba(255,248,222,.75),inset 0 -2px 2px rgba(110,70,15,.3),0 4px 12px rgba(0,0,0,.35),0 0 14px rgba(214,169,87,.2)!important}
+@media(max-width:600px){html body .box.box{border-width:20px!important;padding:14px 8px 10px!important}}
+/* noms du lexique en or, comme les personnages et les lieux */
+html body main dt{background-image:linear-gradient(180deg,#f0dcb0,#d8b273 60%,#c79b60);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+/* extrait : l'illustration respire a cote du texte */
+@media(min-width:861px){html body main .split{gap:84px!important;grid-template-columns:minmax(0,250px) minmax(0,1fr)!important}html body main .split figure{position:sticky;top:110px}}
+/* mot-marque du menu : lueur plus fine, moins jaune */
+html body .nav .brand,html body .nav .brand.sweep{filter:drop-shadow(0 0 5px rgba(222,170,96,.28))!important}
+html body .nav .brand .l.l.l.l.l{text-shadow:none!important}
+/* fenetres : titres dans les memes lettres, contenu centre, fond de la meme nuit */
+html body #merci-back .cv-box .cv-h.cv-h,html body #cmd-back .cv-box .cv-h.cv-h{background-image:linear-gradient(180deg,var(--ag1),var(--ag2) 55%,var(--ag3))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-family:Cinzel,Georgia,serif!important;font-weight:600!important;font-size:clamp(1.3rem,4.6vw,1.75rem)!important;letter-spacing:.08em!important;text-transform:uppercase;line-height:1.25!important;-webkit-text-stroke:0!important;text-shadow:none!important;text-wrap:balance}
+html body #cmd-back .cv-box .cv-h.cv-h{font-size:clamp(1.02rem,4.5vw,1.4rem)!important}
+html body #merci-back .cv-box,html body #cmd-back .cv-box{background:radial-gradient(ellipse 75% 45% at 50% 0%,rgba(150,96,60,.2),transparent 72%),linear-gradient(180deg,#1f1232,#130b20 70%,#100919)!important;border-radius:4px!important}
+html body #merci-back .cv-body{text-align:center}
+html body #merci-back .cv-body .arbre{margin-inline:auto!important}
+html body #merci-back .cv-st{text-align:center!important}
+html body #merci-back .mc-act{justify-content:center}
+html body #merci-back .cv-box>img,html body #merci-back .cv-box>div>img,html body #cmd-back .cv-box>img{border-radius:2px!important}
+html body #merci-back .mc-dl.mc-dl{background:linear-gradient(180deg,#f6e8bf 0%,#e8cb88 22%,#d4aa5a 48%,#c09441 52%,#d3a959 76%,#ecd394 100%)!important;color:#3a2005!important;width:290px;max-width:100%;height:56px;box-sizing:border-box;padding:0 18px!important;margin-inline:auto;text-shadow:0 1px 0 rgba(255,244,210,.8),0 -1px 0 rgba(70,40,8,.2)!important;box-shadow:inset 0 0 0 1px rgba(143,102,38,.95),inset 0 2px 1px rgba(255,248,222,.75),inset 0 -2px 2px rgba(110,70,15,.3),0 4px 12px rgba(0,0,0,.35),0 0 14px rgba(214,169,87,.2)!important}
+/* prix : memes lettres et meme or que les titres, partout */
+html body .hb-price b,html body .of-price b,html body .cmd-prix{font-family:Cinzel,Georgia,serif!important;font-weight:600!important;letter-spacing:.04em!important;text-shadow:none!important;-webkit-text-stroke:0!important;background:linear-gradient(180deg,var(--ag1),var(--ag2) 55%,var(--ag3))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body .hb-price b,html body .of-price b{font-size:1.55rem!important;line-height:1.1!important}
+/* chapitre et lieu : sur deux lignes, le point de separation disparait */
+html body .place-tag.deux .pt{display:none}html body .place-tag.deux .lieu{display:block}

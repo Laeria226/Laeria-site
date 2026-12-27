@@ -10,3 +10,14 @@
   function suit(){if(!ro)return;document.querySelectorAll('.cv-box').forEach(function(b){if(vu.indexOf(b)<0){vu.push(b);ro.observe(b);var t=b.querySelector('.cv-body');if(t)ro.observe(t)}})}
   pose();suit();addEventListener('load',function(){pose();suit()});addEventListener('hashchange',function(){setTimeout(function(){pose();suit()},0)});
 })();
+/* chapitre et lieu : si le lieu passe a la ligne, on retire le point de separation */
+(function(){
+  var T=[].slice.call(document.querySelectorAll('.place-tag')),w=0,r=0;if(!T.length)return;
+  function regle(){r=0;if(innerWidth===w)return;w=innerWidth;
+    T.forEach(function(e){e.classList.remove('deux')});
+    var L=T.map(function(e){var l=e.querySelector('.lieu');return !!l&&l.getBoundingClientRect().top>e.getBoundingClientRect().top+8});
+    T.forEach(function(e,i){e.classList.toggle('deux',L[i])})}
+  function plus(){if(!r)r=requestAnimationFrame(regle)}
+  addEventListener('resize',plus);plus();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){w=0;plus()});
+})();
