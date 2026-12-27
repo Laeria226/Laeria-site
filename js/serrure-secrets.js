@@ -7,7 +7,7 @@
   var PIE=[[0,0,720,893,0.0,0.0],[722,0,705,879,0.0083,0.0083],[0,895,268,605,0.1222,0.1972],[270,895,263,602,0.4889,0.1972],[535,895,304,499,0.2764,0.2917],[0,1502,282,478,0.2917,0.3056],[284,1502,258,454,0.3083,0.3208],[544,1502,210,370,0.3389,0.3778],[756,1502,159,318,0.3792,0.4097]], C3=[[0.269,0.199],[0.244,0.232],[0.218,0.269],[0.172,0.301],[0.136,0.368],[0.154,0.458],[0.159,0.479],[0.174,0.498],[0.194,0.573],[0.201,0.658],[0.187,0.7],[0.164,0.742],[0.133,0.802],[0.126,0.839],[0.14,0.907],[0.169,0.946],[0.242,1.019],[0.312,1.028],[0.365,1.024],[0.424,1.02],[0.446,1.024],[0.489,1.02],[0.527,1.03],[0.611,1.026],[0.671,1.03],[0.754,1.003],[0.772,0.984],[0.851,0.868],[0.848,0.816],[0.826,0.765],[0.794,0.696],[0.789,0.68],[0.795,0.612],[0.804,0.595],[0.789,0.57],[0.801,0.548],[0.8,0.513],[0.8,0.496],[0.81,0.475],[0.829,0.465],[0.839,0.422],[0.838,0.373],[0.82,0.325],[0.77,0.272],[0.753,0.255],[0.721,0.218],[0.699,0.204],[0.658,0.233],[0.643,0.251],[0.606,0.26],[0.574,0.251],[0.566,0.243],[0.544,0.232],[0.534,0.251],[0.49,0.25],[0.465,0.253],[0.431,0.256],[0.371,0.26],[0.333,0.236],[0.311,0.224]], TROU=[[0.4727,0.4255],[0.4618,0.4286],[0.4478,0.4347],[0.4347,0.4434],[0.4233,0.4537],[0.4152,0.4637],[0.4079,0.4763],[0.4037,0.4866],[0.4004,0.5011],[0.3998,0.5276],[0.4026,0.5421],[0.4071,0.555],[0.4185,0.5753],[0.4403,0.5993],[0.4442,0.6057],[0.447,0.6144],[0.4461,0.6264],[0.4127,0.7857],[0.4093,0.8066],[0.4093,0.8156],[0.4129,0.8211],[0.4177,0.8234],[0.4464,0.8262],[0.5181,0.8265],[0.5684,0.8228],[0.5739,0.8195],[0.5748,0.8111],[0.5494,0.6655],[0.5427,0.6164],[0.5435,0.6066],[0.546,0.5971],[0.5667,0.5684],[0.5765,0.546],[0.5804,0.5206],[0.5773,0.493],[0.572,0.4774],[0.5633,0.4623],[0.5497,0.447],[0.5382,0.4383],[0.5229,0.4302],[0.5059,0.4252],[0.4883,0.4238]];
   var CX=.49, CY=.62, FX=.4899, FY=.545, RAP=1117/900;            /* centre de la serrure, centre du trou (largeur de la serrure = 1) */
   /* temps forts, en secondes (cales sur le son) */
-  var DEC=.55, DP=.1, CR1=1.25, CR2=1.65, CLAC=2.15, OUV=CLAC+.42, FIN=OUV+3.6;
+  var DEC=.55, DP=.1, CR1=1.25, CR2=1.65, CLAC=2.15, OUV=CLAC+.42, FIN=OUV+4.4;
   var GORGE=[[-.030,1.6],[.027,-1.3],[-.026,1.9],[.024,-1.5],[-.021,1.2]], ENC=[CR1,CR1+.035,CR2,CR2+.035,CR2+.07];
 
   /* ---- images et son, prepares quand la serrure approche de l'ecran ---- */
@@ -82,13 +82,19 @@
 
     function dansTrou(){ var a=Math.random()*6.283, r=Math.sqrt(Math.random()); return Math.random()<.6?[FX+Math.cos(a)*r*.088,.514+Math.sin(a)*r*.088]:[FX+(Math.random()-.5)*.14,.6+Math.random()*.21]; }
     function seme(m,force){ var q=dansTrou(), a=Math.atan2(q[1]-FY,q[0]-FX)+(Math.random()-.5)*1.2, v=(12+Math.random()*70)*force;
-      grains.push({x:m.fx+(q[0]-FX)*m.k,y:m.fy+(q[1]-FY)*m.k,u:Math.cos(a)*v,v:Math.sin(a)*v-6,z:.25+Math.random()*.9,c:ton(),d:.6+Math.random()*Math.random()*1.9,a:0,l:0,m:.9+Math.random()*1.7,p:Math.random()*6.3}); }
+      grains.push({x:m.fx+(q[0]-FX)*m.k,y:m.fy+(q[1]-FY)*m.k,u:Math.cos(a)*v,v:Math.sin(a)*v-6,z:.25+Math.random()*.9,c:ton(),d:.6+Math.random()*Math.random()*1.9,a:0,l:0,m:1.2+Math.random()*2.2,p:Math.random()*6.3}); }
     function libere(t){ for(var i=0;i<points.length;i++){ var p=points[i]; if(p[3]===undefined) p[3]=OUV+.1+Math.random()*1.15; if(p[3]===-1||t<p[3]) continue; p[3]=-1;
-      var m=cadre(t), a=Math.atan2(p[2]-FY,p[1]-FX)+.9, v=8+Math.random()*46; grains.push({x:m.fx+(p[1]-FX)*m.k,y:m.fy+(p[2]-FY)*m.k,u:Math.cos(a)*v,v:Math.sin(a)*v,z:.12+Math.random()*.6,c:ton(),d:.8+Math.random()*1.2,a:.9,l:0,m:1.1+Math.random()*1.6,p:Math.random()*6.3}); } }
-    function poudre(t,dt,z0,m){ var r=z0?Math.log(m.z/z0):0, b=[[],[],[],[],[]], i, j, g, n=0; if(t<1.2) r=0;
-      for(i=0;i<grains.length;i++){ g=grains[i]; g.l+=dt; if(g.l>g.m||g.x<-40||g.y<-40||g.x>W+40||g.y>H+40) continue; var e=1+r*g.z, w=Math.sin(g.y*.011+t*.9+g.p*.35)+Math.cos(g.x*.009-t*.7), f=Math.exp(-dt*.9);
-        g.u=g.u*f+Math.cos(w*1.9)*26*dt; g.v=g.v*f+(Math.sin(w*1.9)*26-5)*dt; g.x=m.fx+(g.x-m.fx)*e+g.u*dt; g.y=m.fy+(g.y-m.fy)*e+g.v*dt; grains[n++]=g; b[g.c].push(g); }
-      grains.length=n; ctx.setTransform(D,0,0,D,0,0); ctx.globalCompositeOperation='lighter'; for(i=0;i<5;i++){ ctx.fillStyle=TONS[i]; for(j=0;j<b[i].length;j++){ g=b[i][j]; var q=g.l/g.m, o=Math.min(1,g.l*5+g.a)*(1-q*q)*(.72+.28*Math.sin(t*5+g.p)); if(o<=.02) continue; ctx.globalAlpha=o; ctx.fillRect(g.x-g.d/2,g.y-g.d/2,g.d,g.d); } } ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
+      var m=cadre(t), a=Math.atan2(p[2]-FY,p[1]-FX)+.9, v=8+Math.random()*46; grains.push({x:m.fx+(p[1]-FX)*m.k,y:m.fy+(p[2]-FY)*m.k,u:Math.cos(a)*v,v:Math.sin(a)*v,z:.12+Math.random()*.6,c:ton(),d:.8+Math.random()*1.2,a:.9,l:0,m:1.4+Math.random()*2.1,p:Math.random()*6.3}); } }
+    var elan=0, SEAU=[]; for(i=0;i<30;i++) SEAU.push([]);
+    function poudre(t,dt,z0,m){ var r=z0&&dt>.0005&&t>1.2?Math.log(m.z/z0)/dt:0, i, j, k, g, b, n=0, f=1-Math.exp(-dt*1.15), leve=-10*doux(t,OUV+.5,1.6);
+      elan=r>elan?r:Math.max(r,elan*Math.exp(-dt*1.7)); for(i=0;i<30;i++) SEAU[i].length=0;                /* la poussiere garde son elan et ralentit doucement */
+      for(i=0;i<grains.length;i++){ g=grains[i]; g.l+=dt; if(g.l>g.m||g.x<-40||g.y<-40||g.x>W+40||g.y>H+40) continue; var X=g.x*.0075, Y=g.y*.0075, h=t*.32;
+        g.u+=((Math.cos(Y*1.3+h)*.8+Math.cos(Y*2.9-X*1.1-h*1.7+g.p*.12)*.45)*16-g.u)*f; g.v+=((Math.sin(X*1.2-h*.8)*.8+Math.sin(X*2.6+Y*.9+h*1.3+g.p*.12)*.45)*12+leve-g.v)*f;
+        var e=elan*dt*g.z; g.x+=(g.x-m.fx)*e+g.u*dt; g.y+=(g.y-m.fy)*e+g.v*dt; grains[n++]=g;
+        var q=g.l/g.m, a=Math.min(1,g.l*3.2+g.a), o=a*a*(3-2*a)*(1-q)*(1-q)*(1+2*q)*(.82+.18*Math.sin(t*2.4+g.p)); if(o>.03) SEAU[g.c*6+Math.min(5,o*6|0)].push(g); }
+      grains.length=n; ctx.setTransform(D,0,0,D,0,0); ctx.globalCompositeOperation='lighter';
+      for(k=0;k<30;k++){ b=SEAU[k]; if(!b.length) continue; ctx.globalAlpha=(k%6+.7)/6; ctx.fillStyle=TONS[k/6|0]; for(j=0;j<b.length;j++){ g=b[j]; ctx.fillRect(g.x-g.d/2,g.y-g.d/2,g.d,g.d); } }
+      ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
     /* le carnet s'effrite, du trou vers les bords */
     tuiles=faitTuiles().map(function(c){ return ctx.createPattern(c,'repeat'); });
     function effrite(t,m){ var x=borne((t-OUV-.7)/1.45); if(x<=0) return; var R=Math.hypot(W,H)*.52, large=.75, av=(x*x*.35+x*.65)*(1+large);
@@ -130,7 +136,7 @@
       }
       var N=W<500?1:1.5, nb, j; if(!clac&&t>=CLAC){ clac=1; for(j=0;j<110*N;j++) seme(m,2); }
       if(t>.5&&t<OUV+1.3){ nb=(t<CLAC?.5:t<OUV?9:26)*N*dt*60; nb=(nb|0)+(Math.random()<nb%1?1:0); for(j=0;j<nb;j++) seme(m,t<CLAC?.5:1.4); } if(t>OUV) libere(t);
-      poudre(t,dt,z0,m);
+      poudre(t,dt,z0,m); if(t>FIN-1.2) cv.style.opacity=doux(FIN-t,0,1.2);
       if(!ouvert&&t>=OUV-.02){ ouvert=1; fig.style.setProperty('--mv','0%'); fig.classList.add('voile'); fin(); }
       if(ouvert){ var mv=m.k*.215/(H*.6)*100+17+110*doux(t,OUV+1.05,1.05); if(mv<175) fig.style.setProperty('--mv',mv.toFixed(1)+'%'); else fig.classList.remove('voile'); }
       if(t>FIN||(t>OUV+2.35&&!grains.length)){ stop(); }
