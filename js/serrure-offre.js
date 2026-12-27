@@ -34,7 +34,7 @@
       c.beginPath(); trace(c,q[0],w); if(q[1]) trace(c,q[1],w); c.clip('evenodd'); c.drawImage(img,0,0,w,h); c.restore();
       var a=c.getImageData(0,0,w,h).data, x0=w,y0=h,x1=0,y1=0,or=[],x,y;
       for(y=0;y<h;y+=2) for(x=0;x<w;x+=2) if(a[(y*w+x)*4+3]>110){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; or.push(x,y); }
-      x0=Math.max(0,x0-3); y0=Math.max(0,y0-3); x1=Math.min(w,x1+4); y1=Math.min(h,y1+4);
+      x0=Math.max(0,x0-10); y0=Math.max(0,y0-10); x1=Math.min(w,x1+11); y1=Math.min(h,y1+11);
       var m=Math.round(n*(or.length/2)/92000*1.0)+30;
       for(var i=0;i<m;i++){ var j=(Math.random()*or.length/2|0)*2; points.push([k,or[j]/w,or[j+1]/w]); }
       var f=document.createElement('canvas'); f.width=x1-x0; f.height=y1-y0; var e=f.getContext('2d');
@@ -42,6 +42,9 @@
       var gr=e.createLinearGradient(0,-y0,w*.35,h-y0);
       gr.addColorStop(0,'#ecd6a2'); gr.addColorStop(.3,'#cda262'); gr.addColorStop(.52,'#e6cc93'); gr.addColorStop(.75,'#bd9150'); gr.addColorStop(1,'#dfc48a');
       e.fillStyle=gr; e.fillRect(0,0,f.width,f.height); o.width=o.height=0;
+      if(k){ e.globalCompositeOperation='destination-over'; e.translate(-x0,-y0); if(q[2]){ e.beginPath(); e.rect(k==2?-9:.4909*w-4,-9,k==2?.4909*w+13:w,h+18); e.clip(); }
+        e.fillStyle=e.strokeStyle=['','#0e0919','#0d0918','#0d0918','#0c0816','#0b0714','#0a0712','#090610','#08050e'][k]; e.lineJoin='round'; e.lineWidth=16;
+        e.beginPath(); trace(e,q[0],w); trace(e,k==8?REG.trou:q[1],w); e.fill('evenodd'); e.beginPath(); trace(e,q[0],w); e.stroke(); }
       return {im:f,x:x0/w,y:y0/w,w:f.width/w,h:f.height/w};
     });
   }
@@ -50,18 +53,21 @@
   function borne(x){ return x<0?0:x>1?1:x; }
   function doux(t,a,d){ var x=borne((t-a)/d); return x*x*x*(x*(x*6-15)+10); }
   function cran(t,a,d){ var x=borne((t-a)/d); if(x<=0) return 0; if(x>=1) return 1; x-=1; return 1+2.4*x*x*x+1.4*x*x; }
-  var CRANS=6, C0=.34, CP=.235, CLAC=C0+CRANS*CP+.16, OUV=CLAC+.5, FIN=OUV+3.45;   /* crans, clac, ouverture, fin de la poussière */
-  function leve(t){ var x=borne((t-(CLAC-.14))/.14); return doux(t,.02,.36)*(1-x*x*x); }             /* la couronne se soulève, puis retombe d'un coup */
+  /* cinq gorges se décalent, du trou vers l'extérieur, puis s'enclenchent une à une ; les deux panneaux (les pênes) se rétractent au clac */
+  var DEC=.16, DP=.14, ENC=1.08, EP=.165, CLAC=2.12, OUV=CLAC+.5, FIN=OUV+3.45;
+  var GORGE=[[-.030,1.6],[.027,-1.3],[-.026,1.9],[.024,-1.5],[-.021,1.2]];                              /* décalage et inclinaison de chaque cadre, du plus grand au plus petit */
+  function verrou(t,a){ var x=borne((t-a+.13)/.13), y=t-a; return (1-x*x*x)-(y>0?.13*Math.exp(-y*20)*Math.sin(y*58):0); }   /* 1 = décalé, 0 = enclenché */
+  function eclair(t,a){ var y=t-a; return y<0?0:Math.exp(-y*5.5); }
   function choc(t){ var x=t-CLAC; return x<0?0:Math.exp(-x*13)*Math.cos(x*62); }
   function pose(k,t){                                /* décalage, rotation, échelle (repère de la serrure) */
     var p={x:0,y:0,r:0,s:1}, o=doux(t,OUV-.15,1.5);
-    var l=leve(t), i;
-    if(k<2){ var tour=0; for(i=0;i<CRANS;i++) tour+=cran(t,C0+i*CP,.2); p.r=tour*6.2832/CRANS+.03*choc(t)-.3*o; p.s=1+.16*l-.02*choc(t)+.55*o; }
-    else if(k<4){ var c=k==2?-1:1; p.s=1-.22*l+.18*o; p.x=c*(.014*cran(t,CLAC+.04,.4)+.36*o); p.r=c*.16*o; }
-    else { i=k-4; p.s=1-.22*l+(.05-.01*i)*cran(t,CLAC+.02+(4-i)*.03,.4)+(.42-.09*i)*o; p.y=(i%2?-1:1)*.016*cran(t,C0+(i+1)*CP,.2)*(1-borne((t-CLAC+.05)/.06)); }
+    if(k<2){ p.s=1-.012*choc(t)+.55*o; }                                                        /* le contour reste en place */
+    else if(k<4){ var c=k==2?-1:1, e=doux(t,.2,.55)*verrou(t,ENC+5*EP);
+      p.y=c*.02*e; p.x=c*(-.007*e+.05*cran(t,CLAC-.05,.16)+.36*o); p.r=c*.16*o; p.s=1+.18*o; }
+    else { var i=k-4, d=doux(t,DEC+(4-i)*DP,.3)*verrou(t,ENC+i*EP); p.y=GORGE[i][0]*d; p.x=.004*(i%2?1:-1)*d; p.r=GORGE[i][1]*Math.PI/180*d; p.s=1-.02*choc(t)+.06*cran(t,CLAC,.4)+.12*o; }
     return p;
   }
-  function zoom(t){ var x=borne((t-OUV)/1.75); x=x*x*(1.6-.6*x); return Math.exp(x*Math.log(Math.max(W,H*.8)/(lw*.2)*3.1))*(1-.13*leve(t)); }
+  function zoom(t){ var x=borne((t-OUV)/1.75); x=x*x*(1.6-.6*x); return Math.exp(x*Math.log(Math.max(W,H*.8)/(lw*.2)*3.1))*(1+.16*doux(t,0,1.3)); }
   function cadre(t){                                 /* passage du repère serrure à l'écran, avec avancée dans le trou */
     var z=zoom(t), g=doux(t,OUV,1.3), fx=lx+FX*lw, fy=ly+FY*lw;
     return {z:z,k:lw*z,fx:fx+(W/2-fx)*g,fy:fy+(H*.5-fy)*g+5*choc(t)};
@@ -71,7 +77,7 @@
     for(var i=0;i<n;i++){ a=p[i]; b=p[(i+1)%n]; c.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2); }
   }
   function applique(c,m,p,cx,cy){ c.setTransform(D*m.k,0,0,D*m.k,D*(m.fx-FX*m.k),D*(m.fy-FY*m.k)); c.translate(cx+p.x,cy+p.y); c.rotate(p.r); c.scale(p.s,p.s); c.translate(-cx,-cy); }
-  function centre(k){ return k<2?[CX,CY]:[FX,k<4?.62:.6]; }
+  function centre(k){ return k<2?[CX,CY]:[FX,k<4?.62:.58]; }
 
   /* ---- sable ---- */
   var TONS=['#fff6e0','#f1dcae','#dcbc80','#c39a5a','#9a7036'], grains=[], eclat=0;
@@ -120,7 +126,8 @@
   function dessine(now){
     var dt=Math.min(.05,(now-avant)/1000||.016); avant=now; var s=(now-t0)/1000, t=parti?(now-parti)/1000:0, k, g;
     var m=cadre(t), z0=dt&&parti?zoom(Math.max(0,t-dt)):1, vie=borne(s/1.1), souffle=.5+.5*Math.sin(s*1.5);
-    var L=parti? .3+.12*borne(t/CLAC)+.58*doux(t,CLAC+.03,.75) : .26+.07*souffle;
+    var L=parti? .3+.2*doux(t,.3,1.5)+.5*doux(t,CLAC+.02,.7) : .26+.07*souffle;
+    var ch=borne((L-.42)/.5), tn=function(a,b,o){ return 'rgba('+a.map(function(v,i){return Math.round(v+(b[i]-v)*ch);}).join(',')+','+Math.min(1,o)+')'; };
     ctx.setTransform(D,0,0,D,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.clearRect(0,0,W,H);
     if(t<OUV+2.65){
       ctx.fillStyle='#0b0815'; ctx.fillRect(0,0,W,H);
@@ -129,16 +136,23 @@
       var h=lw*(.42+.5*L)*Math.min(m.z,3); g=ctx.createRadialGradient(m.fx,m.fy,0,m.fx,m.fy,h);
       g.addColorStop(0,'rgba(248,226,180,'+(.62*L*vie/Math.sqrt(m.z))+')'); g.addColorStop(.35,'rgba(214,170,106,'+(.3*L*vie/m.z)+')'); g.addColorStop(1,'rgba(150,100,60,0)'); ctx.fillStyle=g; ctx.fillRect(m.fx-h,m.fy-h,h*2,h*2);
       /* lumière dans le trou */
+      var net=parti?doux(t,OUV-.1,.6):1, ch0=ch; ch*=Math.pow(1-net,2);          /* en s'éteignant, la lueur des interstices redevient ambrée, jamais grise */
+      if(parti&&pieces&&t<OUV+.5){ var L0=L; L*=1-net; ctx.save(); applique(ctx,m,pose(1,t),CX,CY); ctx.beginPath(); trace(ctx,REG.c3,1); ctx.setTransform(D,0,0,D,0,0); var rf=lw*.62*m.z; g=ctx.createRadialGradient(m.fx,m.fy,0,m.fx,m.fy,rf);
+        g.addColorStop(0,tn([240,176,98],[255,244,222],L*1.3)); g.addColorStop(.42,tn([214,140,70],[242,212,158],L*1.3)); g.addColorStop(.8,tn([140,78,52],[204,158,98],L*1.2)); g.addColorStop(1,tn([80,44,52],[140,94,62],L)); ctx.fillStyle='#0a0712'; ctx.fill(); ctx.fillStyle=g; ctx.fill(); ctx.restore(); L=L0; }
+      ch=ch0;
+      if(parti&&net>.6){ ctx.globalAlpha=(net-.6)/.4; ctx.fillStyle='#0d0918'; ctx.fillRect(0,0,W,H); ctx.globalAlpha=1; }
       var p9=pose(8,t), c9=centre(8); ctx.save(); applique(ctx,m,p9,c9[0],c9[1]); ctx.beginPath(); courbe(ctx,REG.trou);
-      ctx.setTransform(D,0,0,D,0,0); ctx.fillStyle='#0a0712'; ctx.fill();
+      ctx.setTransform(D,0,0,D,0,0); ctx.globalAlpha=1; ctx.fillStyle='#0a0712'; ctx.fill();
       var rr=Math.min(m.k*.34*p9.s,Math.hypot(W,H)*.62); g=ctx.createRadialGradient(m.fx,m.fy-rr*.08,0,m.fx,m.fy,rr);
-      var ch=borne((L-.3)/.6), tn=function(a,b,o){ return 'rgba('+a.map(function(v,i){return Math.round(v+(b[i]-v)*ch);}).join(',')+','+Math.min(1,o)+')'; };
+      
       g.addColorStop(0,tn([236,178,104],[255,248,232],L*1.05+.12)); g.addColorStop(.38,tn([206,142,78],[247,228,190],L)); g.addColorStop(.75,tn([150,92,62],[216,178,118],L*.85)); g.addColorStop(1,tn([96,56,60],[158,112,62],L*.8));
       ctx.globalAlpha=vie; ctx.fillStyle=g; if(L>.6){ ctx.shadowColor='rgba(246,222,172,.85)'; ctx.shadowBlur=Math.min(40,26*L*m.z)*D; } ctx.fill(); ctx.restore(); ctx.globalAlpha=1;
       /* pièces de la serrure */
-      if(pieces&&t<OUV+1.5) for(k=0;k<9;k++){ var o=vie*(1-doux(t,OUV+(k<2?.15:k<4?.3:.45),.8)); if(o<=0) continue; var q=pose(k,t), c=centre(k), b=pieces[k];
-        if(!parti&&k<2) q.r=Math.sin(s*.5)*.006;
-        ctx.save(); ctx.globalAlpha=o; applique(ctx,m,q,c[0],c[1]); ctx.drawImage(b.im,b.x,b.y,b.w,b.h); ctx.restore(); }
+      if(pieces&&t<OUV+1.5) for(k=8;k>=0;k--){ var o=vie*(1-doux(t,OUV+(k<2?.15:k<4?.3:.45),.8)); if(o<=0) continue; var q=pose(k,t), c=centre(k), b=pieces[k];
+        ctx.save(); ctx.globalAlpha=o; applique(ctx,m,q,c[0],c[1]); ctx.drawImage(b.im,b.x,b.y,b.w,b.h);
+        var ec=!parti?0:k<4?.75*eclair(t,CLAC):.85*eclair(t,ENC+(k-4)*EP)+.4*eclair(t,CLAC); if(ec>.03){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=o*ec; ctx.drawImage(b.im,b.x,b.y,b.w,b.h); } ctx.restore(); }
+      /* la lumière déborde sur les traits */
+      if(L>.35&&t<OUV+1.6){ var hb=lw*.5*Math.min(m.z,4), ob=(L-.35)*.34/(m.z*m.z); ctx.globalCompositeOperation='lighter'; g=ctx.createRadialGradient(m.fx,m.fy,0,m.fx,m.fy,hb); g.addColorStop(0,'rgba(226,190,142,'+ob+')'); g.addColorStop(1,'rgba(150,96,50,0)'); ctx.fillStyle=g; ctx.fillRect(m.fx-hb,m.fy-hb,hb*2,hb*2); ctx.globalCompositeOperation='source-over'; }
       effrite(t,m);
     }
     /* grains */
@@ -153,18 +167,30 @@
   }
   function boucle(now){ if(fini) return; try{ dessine(now); }catch(e){ fin(); return; } if(!fini) raf=requestAnimationFrame(boucle); }
 
-  /* ---- son du mécanisme, fabriqué sur place : six crans puis le clac ---- */
+  /* ---- son d'un mécanisme ancien, fabriqué sur place : frottement, gorges de bronze, clac profond, puis le souffle ---- */
   var son=null;
-  function bruit(a,q,f,larg,v,d){ var n=Math.ceil(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), x=b.getChannelData(0), i; for(i=0;i<n;i++) x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
-    var s=a.createBufferSource(), p=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; p.type='bandpass'; p.frequency.value=f; p.Q.value=larg; g.gain.value=v; s.connect(p); p.connect(g); g.connect(son.sortie); s.start(q); }
-  function note(a,q,f,f2,v,d,type){ var o=a.createOscillator(), g=a.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,q); o.frequency.exponentialRampToValueAtTime(f2,q+d); g.gain.setValueAtTime(0,q); g.gain.linearRampToValueAtTime(v,q+.002); g.gain.exponentialRampToValueAtTime(.0001,q+d); o.connect(g); g.connect(son.sortie); o.start(q); o.stop(q+d+.02); }
+  function grain(a,q,f,larg,v,d,p2){ var n=Math.ceil(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), x=b.getChannelData(0), i; for(i=0;i<n;i++) x[i]=(Math.random()*2-1)*Math.pow(1-i/n,p2||3);
+    var s=a.createBufferSource(), p=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; p.type='bandpass'; p.frequency.value=f; p.Q.value=larg; g.gain.value=v; s.connect(p); p.connect(g); g.connect(son.entree); s.start(q); }
+  function note(a,q,f,f2,v,d,m,type){ var o=a.createOscillator(), g=a.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,q); o.frequency.exponentialRampToValueAtTime(f2,q+d); g.gain.setValueAtTime(.0001,q); g.gain.exponentialRampToValueAtTime(v,q+(m||.004)); g.gain.exponentialRampToValueAtTime(.0001,q+d); o.connect(g); g.connect(son.entree); o.start(q); o.stop(q+d+.03); }
+  function frotte(a,q,d,v,f){                       /* pierre et métal qui glissent, irréguliers */
+    var n=Math.ceil(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), x=b.getChannelData(0), i, y=0, h=0; for(i=0;i<n;i++){ if(i%900===0) h=.35+Math.random()*.65; y+=(h-y)*.004; x[i]=(Math.random()*2-1)*y*Math.sin(Math.PI*i/n); }
+    var s=a.createBufferSource(), p=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; p.type='bandpass'; p.frequency.value=f; p.Q.value=1.1; g.gain.value=v; s.connect(p); p.connect(g); g.connect(son.entree); s.start(q); }
+  function gorge(a,q,f,v){ grain(a,q,f*4.6,1.6,v*.8,.045); note(a,q,f,f*.72,v*.75,.13,.003,'triangle'); note(a,q,f*2.76,f*2.7,v*.13,.5); note(a,q,f*5.4,f*5.3,v*.045,.35); }   /* choc sourd + partiels de bronze */
   function sonne(){
     try{
       var A=window.AudioContext||window.webkitAudioContext; if(!A) return; var a=new A(); if(a.resume) a.resume();
-      var g=a.createGain(); g.gain.value=.55; g.connect(a.destination); son={a:a,sortie:g}; var t=a.currentTime+.01, i;
-      for(i=0;i<CRANS;i++){ var q=t+C0+i*CP+.075; bruit(a,q,2600+i*110,2.2,.5,.03); note(a,q,420+i*14,190,.16,.05,'triangle'); }
-      var c=t+CLAC-.035; bruit(a,c,1900,1.4,.75,.04); note(a,c,300,120,.3,.07,'triangle');                /* premier contact */
-      c+=.045; bruit(a,c,950,.8,1.25,.09); note(a,c,150,52,.85,.2); note(a,c,1240,1180,.09,.32); note(a,c,1973,1900,.05,.24); note(a,c,2930,2850,.03,.16);   /* le pêne tombe */
+      var g=a.createGain(), e=a.createGain(), rv=a.createConvolver(), rg=a.createGain(), n=Math.ceil(a.sampleRate*2.6), b=a.createBuffer(2,n,a.sampleRate), i, c, x, y;
+      for(c=0;c<2;c++){ x=b.getChannelData(c); y=0; for(i=0;i<n;i++){ var al=.45*Math.pow(1-i/n,1.5)+.05; y+=al*((Math.random()*2-1)-y); x[i]=y*Math.pow(1-i/n,3.2); } }   /* résonance de crypte */
+      rv.buffer=b; rg.gain.value=.75; g.gain.value=.6; e.connect(g); e.connect(rv); rv.connect(rg); rg.connect(g); g.connect(a.destination); son={a:a,sortie:g,entree:e};
+      var t=a.currentTime+.01, F=[196,175,156,147,117];
+      frotte(a,t+.1,1.0,.5,420); frotte(a,t+ENC-.2,.95,.32,300);
+      for(i=0;i<5;i++) gorge(a,t+DEC+i*DP+.12,250-i*14,.16);                                                /* les gorges se décalent */
+      for(i=0;i<5;i++) gorge(a,t+ENC+i*EP,F[i],.42+i*.05);                                                 /* elles s'enclenchent, de plus en plus grave */
+      gorge(a,t+ENC+5*EP,104,.5);
+      var q=t+CLAC-.045; grain(a,q,1300,1.2,.6,.05); note(a,q,170,90,.3,.09,.003,'triangle');
+      q+=.045; grain(a,q,520,.7,1.3,.13); note(a,q,92,38,.95,.42); note(a,q,233,228,.2,1.3); note(a,q,349,342,.11,1.1); note(a,q,622,612,.06,.9); note(a,q,1108,1090,.025,.6);   /* le pêne tombe */
+      [146.8,220,293.7,440,659.3].forEach(function(f,k){ note(a,q+.25+k*.09,f,f*1.004,[.11,.085,.06,.032,.016][k],3.3,1.3); note(a,q+.25+k*.09,f*1.006,f*1.002,[.08,.06,.045,.022,.01][k],3.3,1.5); });   /* la lumière */
+      frotte(a,q+.35,2.6,.16,2600);                                                                        /* le sable */
     }catch(e){}
   }
   function silence(){ if(!son) return; try{ son.sortie.gain.setTargetAtTime(0,son.a.currentTime,.03); var a=son.a; setTimeout(function(){ a.close(); },250); }catch(e){} son=null; }
