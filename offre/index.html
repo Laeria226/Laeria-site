@@ -11,7 +11,11 @@
 <meta property="og:type" content="book">
 <meta property="og:title" content="Laëria, Le Nouveau Monde">
 <meta property="og:description" content="Fantasy initiatique, magique et onirique. 19,90 €, livraison Belgique et France.">
+<meta property="og:url" content="https://laeria.com/offre/">
 <meta property="og:image" content="https://laeria.com/img/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="/fonts/LaeriaTitre-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
@@ -84,7 +88,7 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 .strip::-webkit-scrollbar{display:none}
 .strip figure{flex:0 0 62%;max-width:250px;margin:0;scroll-snap-align:center}
 .strip img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 1px rgba(222,188,126,.15)}
-.strip figcaption{font-family:Cinzel,serif;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or2);margin-top:.5rem}
+.strip figcaption{font-family:Cinzel,serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--or2);margin-top:.5rem}
 .spec{font-size:1rem;color:rgba(239,228,204,.8);margin:1.2rem 0 0}
 .fin{margin-top:0;padding-top:1.5rem}
 .arbre{position:relative;width:min(70%,270px);aspect-ratio:760/709;margin:0 auto 1.1rem}
@@ -165,10 +169,10 @@ var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHei
 
   <div class="tete"><img class="vol" src="/img/offre-volutes.webp?v=1" width="780" height="155" alt="" loading="lazy"><h2>Dans le livre</h2></div>
   <div class="strip" role="list">
-    <figure role="listitem"><img loading="lazy" src="/img/cite.webp" width="1000" height="1589" alt="Illustration : la Cité des Échos"><figcaption>La Cité des Échos</figcaption></figure>
-    <figure role="listitem"><img loading="lazy" src="/img/basalte.webp" width="1000" height="1589" alt="Illustration : la Plaine de Basalte"><figcaption>La Plaine de Basalte</figcaption></figure>
-    <figure role="listitem"><img loading="lazy" src="/img/lemura.webp" width="1000" height="1589" alt="Illustration : Lemura Pyrescha"><figcaption>Lemura Pyrescha</figcaption></figure>
-    <figure role="listitem"><img loading="lazy" src="/img/gaermore.webp" width="1000" height="1589" alt="Illustration : Gaermorë"><figcaption>Gaermorë</figcaption></figure>
+    <figure role="listitem"><img loading="lazy" src="/img/cite-m.webp?v=1" width="750" height="1192" alt="Illustration : la Cité des Échos"><figcaption>La Cité des Échos</figcaption></figure>
+    <figure role="listitem"><img loading="lazy" src="/img/basalte-m.webp?v=1" width="750" height="1192" alt="Illustration : la Plaine de Basalte"><figcaption>La Plaine de Basalte</figcaption></figure>
+    <figure role="listitem"><img loading="lazy" src="/img/lemura-m.webp?v=1" width="750" height="1192" alt="Illustration : Lemura Pyrescha"><figcaption>Lemura Pyrescha</figcaption></figure>
+    <figure role="listitem"><img loading="lazy" src="/img/gaermore-m.webp?v=1" width="750" height="1192" alt="Illustration : Gaermorë"><figcaption>Gaermorë</figcaption></figure>
   </div>
   <p class="spec">Un prologue, sept chapitres, une carte en double page et un lexique.</p>
 
@@ -212,11 +216,12 @@ document.getElementById('b-haut').addEventListener('click',function(e){var c=doc
       var of=document.getElementById('of'), m=document.getElementById('of-m'), s=document.getElementById('of-s');
       m.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur 10' : 'Épuisés';
       var rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
-      if(rest>0){ s.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : 'Dernier exemplaire'; s.hidden=false; }
+      if(rest>=0){ s.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : (rest===1 ? 'Dernier exemplaire' : 'Épuisé'); s.hidden=false; }
       of.hidden=false;
     }).catch(function(){});
   }catch(e){}
 })();
 </script>
+<script data-goatcounter="https://laeria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
