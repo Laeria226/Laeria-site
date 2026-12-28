@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/css/merci.css?v=2">
 <link rel="stylesheet" href="/css/habillage.css?v=22">
 <link rel="stylesheet" href="/css/bouton.css?v=1">
-<style>.ciel .orn:nth-of-type(n+3){display:none}.liens{margin-top:22px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center}.liens a{color:#f1d58a;font-family:Cinzel,serif;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:7px 2px;border-bottom:1px solid rgba(241,213,138,.4)}.liens a:hover{color:#fff3c4}</style>
+<style>.ciel .orn:nth-of-type(n+3){display:none}.liens{margin-top:22px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center}.liens a{color:#dcb878;font-family:Cinzel,serif;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:7px 2px;border-bottom:1px solid rgba(205,162,98,.45)}.liens a:hover{color:#f3e0b6}html body .box .arbre{width:min(56%,190px);margin:1rem auto 1.1rem}html body .box .arbre.arbre img{outline:0!important;border:0!important;box-shadow:none!important;margin:0!important;width:100%!important}</style>
 <script src="/js/barres-ios.js?v=2" defer></script>
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=4"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png?v=4"><link rel="manifest" href="/site.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Laëria"></head><body>
 <main class="box">
@@ -23,6 +23,17 @@
   <a class="dl" href="/"><span aria-hidden="true">✦</span> Revenir au site</a>
   <nav class="liens" aria-label="Pages du site"><a href="/le-livre/">Le livre</a><a href="/carte/">La carte</a><a href="/personnages/">Personnages</a><a href="/lexique/">Lexique</a><a href="/extrait/">Extrait</a></nav>
 </main>
+<script>
+/* anciens liens du Carnet du Voile (page et PDF des premiers e-mails) : une invitation a entrer sur le site */
+if(/^\/carnet/i.test(location.pathname)){(function(b){
+  document.title='Laëria, Le Nouveau Monde';
+  b.querySelector('.eb').textContent='Le Carnet du Voile';
+  b.querySelector('h1').textContent='Ce carnet s’est refermé';
+  b.querySelector('.trait').outerHTML='<div class="arbre" aria-hidden="true"><i></i><img src="/img/offre-arbre.webp?v=1" alt="" width="760" height="709"></div>';
+  b.querySelector('p:not(.eb)').innerHTML='Il n’est plus disponible, mais le Nouveau&nbsp;Monde, lui, est ouvert. <span style="white-space:nowrap">Veux-tu entrer&nbsp;?</span>';
+  b.querySelector('.dl').innerHTML='<span aria-hidden="true">✦</span> Entrer sur le site';
+})(document.querySelector('main.box'))}
+</script>
 <script src="/js/pages-ciel.js?v=6" defer></script>
 <script src="/js/laeria-sweep.js?v=14" defer></script>
 </body></html>
