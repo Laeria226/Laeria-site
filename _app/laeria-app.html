@@ -306,7 +306,7 @@ function doit(o){return o.statut!=='Réservation'&&aEncaisser(o)}
 function expedie(o){return o.canal==='Site laeria.com'||!!String(o.rue||'').trim()}
 function prep(o){return o.prepare==='Oui'}
 function dep(o){return !!o.v&&o.v[27]==='Oui'}
-function dedi(o){var d=String(o.dedicace||'').trim();return !d||d==='Non'?'':/^(oui|yes|ja|si)$/i.test(d)?'dédicace':'dédicace « '+d+' »'}
+function dedi(o){var d=String(o.dedicace||'').trim();return !d||d==='Non'?'':/^(oui|yes|ja|si)$/i.test(d)?'dédicace : oui':'dédicace « '+d+' »'}
 function dediDouteuse(o){return /@/.test(o.dedicace||'')&&o.livre!=='Oui'&&!dep(o)?'La dédicace est une adresse e-mail':''}
 function alerte(o){if(!expedie(o))return'';
  if(String(o.nom||'').indexOf('@')>=0)return'Le nom de livraison est un e-mail';
@@ -569,7 +569,7 @@ function chContact(o){return champ('fTel','Téléphone',o.tel,'Facultatif','tel'
 function resEmb(o){var V=o.v||[],c=[];if(o.mp==='Oui')c.push('Marque-page');if(V[29]==='Oui')c.push('Carte');if(V[30]==='Oui')c.push('Soie');if(V[31]==='Oui')c.push('Étiquette');return c.join(', ')||'Aucun'}
 function formFiche(o){var V=o.v||[],R=recap(),T=[['En direct','En direct'],['Cadeau','Cadeau (payé par toi)'],['À confirmer','Réservation (à confirmer)'],['Site laeria.com','Site laeria.com']];if(o.canal==='Bibliothèque royale')T.push(['Bibliothèque royale','Bibliothèque royale (dépôt légal)']);
  var h='<h2>Détails<small>touche pour modifier</small></h2>'+'<div class="vs">'+volet('Vente',(o.canal==='À confirmer'?'Réservation':o.canal)+(V[3]?' · '+jour(V[3]):''),champ('fNom','Nom du client',o.client,'')+'<label class="t" for="fCan">Type de vente</label><select id="fCan">'+T.map(function(t){return '<option value="'+t[0]+'"'+(t[0]===o.canal?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select>'+chLivres(o.livres)+champ('fDate','Date',V[3]||'','jj/mm/aaaa')+'<div id="fPmtBox"><label class="t" for="fPmt">Moyen de paiement</label><select id="fPmt">'+options(PAIEMENTS,o.paiement,'Non précisé')+'</select></div>','dvente')+
-  volet('Dédicace et notes',[dedi(o)?dedi(o).replace(/^d/,'D'):'',o.notes].filter(Boolean).join(' · ')||'Aucune',champ('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot')+champ('fNotes','Notes',o.notes,'Facultatif'),'ddedi')+
+  volet('Dédicace et notes',[dedi(o)?dedi(o).replace(/^dédicace : oui$/,'Oui').replace(/^d/,'D'):'',o.notes].filter(Boolean).join(' · ')||'Aucune',champ('fDed','Dédicace',o.dedicace==='Non'?'':o.dedicace,'Prénom ou petit mot')+champ('fNotes','Notes',o.notes,'Facultatif'),'ddedi')+
   volet('Emballage',resEmb(o),chEmb(o,R),'demb')+volet('Envoi',expedie(o)?[o.ville,o.pays].filter(Boolean).join(', ')||'Adresse à compléter':'En main propre',chEnvoi(o,expedie(o)),'denv')+volet('Contact',o.tel||o.email||'Aucun',chContact(o),'dcont');
  if(V[24]!==''&&V[24]!=null){var l=nLiv(o)||1,ne=(V[32]===''||V[32]==null)&&expedie(o)?2:num(V[32]),emb=l*((o.mp==='Oui'?R.c_mp||0:0)+(V[29]==='Oui'?R.c_carte||0:0)+(V[30]==='Oui'?R.c_soie||0:0)+(V[31]==='Oui'?R.c_etiq||0:0))+ne*(R.c_env||0),fr=num(V[22]);
   var ln=function(t,v,c){return '<div class="ln'+(c?' tot':'')+'"><span>'+t+'</span><b'+(c?' class="pos"':'')+'>'+v+'</b></div>'};
