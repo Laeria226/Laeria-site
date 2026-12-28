@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-# Le petit carnet est réservé aux inscrits : pas dans les résultats de recherche
-Disallow: /carnet-du-voile.pdf
 
 Sitemap: https://laeria.com/sitemap.xml
