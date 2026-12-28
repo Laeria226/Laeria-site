@@ -159,8 +159,7 @@ html body .panel .epi{border-color:rgba(205,162,98,.5)!important}
 
 /* --- carte : grand cadre ouvrage --- */
 html body .mapbox{position:relative}
-html body .mapbox::before{content:"";position:absolute;inset:-30px;z-index:-1;pointer-events:none;border:27px solid transparent;border-image:var(--plaque) 30 fill stretch}
-@media(max-width:860px){html body .mapbox::before{inset:-14px -6px;border-width:16px}}
+html body .mapbox::before{content:none}
 
 /* --- petits boutons, menus deroulants, barres : meme metal sombre, filet double --- */
 html body .seal-btn,html body .flipbtn,html body .seal-re{color:var(--ag1)!important;background:linear-gradient(180deg,#2a1b38,#150d22)!important;border:1px solid var(--ag2)!important;border-radius:0!important;box-shadow:inset 0 0 0 3px #150d22,inset 0 0 0 4px rgba(205,162,98,.5),0 6px 18px rgba(0,0,0,.45),0 0 18px rgba(226,176,104,.22)!important;text-shadow:0 1px 2px #000!important;padding:14px 22px!important;font-weight:600!important}
@@ -180,14 +179,13 @@ html body main>section>.wrap>.specs{position:relative;isolation:isolate;margin-t
 html body .book-body .specs::before{display:none!important}
 html body main details:not(.lg){padding-block:1.1rem}
 html body header.hero .wrap::before{opacity:.6}
-html body .split img,html body .map{outline:1px solid rgba(205,162,98,.8);outline-offset:7px;box-shadow:0 0 0 3px rgba(205,162,98,.5),0 18px 44px rgba(0,0,0,.5)!important}
 html body footer::before{opacity:.7}
 @media(max-width:860px){html body main>section>.wrap>.specs::before{inset:-20px -10px!important;border-width:20px}html body main>section>.wrap>.specs{padding-inline:12px}html body main .grid{padding-inline:12px}html body .split img{max-width:250px}}
 
 html body main .grid+p{margin-top:56px!important;text-align:center}
-html body img.map{-webkit-mask:none!important;mask:none!important;outline:0!important;box-shadow:none!important;box-sizing:border-box;border:27px solid transparent!important;border-image:var(--plaque) 30 fill stretch!important;border-radius:0}
+html body img.map{-webkit-mask:none!important;mask:none!important;box-shadow:none!important;border:0!important;border-radius:0;filter:drop-shadow(0 16px 26px rgba(6,2,14,.6))}
 html body main details:not(.lg){border:1px solid rgba(205,162,98,.75)!important;border-image:none!important;background:rgba(19,11,32,.86)!important;box-shadow:inset 0 0 0 3px rgba(19,11,32,1),inset 0 0 0 4px rgba(205,162,98,.35)!important;padding:1rem 1.3rem!important;margin-bottom:12px}
-@media(max-width:860px){html body img.map{border-width:18px!important;margin-inline:-8px;width:calc(100% + 16px);max-width:none}html body main .split .page{margin-top:34px}}
+@media(max-width:860px){html body main .split .page{margin-top:34px}}
 
 /* --- fond : couleurs de la page offre, sans motif --- */
 html{background:#120a1e linear-gradient(#321b4b,#321b4b) 0 0/100% 4000px no-repeat!important}
@@ -308,7 +306,7 @@ html body .box>h1{background-image:linear-gradient(180deg,var(--ag1),var(--ag2) 
 html body .box .trait.trait,html body .doc .trait.trait{display:block!important;width:200px!important;max-width:none!important;height:40px;margin:.7rem auto 1rem!important;background:url(/img/offre-volutes.webp?v=1) center/contain no-repeat}
 html body .box .trait>*,html body .doc .trait>*{display:none!important}
 html body .box.box{background:none!important;box-shadow:none!important;border:27px solid transparent!important;border-image:var(--plaque) 30 fill stretch!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:20px 26px 16px!important;max-width:640px}
-html body .box img{transform:none!important;border:0!important;border-radius:2px!important;outline:1px solid rgba(205,162,98,.8);outline-offset:6px;box-shadow:0 0 0 3px rgba(205,162,98,.5),0 18px 40px rgba(0,0,0,.55)!important;margin-top:8px!important}
+html body .box img{transform:none!important;border:0!important;border-radius:2px!important;box-shadow:0 18px 40px rgba(0,0,0,.6)!important;margin-top:8px!important}
 html body .box .eb,html body .doc .eb{font-size:.68rem!important;letter-spacing:.3em!important}
 html body .box p,html body .box .status{text-wrap:pretty}
 html body .box .status{border-radius:3px!important;border:1px solid rgba(205,162,98,.45)!important;box-shadow:inset 0 0 0 3px rgba(12,7,20,.9),inset 0 0 0 4px rgba(205,162,98,.22)!important;background:rgba(10,6,18,.6)!important}
@@ -365,3 +363,10 @@ html body .sealed.mec.voile>img{-webkit-mask-image:radial-gradient(ellipse 75% 6
 html body .sealed.mec.open>img{animation:none!important;opacity:1!important;filter:none!important}
 html body .sealed.ouvre .seal-cover>.seal-tag,html body .sealed.ouvre .seal-cover>.seal-msg,html body .sealed.ouvre .seal-cover>.seal-btn,html body .sealed.attend .seal-cover>.seal-btn{opacity:0!important;transform:none!important;transition:opacity .4s ease!important;pointer-events:none}
 html body .sealed.ouvre .seal-cover>.cnb,html body .sealed.mec.open .seal-cover>.cnb{opacity:0!important;transition:none!important}
+
+/* --- images : aucun filet ajoute. Les illustrations, la carte et la couverture ont deja leur propre bordure dessinee --- */
+html body .cv-box img{border:0!important}
+html body .split img{border:0;border-radius:2px;box-shadow:0 20px 46px rgba(6,2,14,.6)}
+html body .mapbox .mapframe{border:0!important;outline:0!important}
+html body .order .offre .of-mp{border:0;box-shadow:0 10px 26px rgba(0,0,0,.6)}
+html body .offre .of-book img{border:0;border-radius:2px}
