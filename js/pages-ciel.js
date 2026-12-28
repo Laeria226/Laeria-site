@@ -2,7 +2,8 @@
 (function(){
   var b=document.body;
   var c=document.createElement('div');c.className='ciel';c.setAttribute('aria-hidden','true');
-  c.innerHTML='<img class="orn g" src="/img/fleurs-g.webp" alt="" style="top:1%"><img class="orn d" src="/img/fleurs-d.webp" alt="" style="top:34%"><img class="orn g" src="/img/fleurs-g.webp" alt="" style="top:68%">';
+  /* les nuages de fumee de la couverture, le meme dessin en miroir de chaque cote du titre, une seule fois par page */
+  c.innerHTML=['g','d'].map(function(k){return '<img class="nuage '+k+'" src="/img/nuage.webp?v=1" alt="" width="565" height="875" decoding="async">'}).join('');
   b.insertBefore(c,b.firstChild);
   var cv=document.createElement('canvas');cv.id='etoiles';cv.setAttribute('aria-hidden','true');b.insertBefore(cv,c.nextSibling);
   document.querySelectorAll('footer .wrap').forEach(function(w){var p=w.querySelector('p');if(!p||w.querySelector('.t'))return;

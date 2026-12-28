@@ -20,9 +20,9 @@ body>*:not(.ciel):not(#etoiles):not(.cv-back){position:relative;z-index:1}
   radial-gradient(46vw 30vw at 93% 55%,rgba(30,16,52,.2),transparent 70%),
   linear-gradient(180deg,#3a2b66 0,#47337a 8%,#5e3d85 22%,#7a4786 40%,#964f86 58%,#a25388 76%,#9a5088 90%,#8f4c88 100%)}
 .ciel::after{content:"";position:absolute;inset:0;opacity:.05;background:url(/img/grain-ciel.png?v=1)}
-.ciel .orn{position:absolute;width:min(34vw,500px);height:auto;opacity:.8;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 74%,transparent 100%)}
-.ciel .orn.g{left:0}.ciel .orn.d{right:0}
-@media(max-width:700px){.ciel .orn{width:58vw;opacity:.45}}
+.ciel .nuage{position:absolute;top:66px;width:min(27vw,400px);height:auto;opacity:.8}
+.ciel .nuage.g{left:0;transform:scaleX(-1)}.ciel .nuage.d{right:0}
+@media(max-width:700px){.ciel .nuage{top:158px;width:38vw;opacity:.56}}
 #etoiles{position:fixed;left:0;right:0;top:6px;bottom:6px;width:100%;height:calc(100% - 12px);z-index:0;pointer-events:none}
 
 /* navigation : plus de bandeau opaque */
@@ -65,7 +65,7 @@ footer,footer *{color:var(--parch)!important}
 .grid::before{content:"";position:absolute;inset:-4% -3%;z-index:-1;pointer-events:none;background:rgba(var(--vc),.66);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
 .cta .grid::before{display:none}
 footer::before{background:radial-gradient(closest-side at 50% 60%,rgba(var(--vc),.82),rgba(var(--vc),.5) 60%,transparent 100%)!important}
-@media(max-width:700px){.hero .wrap::before,.prose::before,.cta::before{inset:-8% -4%}.page::before{inset:-4% -2%}.ciel,.ciel .orn{max-width:100vw}}
+@media(max-width:700px){.hero .wrap::before,.prose::before,.cta::before{inset:-8% -4%}.page::before{inset:-4% -2%}.ciel{max-width:100vw}}
 
 /* « Laëria, Le Nouveau Monde » : mot Laëria en police Laëria (contour doré + lueur), sous-titre en Cinzel espacé, comme sur l'accueil */
 .lt-mot{display:block;font-family:"Laeria Titre","Cinzel Decorative",Georgia,serif!important;font-weight:400!important;letter-spacing:.12em;line-height:1;text-transform:none;font-size:clamp(2.6rem,7vw,3.8rem)}
