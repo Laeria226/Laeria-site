@@ -12,8 +12,8 @@ function setup(h){
   document.getElementById('merci-eb').textContent='Commande confirmée';
   document.getElementById('merci-h').textContent='Merci pour ta commande';
   document.getElementById('merci-txt').innerHTML=
-    '<p class="cv-p">Ton exemplaire de <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> sera expédié rapidement après ton paiement. Un reçu t’a été envoyé par e-mail.</p>'
-    +'<div class="cv-st" role="status"><b>Livraison Mondial Relay</b>Si tu as indiqué ton point relais, le colis y sera envoyé. Sinon, Mondial Relay t’enverra un e-mail pour le choisir&nbsp;: clique sur «&nbsp;Compléter mes coordonnées&nbsp;».<small>Pense à vérifier tes courriers indésirables. Une question&nbsp;? <a href="mailto:contact@laeria.com">contact@laeria.com</a></small></div>'
+    '<p class="cv-p">Ton exemplaire de <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> sera expédié rapidement après ton paiement. Un reçu t’a été envoyé par <span class="em">e-mail</span>.</p>'
+    +'<div class="cv-st" role="status"><b>Livraison Mondial Relay</b>Si tu as indiqué ton point relais, le colis y sera envoyé. Sinon, Mondial Relay t’enverra un <span class="em">e-mail</span> pour le choisir&nbsp;: clique sur «&nbsp;Compléter mes coordonnées&nbsp;».<small>Pense à vérifier tes courriers indésirables. Une question&nbsp;? <a href="mailto:contact@laeria.com">contact@laeria.com</a></small></div>'
     +'<div class="mc-act"><button type="button" class="mc-dl mc-close"><span aria-hidden="true">✦</span> Revenir au site</button></div>';
   var img=back.querySelector('img[data-src]');if(img){img.src=img.getAttribute('data-src');img.removeAttribute('data-src')}
   back.hidden=false;
@@ -34,8 +34,8 @@ function setup(h){
       p.x+=p.vx;p.y+=p.vy;
       var k=p.life/p.max,a=(k<.1?k/.1:1-Math.max(0,(k-.55)/.45))*(.55+.45*Math.sin(p.tw+p.life*.12));
       if(k>=1||p.y>H+20){P.splice(i,1);continue}
-      cx.fillStyle=p.hue<.5?'#ffe7a8':(p.hue<.85?'#f1c96a':'#fff8e6');
-      if(p.st){cx.shadowColor='rgba(255,220,140,.9)';cx.shadowBlur=8;star(p.x,p.y,p.r,Math.max(0,a))}
+      cx.fillStyle=p.hue<.5?'#f3e0b6':(p.hue<.85?'#dcb878':'#fff6e0');
+      if(p.st){cx.shadowColor='rgba(236,200,140,.8)';cx.shadowBlur=8;star(p.x,p.y,p.r,Math.max(0,a))}
       else{cx.shadowBlur=0;cx.globalAlpha=Math.max(0,a);cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
     cx.globalAlpha=1;cx.shadowBlur=0;
     if(back.classList.contains('on')&&(P.length||el<7000))raf=requestAnimationFrame(frame);else{cx.clearRect(0,0,W,H);raf=0}}
