@@ -14,9 +14,9 @@
   var box=null;
   function build(){
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-    box=document.createElement('div');box.id='rot-hint';box.setAttribute('role','dialog');box.setAttribute('aria-label','Passez en mode portrait');
+    box=document.createElement('div');box.id='rot-hint';box.setAttribute('role','dialog');box.setAttribute('aria-label','Passe en mode portrait');
     box.innerHTML='<div class="ph" aria-hidden="true"></div>'
-      +'<p><b>Pour une meilleure expérience</b>, tenez votre téléphone en mode portrait.</p>'
+      +'<p><b>Pour une meilleure expérience</b>, tiens ton téléphone en mode portrait.</p>'
       +'<button type="button">Continuer quand même</button>';
     box.querySelector('button').addEventListener('click',function(){
       try{sessionStorage.setItem(KEY,'1')}catch(e){}

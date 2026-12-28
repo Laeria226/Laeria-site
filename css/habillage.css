@@ -257,7 +257,8 @@ html body .book-body .offre{margin-inline:auto!important}
   html body .card.card .role,html body .card.card .tag{min-height:2.9em;display:flex;align-items:flex-end;line-height:1.45;letter-spacing:.18em}
   html body .card.card.tease .role{min-height:0;justify-content:center}
 }
-@media(min-width:1000px){html body main .grid>.card:nth-child(3n+1):nth-last-child(-n+3)::after,html body main .grid>.card:nth-child(3n+1):nth-last-child(-n+3)~.card::after{display:none!important}}
+@media(min-width:660px) and (max-width:953px){html body main .grid>.card:nth-child(2n+1):nth-last-child(2)::after{display:none!important}}
+@media(min-width:954px){html body main .grid>.card:nth-child(3n+1):nth-last-child(-n+3)::after,html body main .grid>.card:nth-child(3n+1):nth-last-child(-n+3)~.card::after{display:none!important}}
 
 /* --- chapitres de la page Le livre : meme plaque --- */
 html body .chaps{position:relative;isolation:isolate;margin-top:54px}
