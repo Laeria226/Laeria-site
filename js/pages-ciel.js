@@ -3,7 +3,12 @@
   var b=document.body;
   var c=document.createElement('div');c.className='ciel';c.setAttribute('aria-hidden','true');
   /* les nuages de fumee de la couverture, le meme dessin en miroir de chaque cote du titre, une seule fois par page */
-  c.innerHTML=['g','d'].map(function(k){return '<img class="nuage '+k+'" src="/img/nuage.webp?v=1" alt="" width="565" height="875" decoding="async">'}).join('');
+  (function nuages(n){ var i=new Image(); i.decoding='sync';
+    i.onload=function(){ (i.decode?i.decode().catch(function(){}):Promise.resolve()).then(function(){
+      ['g','d'].forEach(function(k){ var m=k==='g'?i:i.cloneNode(); m.className='nuage '+k; m.alt=''; m.width=565; m.height=875; c.appendChild(m); });
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.classList.add('pret'); }); }); }); };
+    i.onerror=function(){ if(n<5) setTimeout(function(){ nuages(n+1); },600*(n+1)*(n+1)); };
+    i.src='/img/nuage.webp?v=1'+(n?'&r='+n:''); })(0);
   b.insertBefore(c,b.firstChild);
   var cv=document.createElement('canvas');cv.id='etoiles';cv.setAttribute('aria-hidden','true');b.insertBefore(cv,c.nextSibling);
   document.querySelectorAll('footer .wrap').forEach(function(w){var p=w.querySelector('p');if(!p||w.querySelector('.t'))return;
