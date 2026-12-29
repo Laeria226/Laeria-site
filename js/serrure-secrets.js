@@ -12,11 +12,12 @@
 
   /* ---- images et son, prepares quand la serrure approche de l'ecran ---- */
   var pl=null, livre=null, ctxA=null, son=null, OA=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-  function image(u){ return new Promise(function(ok,non){ var i=new Image(); i.onload=function(){ (i.decode?i.decode():Promise.resolve()).then(function(){ ok(i); },function(){ ok(i); }); }; i.onerror=non; i.src=u; }); }
+  var image=window.laeriaImage||function(u){ return new Promise(function(ok,non){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=non; i.src=u; }); };
+  /* dans l'ordre ou l'on en a besoin : la serrure, puis les illustrations, puis le carnet en haute definition (le carnet leger, deja a l'ecran, le remplace en attendant) */
   function charge(){
-    if(!pl&&!charge.p) charge.p=image('/img/serrure-pieces.webp?v=1').then(function(i){ pl=i; },function(){ charge.p=null; });
-    if(!livre&&!charge.l) charge.l=image('img/carnet-droit.webp?v=7').then(function(i){ livre=i; },function(){ charge.l=null; });
-    F.forEach(function(f){ var i=f.querySelector(':scope>img'), u=i&&i.getAttribute('data-full'); if(u&&!f._plein) f._plein=image(u).catch(function(){ f._plein=null; }); });
+    if(!charge.p) charge.p=image('/img/serrure-pieces.webp?v=1',true).then(function(i){ pl=i; });
+    charge.p.then(function(){ return Promise.all(F.map(function(f){ var i=f.querySelector(':scope>img'), u=i&&i.getAttribute('data-full'); if(u&&!f._plein) f._plein=image(u); return f._plein; })); })
+      .then(function(){ if(!charge.l) charge.l=image('img/carnet-droit.webp?v=7').then(function(i){ livre=i; }); }).catch(function(){});
     bruit(); (window.requestIdleCallback||function(f){ return setTimeout(f,300); })(faitTuiles);
   }
   function bruit(){ if(!son&&window.fetch&&OA) son=fetch('/audio/serrure-secrets.mp3?v=2').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
@@ -54,7 +55,7 @@
 
   function ouvre(fig,fin){
     var cover=fig.querySelector('.seal-cover'), wax=fig.querySelector('.wax'), im=fig.querySelector('.cnb>img.cover');
-    if(!pl||!livre||!im||!wax) return false;
+    var carnet=livre||(im&&im.complete&&im.naturalWidth?im:null); if(!pl||!carnet||!im||!wax) return false;
     var fr=fig.getBoundingClientRect(), br=im.getBoundingClientRect(), wr=wax.getBoundingClientRect(); if(!br.width||!wr.width) return false;
     var W=fig.clientWidth, H=fig.clientHeight, D=Math.min(window.devicePixelRatio||1,2), cv=document.createElement('canvas'), ctx=cv.getContext('2d'); if(!ctx) return false;
     var ox=fr.left+fig.clientLeft, oy=fr.top+fig.clientTop;
@@ -112,7 +113,7 @@
       ctx.setTransform(D,0,0,D,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.clearRect(0,0,W,H);
       if(t<OUV+2.35){
         /* le carnet */
-        ctx.globalAlpha=1; repere(m); ctx.drawImage(livre,FX+bx,FY+by,bw,bh); ctx.setTransform(D,0,0,D,0,0);
+        ctx.globalAlpha=1; repere(m); ctx.drawImage(carnet,FX+bx,FY+by,bw,bh); ctx.setTransform(D,0,0,D,0,0);
         ctx.fillStyle='rgba(6,3,10,'+(.34*pres)+')'; ctx.globalCompositeOperation='source-atop'; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='source-over';
         /* ombre de la serrure sur le cuir, puis fond du mecanisme */
         repere(m); ctx.save(); ctx.translate(CX,CY+.03); ctx.scale(1,1.2); var g=ctx.createRadialGradient(0,0,.3,0,0,.62); g.addColorStop(0,'rgba(2,1,4,.8)'); g.addColorStop(1,'rgba(2,1,4,0)'); ctx.fillStyle=g; ctx.fillRect(-.7,-.7,1.4,1.4); ctx.restore();
@@ -149,7 +150,7 @@
   window.SerrureSecrets={ouvre:function(fig,fin){
     if(fig._mec) return; if(ouvre(fig,fin)) return;
     eveil(); charge(); fig.classList.add('attend'); var fait=false; function suite(){ if(fait) return; fait=true; fig.classList.remove('attend'); if(!ouvre(fig,fin)) fin(); }
-    Promise.all([charge.p,charge.l]).then(suite,suite); setTimeout(suite,3500);
+    charge.p.then(suite,suite); setTimeout(suite,3500);
   }};
   document.documentElement.classList.add('seal-gl');
   F.forEach(function(f){ f.classList.add('mec'); var c=f.querySelector('.seal-cover'); if(c) c.addEventListener('pointerdown',charge,{passive:true}); });
