@@ -20,6 +20,7 @@ body>*:not(.ciel):not(#etoiles):not(.cv-back){position:relative;z-index:1}
   radial-gradient(46vw 30vw at 93% 55%,rgba(30,16,52,.2),transparent 70%),
   linear-gradient(180deg,#3a2b66 0,#47337a 8%,#5e3d85 22%,#7a4786 40%,#964f86 58%,#a25388 76%,#9a5088 90%,#8f4c88 100%)}
 .ciel .nuage{position:absolute;top:66px;width:min(27vw,400px);height:auto;opacity:.8}
+.ciel:not(.pret) .nuage{opacity:0}.ciel .nuage{transition:opacity .9s ease}
 .ciel .nuage.g{left:0;transform:scaleX(-1)}.ciel .nuage.d{right:0}
 @media(max-width:700px){.ciel .nuage{top:158px;width:38vw;opacity:.5;-webkit-mask-image:linear-gradient(270deg,#000 12%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.4) 100%);mask-image:linear-gradient(270deg,#000 12%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.4) 100%)}}
 #etoiles{position:fixed;left:0;right:0;top:6px;bottom:6px;width:100%;height:calc(100% - 12px);z-index:0;pointer-events:none}

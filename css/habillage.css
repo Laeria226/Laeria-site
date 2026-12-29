@@ -102,18 +102,6 @@ html body .itit .l.l.l.l.l.l::before,html body h1.htit .l.l.l.l.l.l::before,html
 /* =====================================================================
    VERSION POUSSEE : tout le site dans le metal de la serrure
    ===================================================================== */
-/* --- ciel : nuit violette eclairee d'ambre (plus de rose ni d'orange vifs) --- */
-html body .ciel{background-image:
- radial-gradient(70vw 26vw at 50% 360px,rgba(214,156,92,.24),transparent 70%),
- radial-gradient(60vw 24vw at 86% 1300px,rgba(128,88,206,.30),transparent 70%),
- radial-gradient(64vw 24vw at 14% 14%,rgba(205,140,76,.16),transparent 70%),
- radial-gradient(70vw 28vw at 86% 24%,rgba(122,82,200,.28),transparent 70%),
- radial-gradient(64vw 24vw at 16% 36%,rgba(205,140,76,.17),transparent 70%),
- radial-gradient(80vw 28vw at 78% 50%,rgba(130,84,190,.26),transparent 70%),
- radial-gradient(70vw 26vw at 20% 64%,rgba(205,140,76,.18),transparent 70%),
- radial-gradient(76vw 28vw at 76% 78%,rgba(120,76,176,.26),transparent 70%),
- radial-gradient(80vw 24vw at 40% 90%,rgba(214,156,92,.22),transparent 70%),
- linear-gradient(180deg,#3a2b66 0,#35225c 8%,#3a2360 24%,#45275f 42%,#4a2958 58%,#42264f 74%,#302043 88%,#241732 94%,#241732 100%)!important}
 html body .vault.vault-open::before,html body .vault::before{background:linear-gradient(180deg,#241732 0,rgba(36,23,50,.6) 130px,rgba(36,23,50,0) 420px),linear-gradient(180deg,rgba(12,9,20,.55),rgba(12,9,20,.82)),var(--sol,none) center/cover no-repeat!important}
 html body .ciel .soleil,html body .ciel .vallee{opacity:.2;filter:none}
 
@@ -187,31 +175,35 @@ html body img.map{-webkit-mask:none!important;mask:none!important;box-shadow:non
 html body main details:not(.lg){border:1px solid rgba(205,162,98,.75)!important;border-image:none!important;background:rgba(19,11,32,.86)!important;box-shadow:inset 0 0 0 3px rgba(19,11,32,1),inset 0 0 0 4px rgba(205,162,98,.35)!important;padding:1rem 1.3rem!important;margin-bottom:12px}
 @media(max-width:860px){html body main .split .page{margin-top:34px}}
 
-/* --- fond : couleurs de la page offre, sans motif --- */
-html{background:#120a1e linear-gradient(#321b4b,#321b4b) 0 0/100% 4000px no-repeat!important}
-html body{background-color:#120a1e!important}
+/* --- fond : une seule nuit pour tout le site, du violet profond (n1) au noir du pied de page (n6) --- */
+:root{--n1:#180b29;--n2:#160a26;--n3:#130920;--n4:#11091b;--n5:#0e0918;--n6:#0c0914}
+html{background:var(--n6) linear-gradient(var(--n1),var(--n1)) 0 0/100% 4000px no-repeat!important}
+html body{background-color:var(--n6)!important}
 html body .ciel{background-image:
- radial-gradient(80vw 30vw at 50% 320px,rgba(190,122,66,.20),transparent 70%),
- radial-gradient(90vw 36vw at 50% 16%,rgba(88,44,122,.34),transparent 70%),
- radial-gradient(80vw 30vw at 50% 32%,rgba(170,104,52,.15),transparent 70%),
- radial-gradient(90vw 36vw at 50% 49%,rgba(88,44,122,.32),transparent 70%),
- radial-gradient(80vw 30vw at 50% 66%,rgba(170,104,52,.15),transparent 70%),
- radial-gradient(90vw 36vw at 50% 83%,rgba(88,44,122,.28),transparent 70%),
- linear-gradient(180deg,#321b4b 0,#28163d 5%,#1e1130 15%,#1a0f2a 50%,#160c24 80%,#120a1e 95%,#120a1e 100%)!important}
-html body .ciel .w{opacity:.13!important}
+ radial-gradient(80vw 30vw at 50% 320px,rgba(190,122,66,.12),transparent 70%),
+ radial-gradient(90vw 36vw at 50% 16%,rgba(84,40,120,.20),transparent 70%),
+ radial-gradient(80vw 30vw at 50% 32%,rgba(170,104,52,.07),transparent 70%),
+ radial-gradient(90vw 36vw at 50% 49%,rgba(84,40,120,.15),transparent 70%),
+ radial-gradient(80vw 30vw at 50% 66%,rgba(170,104,52,.05),transparent 70%),
+ radial-gradient(90vw 36vw at 50% 83%,rgba(84,40,120,.09),transparent 70%),
+ linear-gradient(180deg,var(--n1) 0,var(--n2) 14%,var(--n3) 38%,var(--n4) 60%,var(--n5) 80%,var(--n6) 94%)!important}
+html body .ciel .w{opacity:.06!important}
+html body .plate::before{opacity:.38}
+html body .panel>.fx{opacity:.42!important}
+html body .bg-art.bg-art{opacity:.085!important;filter:sepia(.5) hue-rotate(225deg) saturate(1.5)}
 html body .ciel .orn,html body .ciel .arch,html body .ciel .archm{filter:sepia(.35) saturate(.75) brightness(.82)}
-html body .vault.vault-open::before,html body .vault::before{background:linear-gradient(180deg,#120a1e 0,rgba(18,10,30,.6) 130px,rgba(18,10,30,0) 420px),linear-gradient(180deg,rgba(12,9,20,.55),rgba(12,9,20,.82)),var(--sol,none) center/cover no-repeat!important}
+html body .vault.vault-open::before,html body .vault::before{background:linear-gradient(180deg,var(--n6) 0,rgba(12,9,20,.6) 130px,rgba(12,9,20,0) 420px),linear-gradient(180deg,rgba(12,9,20,.55),rgba(12,9,20,.82)),var(--sol,none) center/cover no-repeat!important}
 /* --- conditions de vente --- */
 html body main.doc{background:none!important;box-shadow:none!important;border:27px solid transparent!important;border-image:var(--plaque) 30 fill stretch!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media(max-width:860px){html body main.doc{border-width:20px!important;padding:14px 8px 26px!important}}
 html body main.doc::before{display:none!important}
 
-/* --- accueil apres le Voile : meme nuit prune, lumiere d'ambre au centre --- */
+/* --- accueil apres le Voile : nuit profonde, lueur d'ambre au centre, finit sur la teinte du ciel --- */
 html body .iworld::before{background:
- radial-gradient(max(70vw,420px) 60vh at 50% 32%,rgba(200,132,72,.32),transparent 72%),
- radial-gradient(max(95vw,560px) 70vh at 50% 60%,rgba(96,48,132,.46),transparent 74%),
- linear-gradient(180deg,#1a0f2a 0,#28163d 45%,#321b4b 100%)!important}
-html body .book{background:linear-gradient(180deg,rgba(18,10,30,0) calc(100% - 300px),#120a1e)!important}
+ radial-gradient(max(70vw,420px) 60vh at 50% 32%,rgba(190,122,66,.12),transparent 72%),
+ radial-gradient(max(95vw,560px) 70vh at 50% 60%,rgba(84,40,130,.20),transparent 74%),
+ linear-gradient(180deg,#0a0612 0,#120820 48%,var(--n1) 100%)!important}
+html body .book{background:linear-gradient(180deg,rgba(12,9,20,0) calc(100% - 300px),var(--n6))!important}
 
 /* =====================================================================
    FINITIONS : alignements, rythme, couleurs, profondeur
@@ -389,19 +381,3 @@ html body .of-marque .of-ic img{opacity:.9}
 html body .of-liste .pill{display:inline-block;margin:0 0 0 10px;padding:3px 10px 2px;border:1px solid rgba(205,162,98,.6);border-radius:999px;font-family:var(--f-label,Cinzel),serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--ag2);white-space:nowrap;vertical-align:.12em}
 html body .offre .of-cta{margin:0}
 @media(max-width:560px){html body .of-liste>li{gap:0 14px!important;font-size:1.02rem}}
-
-/* --- accueil, premier ecran apres le Voile : violet plus profond --- */
-html body .iworld::before{background:
- radial-gradient(max(70vw,420px) 60vh at 50% 32%,rgba(190,122,66,.26),transparent 72%),
- radial-gradient(max(95vw,560px) 70vh at 50% 60%,rgba(82,40,116,.34),transparent 74%),
- linear-gradient(180deg,#150c22 0,#1f1130 45%,#271539 100%)!important}
-/* le ciel qui suit part de la meme teinte, sans marche au filet dore (accueil seulement) */
-html:has(.intro){background:#120a1e linear-gradient(#271539,#271539) 0 0/100% 4000px no-repeat!important}
-html body:has(.intro) .ciel{background-image:
- radial-gradient(80vw 30vw at 50% 320px,rgba(190,122,66,.16),transparent 70%),
- radial-gradient(90vw 36vw at 50% 16%,rgba(88,44,122,.28),transparent 70%),
- radial-gradient(80vw 30vw at 50% 32%,rgba(170,104,52,.15),transparent 70%),
- radial-gradient(90vw 36vw at 50% 49%,rgba(88,44,122,.32),transparent 70%),
- radial-gradient(80vw 30vw at 50% 66%,rgba(170,104,52,.15),transparent 70%),
- radial-gradient(90vw 36vw at 50% 83%,rgba(88,44,122,.28),transparent 70%),
- linear-gradient(180deg,#271539 0,#221332 5%,#1c112d 15%,#1a0f2a 50%,#160c24 80%,#120a1e 95%,#120a1e 100%)!important}
