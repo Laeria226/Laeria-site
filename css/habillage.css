@@ -370,3 +370,38 @@ html body .split img{border:0;border-radius:2px;box-shadow:0 20px 46px rgba(6,2,
 html body .mapbox .mapframe{border:0!important;outline:0!important}
 html body .order .offre .of-mp{border:0;box-shadow:0 10px 26px rgba(0,0,0,.6)}
 html body .offre .of-book img{border:0;border-radius:2px}
+
+/* --- offre : livre, dedicace et marque-page en trois lignes, avec de petites vignettes de meme hauteur --- */
+html body .offre.offre{display:block!important;max-width:520px;text-align:center!important}
+html body .offre .of-t{margin:0 0 .5rem;text-align:center}
+html body .of-liste{list-style:none;margin:0 auto 1.3rem;padding:0;max-width:400px;text-align:left}
+html body .of-liste>li{display:grid!important;grid-template-columns:44px minmax(0,1fr);gap:0 18px!important;align-items:center;margin:0;padding:13px 0;border-bottom:1px solid rgba(205,162,98,.22);font-family:"EB Garamond",Georgia,serif;font-size:1.05rem;line-height:1.4;color:#fbf3e1}
+html body .of-liste>li:last-child{border-bottom:0;padding-bottom:0}
+html body .offre .of-liste>li.of-book{margin:0}
+html:not(.commandes-ouvertes) body .of-liste>li.of-book{display:none!important}
+html body .of-liste p{margin:0}
+html body .of-liste b{color:#fdf7ea;font-weight:600}
+html body .of-liste em{font-style:normal;color:var(--ag2)}
+html body .of-ic{display:grid;place-items:center;width:44px;line-height:1}
+html body .of-ic.pk{color:var(--ag2);font-size:1.05rem}
+html body .offre .of-ic img{display:block;width:auto;height:62px;border:0;border-radius:2px;box-shadow:0 5px 14px rgba(0,0,0,.6)}
+html body .of-marque .of-ic img{opacity:.9}
+html body .of-liste .pill{display:inline-block;margin:0 0 0 10px;padding:3px 10px 2px;border:1px solid rgba(205,162,98,.6);border-radius:999px;font-family:var(--f-label,Cinzel),serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--ag2);white-space:nowrap;vertical-align:.12em}
+html body .offre .of-cta{margin:0}
+@media(max-width:560px){html body .of-liste>li{gap:0 14px!important;font-size:1.02rem}}
+
+/* --- accueil, premier ecran apres le Voile : violet plus profond --- */
+html body .iworld::before{background:
+ radial-gradient(max(70vw,420px) 60vh at 50% 32%,rgba(190,122,66,.26),transparent 72%),
+ radial-gradient(max(95vw,560px) 70vh at 50% 60%,rgba(82,40,116,.34),transparent 74%),
+ linear-gradient(180deg,#150c22 0,#1f1130 45%,#271539 100%)!important}
+/* le ciel qui suit part de la meme teinte, sans marche au filet dore (accueil seulement) */
+html:has(.intro){background:#120a1e linear-gradient(#271539,#271539) 0 0/100% 4000px no-repeat!important}
+html body:has(.intro) .ciel{background-image:
+ radial-gradient(80vw 30vw at 50% 320px,rgba(190,122,66,.16),transparent 70%),
+ radial-gradient(90vw 36vw at 50% 16%,rgba(88,44,122,.28),transparent 70%),
+ radial-gradient(80vw 30vw at 50% 32%,rgba(170,104,52,.15),transparent 70%),
+ radial-gradient(90vw 36vw at 50% 49%,rgba(88,44,122,.32),transparent 70%),
+ radial-gradient(80vw 30vw at 50% 66%,rgba(170,104,52,.15),transparent 70%),
+ radial-gradient(90vw 36vw at 50% 83%,rgba(88,44,122,.28),transparent 70%),
+ linear-gradient(180deg,#271539 0,#221332 5%,#1c112d 15%,#1a0f2a 50%,#160c24 80%,#120a1e 95%,#120a1e 100%)!important}

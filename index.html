@@ -497,7 +497,7 @@ footer{padding-bottom:110px}
 .bk-front img,.bk-back img{display:block;width:100%;height:100%;object-fit:cover}
 .bk-front::after,.bk-back::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.12),transparent 34%,transparent 70%,rgba(0,0,0,.14))}
 .bk-front::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4%;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent)}
-.bk-spine{top:0;left:calc((var(--w) - var(--d))/2);width:var(--d);height:100%;transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:#5a4a6c url(img/cover-spine.webp) center/100% 100% no-repeat}
+.bk-spine{top:0;left:calc((var(--w) - var(--d))/2);width:var(--d);height:100%;transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:#5a4a6c url(img/cover-spine.webp?v=2) center/100% 100% no-repeat}
 .bk-spine::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(0,0,0,.12))}
 .bk-pages{top:4px;height:calc(100% - 8px);left:calc((var(--w) - var(--d))/2);width:var(--d);transform:rotateY(90deg) translateZ(calc(var(--w)/2 - 3px));background:repeating-linear-gradient(90deg,#f3ead4 0 1px,#e2d6b8 1px 2px)}
 .bk-top{left:0;top:0;width:var(--w);height:var(--d);transform-origin:top;transform:rotateX(90deg) translateZ(calc(var(--d)/-2)) ;background:repeating-linear-gradient(0deg,#f3ead4 0 1px,#e2d6b8 1px 2px)}
@@ -552,7 +552,7 @@ footer p{color:var(--parch-dim);font-style:italic;margin-top:.4rem}
 </style>
 <link rel="preload" as="image" href="img/ouverture-paysage-m3.webp?v=1" imagesrcset="img/ouverture-paysage-m3.webp?v=1 1800w, img/ouverture-paysage-7.webp?v=1 3200w" imagesizes="100vw" media="(max-width:1100px) and (orientation:landscape)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-paysage-7.webp?v=1" media="(min-width:1101px), (min-width:701px) and (orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="img/ouverture-m.webp?v=3" media="(max-width:700px) and (orientation:portrait)" fetchpriority="high">
 <link rel="stylesheet" href="/css/laeria-bronze.css?v=30">
-<link rel="stylesheet" href="/css/habillage.css?v=23">
+<link rel="stylesheet" href="/css/habillage.css?v=24">
 <link rel="stylesheet" href="/css/bouton.css?v=1">
 <link rel="preload" href="/fonts/LaeriaGrave.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-ipic");setTimeout(function(){var i=document.querySelector(".ipic");if(i)i.classList.add("ok")},6500)</script>
@@ -1346,6 +1346,7 @@ html body .sealed.cracking .wax>.gleam{opacity:0;transition:opacity .4s}
 @keyframes serrurePoussiere{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:.85}100%{opacity:0;transform:translate(var(--dx,10px),-120px) scale(1)}}
 html body .sealed.cracking .cnb>.dust{animation-duration:2.2s}
 html body .sealed.breaking .cnb>.dust,html body .sealed.breaking .cnb>.cnglow{opacity:0;transition:opacity .5s}
+html body .sealed .seal-cover>.cnb:not(.pret){opacity:0}
 html body .sealed .seal-cover>.cnb{transition:opacity 2.5s cubic-bezier(.4,0,.3,1) .15s,transform 2.9s cubic-bezier(.2,.6,.2,1),filter 2.5s ease}
 html body .sealed.open .seal-cover{transition:opacity 2.2s ease .2s,visibility 0s 2.6s}
 html body .sealed.breaking .seal-cover>.cnb{opacity:0!important;transition:none!important}
@@ -1460,15 +1461,23 @@ html body .hero-buy::before{display:none!important}
 
 <script>document.documentElement.classList.add('js');</script>
 <script>
-/* Chargement différé des images lourdes du coffre scellé (bas de page) : fond « sol-racines »,
-   serrure, carnet. Elles se chargent quand on approche d'un carnet scellé ou du coffre (ou dès qu'on clique sur un lien interne),
-   ce qui libère la bande passante pour l'ouverture, au début. Sans IntersectionObserver : chargement immédiat. */
+/* Images : une coupure d'un instant ne doit jamais laisser un vide. laeriaImage() réessaie jusqu'à ce que l'image arrive,
+   et toute image de la page qui échoue est redemandée d'elle-même (avant, il fallait recharger la page). */
+window.laeriaImage=function(u,vite){ return new Promise(function(ok){ var n=0,fini=false;
+  function essai(){ if(fini) return; var i=new Image(),garde=setTimeout(rate,20000),mort=false;
+    function rate(){ if(mort||fini) return; mort=true; clearTimeout(garde); if(++n<25) setTimeout(essai,[500,1500,4000,9000][Math.min(n-1,3)]); }
+    if(vite) i.fetchPriority='high';
+    i.onload=function(){ if(fini) return; clearTimeout(garde); function pret(){ if(!fini){ fini=true; ok(i); } } i.decode?i.decode().then(pret,pret):pret(); };
+    i.onerror=rate; i.src=n?u+(u.indexOf('?')<0?'?':'&')+'r='+n:u; }
+  essai(); }); };
+document.addEventListener('error',function(e){ var i=e.target; if(!i||i.tagName!=='IMG'||!i.getAttribute('src')) return; var n=+(i.dataset.essai||0); if(n>5) return; i.dataset.essai=n+1;
+  setTimeout(function(){ var u=i.getAttribute('src'); if(u) i.src=u.replace(/[?&]r=\d+$/,'')+(u.replace(/[?&]r=\d+$/,'').indexOf('?')<0?'?':'&')+'r='+(n+1); },[600,1800,4500,9000,15000,30000][n]); },true);
+/* Carnets scellés : le carnet et sa serrure (légers) arrivent en priorité, dès que l'ouverture du site est chargée, et n'apparaissent
+   qu'ensemble : jamais la lueur seule. Le fond « sol-racines », plus lourd, vient ensuite, quand on approche. */
 window.LAERIA_VAULT=(function(){
-  var done=false,cbs=[];
-  function go(){ if(done) return; done=true;
-    var r=document.documentElement.style;
-    r.setProperty('--sol','url(/img/sol-racines.webp?v=2)'); r.setProperty('--serrure','url(/img/serrure-or.webp?v=1)');
-    cbs.splice(0).forEach(function(f){ try{ f(); }catch(e){} }); }
+  var r=document.documentElement.style,duo=null,fond=false,file=[],CARNET='img/carnet-leger.webp?v=1',SERRURE='/img/serrure-or.webp?v=1';
+  function carnets(){ return duo||(duo=Promise.all([laeriaImage(CARNET,true),laeriaImage(SERRURE,true)]).then(function(l){ r.setProperty('--serrure','url('+l[1].src+')'); file.splice(0).forEach(function(f){ try{ f(l[0].src); }catch(e){} }); return l[0].src; })); }
+  function go(){ carnets().then(function(){ if(fond) return; fond=true; laeriaImage('/img/sol-racines.webp?v=2').then(function(i){ r.setProperty('--sol','url('+i.src+')'); }); }); }
   function arm(){
     /* on observe tous les carnets scellés (il y en a un dans les chapitres, un dans « Le livre ») et le coffre */
     var ts=[].slice.call(document.querySelectorAll('[data-seal]')), v=document.getElementById('secrets')||document.querySelector('.vault');
@@ -1477,11 +1486,11 @@ window.LAERIA_VAULT=(function(){
     var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); go(); } },{rootMargin:'3000px 0px'});
     ts.forEach(function(t){ io.observe(t); });
     document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a) go(); },true);
-    /* filet de sécurité : dans tous les cas, tout est chargé 10 s après la fin du chargement de la page */
-    addEventListener('load',function(){ setTimeout(go,10000); });
+    function charge(){ setTimeout(carnets,700); setTimeout(go,10000); }
+    if(document.readyState==='complete') charge(); else addEventListener('load',charge);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',arm); else arm();
-  return { then:function(f){ if(done){ try{ f(); }catch(e){} } else cbs.push(f); } };
+  return { then:function(f){ if(duo) duo.then(f); else file.push(f); } };
 })();
 </script>
 
@@ -1527,8 +1536,8 @@ window.LAERIA_VAULT=(function(){
         <div class="hbook" role="group" aria-label="Le livre : prix et caractéristiques">
           <button type="button" class="hb-3d" aria-label="Faire tourner le livre" aria-pressed="false">
             <span class="hb-scene"><span class="hb-sway"><span class="hb-bk">
-              <span class="hb-f"><img src="img/cover-s.webp?v=1" width="260" height="390" alt="" decoding="async"></span>
-              <span class="hb-b"><img src="img/cover-back-s.webp?v=1" width="260" height="390" alt="" decoding="async"></span>
+              <span class="hb-f"><img src="img/cover-s.webp?v=2" width="260" height="390" alt="" decoding="async"></span>
+              <span class="hb-b"><img src="img/cover-back-s.webp?v=2" width="260" height="390" alt="" decoding="async"></span>
               <span class="hb-s"></span><span class="hb-p"></span>
             </span></span></span>
           </button>
@@ -1904,8 +1913,8 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       <div class="bk-scene">
         <div class="bk-sway">
           <div class="bk" role="img" aria-label="Le livre Laëria, Le Nouveau Monde, en relief : couverture, tranche et quatrième de couverture">
-            <div class="bk-front"><img src="img/cover.webp" width="1200" height="1800" alt="" loading="lazy"></div>
-            <div class="bk-back"><img src="img/cover-back.webp" width="1200" height="1800" alt="" loading="lazy"></div>
+            <div class="bk-front"><img src="img/cover.webp?v=2" width="1200" height="1800" alt="" loading="lazy"></div>
+            <div class="bk-back"><img src="img/cover-back.webp?v=2" width="1200" height="1800" alt="" loading="lazy"></div>
             <div class="bk-spine"></div>
             <div class="bk-pages"></div>
           </div>
@@ -1931,22 +1940,18 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       </dl>
       <div class="order" id="commande">
         <div class="offre" id="offre-lancement">
-          <img class="of-mp" id="of-mp-img" src="img/marque-page-v3.jpg" alt="Marque-page Laëria offert aux 10 premiers acheteurs" width="120" height="476" loading="lazy">
-          <div class="of-txt">
-            <p class="of-t">Offre de lancement</p>
-            <ul class="perks">
-              <li><span class="pk" aria-hidden="true">✦</span><span><b>Dédicace personnalisée</b> <em>offerte</em></span></li>
-              <li><span class="pk" aria-hidden="true">✦</span><span><b>Marque-page</b> <em>offert aux 10 premiers acheteurs</em><br><span class="pill" id="of-mp">&nbsp;</span></span></li>
-            </ul>
-          </div>
-          <div class="of-cta">
-            <div class="of-book">
-              <img src="img/cover-s.webp?v=1" width="260" height="390" alt="Couverture de Laëria, Le Nouveau Monde" loading="lazy" decoding="async">
+          <p class="of-t">Offre de lancement</p>
+          <ul class="of-liste">
+            <li class="of-book"><span class="of-ic"><img src="img/cover-s.webp?v=2" width="260" height="390" alt="Couverture de Laëria, Le Nouveau Monde" loading="lazy" decoding="async"></span>
               <div>
                 <p class="of-price"><b>19,90&nbsp;€</b><span>Roman · Charles Vanni</span></p>
                 <p class="of-stock" data-stock hidden></p>
-              </div>
-            </div>
+              </div></li>
+            <li><span class="of-ic pk" aria-hidden="true">✦</span><p><b>Dédicace personnalisée</b> <em>offerte</em></p></li>
+            <li class="of-marque"><span class="of-ic"><img src="img/marque-page-s.webp?v=1" width="120" height="475" alt="Marque-page Laëria" loading="lazy" decoding="async"></span>
+              <p><b>Marque-page</b> <em>offert aux 10 premiers acheteurs</em><span class="pill" id="of-mp">&nbsp;</span></p></li>
+          </ul>
+          <div class="of-cta">
             <a class="btn solid buy order-trigger" href="#commander" role="button">Commander le livre<small><b>19,90&nbsp;€</b></small></a>
           </div>
         </div>
@@ -2474,7 +2479,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
   back.setAttribute('role','dialog'); back.setAttribute('aria-modal','true'); back.setAttribute('aria-labelledby','cmd-h');
   back.innerHTML = '<div class="cv-box cmd-box"><button type="button" class="cv-x" aria-label="Fermer">×</button>'
     + '<p class="cv-eb">Commander</p><p class="cv-h" id="cmd-h">Laëria, <span style="white-space:nowrap">Le Nouveau Monde</span></p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>'
-    + '<div class="cmd-top"><img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800"><div>'
+    + '<div class="cmd-top"><img data-src="img/cover.webp?v=2" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800"><div>'
     + '<p class="cmd-prix">19,90&nbsp;€</p>'
     + '<p class="cmd-stock" data-stock hidden style="margin:6px 0 0;font-family:var(--f-label,Cinzel,serif);font-size:.62rem;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:#f1d58a"></p>'
     + '</div></div>'
@@ -2522,17 +2527,6 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
       [].forEach.call(document.querySelectorAll('[data-of-mp]'),function(e){ e.textContent=rm>0?rm+(rm>1?' restants':' restant'):'Épuisés'; });
     }).catch(function(){});
   }catch(e){}
-})();
-</script>
-<script>
-(function(){
-  var im=document.getElementById('of-mp-img'); if(!im) return;
-  var z=document.createElement('div'); z.className='mp-zoom'; z.innerHTML='<img alt="Marque-page Laëria">';
-  document.body.appendChild(z);
-  new MutationObserver(function(){ var zi=z.querySelector('img'); if(z.classList.contains('on')&&!zi.getAttribute('src')) zi.src='img/marque-page-v3.jpg'; }).observe(z,{attributes:true,attributeFilter:['class']});
-  
-  z.addEventListener('click',function(){ z.classList.remove('on'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); });
 })();
 </script>
 
@@ -2826,7 +2820,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
   document.querySelectorAll('[data-seal]').forEach(function(fig){
     var cover=fig.querySelector('.seal-cover'),wax=fig.querySelector('.wax');if(!cover||!wax)return;
     var cnb=document.createElement('div');cnb.className='cnb';
-    var im=new Image();LAERIA_VAULT.then(function(im0){im.src='img/carnet-droit.webp?v=7';});im.className='cover';im.alt='';im.setAttribute('aria-hidden','true');cnb.appendChild(im);
+    var im=new Image();LAERIA_VAULT.then(function(u){function la(){cnb.classList.add('pret')}im.src=u;im.decode?im.decode().then(la,la):la()});im.className='cover';im.alt='';im.setAttribute('aria-hidden','true');cnb.appendChild(im);
     var gl=document.createElement('i');gl.className='cnglow';gl.setAttribute('aria-hidden','true');cnb.appendChild(gl);
     cnb.appendChild(wax);cover.insertBefore(cnb,cover.firstChild);
     if(!reduce)for(var i=0;i<14;i++){var d=document.createElement('i');d.className='dust';d.setAttribute('aria-hidden','true');
@@ -2908,11 +2902,11 @@ setTimeout(go,260)});</script>
 @media(prefers-reduced-motion:reduce){#merci-back.on .cv-box,#merci-back.on .cv-box>*,#merci-back.on .cv-box>img,#merci-back.on .cv-box::after{animation:none}}
 </style>
 <div class="cv-back" id="merci-back" role="dialog" aria-modal="true" aria-labelledby="merci-h" hidden><canvas id="merci-fx" aria-hidden="true"></canvas><div class="cv-box"><button type="button" class="cv-x" aria-label="Fermer">×</button>
-<img data-src="img/cover.webp" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
+<img data-src="img/cover.webp?v=2" alt="Pochette de Laëria, Le Nouveau Monde" width="1200" height="1800">
 <div class="cv-body"><p class="cv-eb" id="merci-eb"></p><p class="cv-h" id="merci-h"></p><div class="cv-orn" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
 <div id="merci-txt"></div></div></div></div>
-<script src="/js/serrure-secrets.js?v=4" defer></script>
+<script src="/js/serrure-secrets.js?v=5" defer></script>
 <script src="/js/habillage.js?v=2" defer></script>
-<script src="/js/merci-pop.js?v=6"></script>
+<script src="/js/merci-pop.js?v=7"></script>
 </body>
 </html>
