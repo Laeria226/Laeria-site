@@ -537,7 +537,7 @@ function secondaires(o){var i=idx(o),b=function(t,l,ico,f){return '<button class
 /* Parcours de la commande : étapes faites en blanc, prochaine étape entourée ; mini = lecture seule */
 function parcours(o,mini){var i=idx(o),E=[['prepare','Préparé',prep(o),'','prep','prep']],suiv=false;
  if(expedie(o)){E.push(['colis','N° saisi',!!o.colis,'','pret','num']);E.push(['depose','Déposé',dep(o),'','route','depot']);if(v3())E.push(['relais','Au relais',!!relaisLe(o)||o.livre==='Oui',mini?'':jour(relaisLe(o)),'route','relais']);E.push(['livre','Livré',o.livre==='Oui','','ok','livre'])}else E.push(['livre','Remis',o.livre==='Oui','','rem','rem']);
- for(var z=E.length-2;z>=0;z--)if(E[z+1][2])E[z][2]=true;
+ for(var z=E.length-2;z>=0;z--)if(E[z+1][2]&&!(E[z+1][0]==='colis'&&!E[z+2][2]))E[z][2]=true;
  /* Payé vient en premier quand c'est réglé d'avance (colis, cadeau), sinon juste avant la remise */
  var P2=o.canal==='Cadeau'?['','Payé',true,mini?'':'par toi','ok','cadeau']:o.canal==='Bibliothèque royale'?['','Offert',true,mini?'':'dépôt légal','ok','cadeau']:['paye','Payé',o.paye==='Oui',mini?'':o.paiement||'','ok','euro'];
  E.splice(expedie(o)||gratuit(o.canal)?0:1,0,P2);
