@@ -205,9 +205,43 @@ h1{margin:0;font-size:33px;line-height:1.08;letter-spacing:-.035em;font-weight:6
 @media (min-width:1180px){.fo #app{margin-right:460px}.fo .toast{left:calc(50% - 116px)}.fo .cols{columns:1}}
 @media (max-width:350px){.go{padding:0 10px}.h{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+
+/* ---------- Façon « Invitations » : fond en halos bleus, verre et fin liseré ---------- */
+:root{--bg:#eef1fa;--nav:#eef2ff;--card:rgba(255,255,255,.66);--soft:rgba(44,66,130,.09);--ink:#131a33;--muted:#4d5675;--gris:#6f7794;--line:rgba(44,66,130,.13);--fil:rgba(44,66,130,.1);--btn:#25407e;--btnt:#fff;--bord:rgba(255,255,255,.95);--sh:0 8px 26px rgba(40,60,120,.08);--haut:radial-gradient(520px 420px at 0 0,#cfe2ff,transparent 70%),radial-gradient(520px 460px at 100% 60px,#e3d6ff,transparent 70%),radial-gradient(560px 520px at 20% 560px,#cdeee9,transparent 70%),radial-gradient(600px 520px at 100% 900px,#dbe4ff,transparent 70%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1020;--nav:#16244a;--card:rgba(255,255,255,.085);--soft:rgba(255,255,255,.13);--ink:#f3f5ff;--muted:#c9d0ea;--gris:#99a2c4;--line:rgba(255,255,255,.13);--fil:rgba(255,255,255,.11);--btn:#f0cd82;--btnt:#121a33;--bord:rgba(255,255,255,.16);--sh:0 10px 30px rgba(0,0,0,.22);--haut:radial-gradient(520px 420px at 0 0,rgba(38,112,142,.62),transparent 70%),radial-gradient(520px 480px at 100% 40px,rgba(86,72,176,.6),transparent 70%),radial-gradient(560px 520px at 15% 620px,rgba(34,74,156,.5),transparent 70%),radial-gradient(600px 520px at 100% 940px,rgba(30,110,116,.36),transparent 70%)}}
+:root[data-theme=dark]{--bg:#0b1020;--nav:#16244a;--card:rgba(255,255,255,.085);--soft:rgba(255,255,255,.13);--ink:#f3f5ff;--muted:#c9d0ea;--gris:#99a2c4;--line:rgba(255,255,255,.13);--fil:rgba(255,255,255,.11);--btn:#f0cd82;--btnt:#121a33;--bord:rgba(255,255,255,.16);--sh:0 10px 30px rgba(0,0,0,.22);--haut:radial-gradient(520px 420px at 0 0,rgba(38,112,142,.62),transparent 70%),radial-gradient(520px 480px at 100% 40px,rgba(86,72,176,.6),transparent 70%),radial-gradient(560px 520px at 15% 620px,rgba(34,74,156,.5),transparent 70%),radial-gradient(600px 520px at 100% 940px,rgba(30,110,116,.36),transparent 70%)}
+body,#modal{background:var(--haut),var(--bg);background-repeat:no-repeat}
+.sh,.sv{background:var(--nav)}.tabbar{background:color-mix(in srgb,var(--nav) 82%,transparent)}
+.box,.vs,.pli,.cd,.bk,.qb,.plus1,#rech{border:1px solid var(--bord)}.qb,.plus1{background:var(--card)}
+.hero::after{background:rgba(255,255,255,.34);opacity:1}
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;gap:2px;padding:4px;margin:0 0 12px;border-radius:30px;background:var(--soft)}
+.et,.et:not(.on){grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:48px;padding:4px 1px;border-radius:26px;background:none;box-shadow:none;text-align:center}
+.et.on{grid-column:auto;grid-row:auto;background:var(--card);color:var(--ink);box-shadow:var(--sh);border:0;flex-direction:column;align-items:center;padding:4px 1px;overflow:visible;animation:none;border-radius:26px}
+:root .et.on{background:var(--bord)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .et.on{background:var(--soft)}}:root[data-theme=dark] .et.on{background:var(--soft)}
+.et.on::after{display:none}.et b,.et.on b{font-size:19px;line-height:1.15}.et span,.et:not(.on) div span{display:block;font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:var(--muted);white-space:nowrap}.et.on span{color:var(--ink)}.et.zero b,.et.zero span{opacity:.5}
+.hv{--t:120,130,200;position:relative;text-align:center;border-radius:32px;padding:8px 14px 12px;margin-bottom:12px;border:1px solid var(--bord);box-shadow:var(--sh);background:radial-gradient(90% 80% at 15% 0,rgba(var(--t),.5),transparent 75%),radial-gradient(100% 100% at 100% 100%,rgba(var(--t),.32),transparent 75%),var(--card);animation:ent .28s cubic-bezier(.2,.8,.2,1)}
+.t-prep{--t:232,140,122}.t-rem{--t:96,148,238}.t-pret{--t:64,182,168}.t-enc{--t:226,184,92}
+.kn{display:flex;align-items:baseline;justify-content:center;gap:9px;white-space:nowrap}.hv .hn{font-size:54px;font-weight:700;line-height:1.1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.hv .k{font-size:17px;font-weight:650}
+.pg{height:6px;border-radius:9px;background:var(--soft);margin:3px 14px 5px;overflow:hidden}.pg i{display:block;height:100%;border-radius:9px;background:var(--btn)}
+.hv .k2{font-size:13.5px;color:var(--muted);margin-bottom:9px}
+.go1{display:block;width:100%;min-height:46px;border:0;border-radius:26px;background:var(--btn);color:var(--btnt);font-family:inherit;font-size:16px;font-weight:700;line-height:1.25;padding:6px 12px}.go1:active{opacity:.7}
+.row{min-height:56px;padding-top:7px;padding-bottom:7px}.row .av{width:36px;height:36px;border-radius:50%;font-size:13px}.row .av.an{width:42px;height:42px}.row .sb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.row .sb>span+span::before{content:' · '}.row+.row::before{left:60px}
+header{margin-bottom:10px}#titre{font-size:21px}#titre .logo{font-size:30px}
+#rech,#plus.ib{box-shadow:var(--sh)}#rech{background:var(--card)}
+#plus.ib.k{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));z-index:19;width:auto;height:52px;border-radius:28px;padding:0 22px 0 18px;gap:8px;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px rgba(10,16,44,.34)}
+#plus span{white-space:nowrap}.bas #plus.ib.k{width:52px;padding:0;gap:0;justify-content:center}.bas #plus span{display:none}.selon #plus.ib.k{display:none}
+/* hors de l'accueil, « + » reste en haut pour ne rien cacher */
+html:not([data-tab=resume]) #plus.ib.k{position:static;transform:none;width:48px;height:48px;padding:0;gap:0;justify-content:center;box-shadow:var(--sh);border-radius:50%}html:not([data-tab=resume]) #plus span{display:none}.toast{bottom:calc(142px + env(safe-area-inset-bottom))}.wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+.pas3{list-style:none;margin:14px 0 0;padding:0}.pas3 li{display:flex;gap:12px;padding:9px 0;color:var(--muted)}.pas3 li>div{flex:1;min-width:0}.pas3 li>i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px}.pas3 li>i svg.i{width:15px;height:15px}.pas3 li.on{color:var(--ink)}.pas3 li.on>i{background:var(--btn);color:var(--btnt)}.pas3 b{display:block;font-size:15.5px;line-height:28px}.pas3 b small{font-weight:500;color:var(--muted);margin-left:4px}.pas3 .btns{margin-top:8px}.pas3 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.fete{position:fixed;left:50%;top:42%;z-index:90;pointer-events:none}.fete .ok1{position:absolute;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;background:linear-gradient(150deg,#ffe6ab,#cd9435);color:#2b1a00;display:flex;align-items:center;justify-content:center;animation:pop 1s ease forwards}.fete .ok1 svg.i{width:34px;height:34px}.fete s{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#e9b84f;animation:jet .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes pop{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.12);opacity:1}70%{transform:scale(1);opacity:1}100%{opacity:0}}@keyframes jet{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fete{display:none}.hv{animation:none}}
+@media (min-width:900px){#rech{display:none}#plus.ib.k{display:none}.toast{bottom:24px}}
+@media (max-width:359px){.et span{font-size:10px}.hv .hn{font-size:56px}.ss div{font-size:12px}}
 </style></head>
 <body><div id="nav" aria-hidden="true"><b id="nt"></b></div><div id="ptr"></div><div id="modal" role="dialog" aria-modal="true"></div><div id="sheet" role="dialog" aria-modal="true" onclick="if(event.target===this)fermerFeuille()"></div><div class="wrap" id="app">
-<header><h1 id="titre">Aujourd'hui</h1><div class="hb"><button class="ib k" id="plus" onclick="nouvelleVente()" aria-label="Nouvelle vente"></button></div></header>
+<header><h1 id="titre">Aujourd'hui</h1><div class="hb"><button class="ib" id="rech" onclick="chercher()" aria-label="Rechercher un nom"></button><button class="ib k" id="plus" onclick="nouvelleVente()" aria-label="Nouvelle vente"></button></div></header>
 <main id="vue" aria-busy="true"></main>
 </div><nav class="tabbar" id="tabs"></nav><div class="sv off" id="sel"></div><div class="toast" id="toast" role="status"></div>
 <script>
@@ -262,7 +296,7 @@ var P={relais:'<path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134
  denvl:'<path d="M224,56l-96,88L32,56Z" opacity="0.2"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>'};
 function ic(n){return '<svg class="i" viewBox="0 0 256 256" aria-hidden="true">'+P[n]+'</svg>'}
 var ET={'Au relais':'route','À encoder':'pret','À déposer':'pret','En route':'route'},ST={'À préparer':'prep','Préparé':'pret','Envoyé':'route','À remettre':'rem','À encaisser':'enc','Terminé':'ok','Réservation':'res'};
-var SQUEL='<div class="sq"><i style="height:227px;margin:0;border-radius:34px"></i><i style="height:330px;margin-top:60px"></i></div>';
+var SQUEL='<div class="sq"><i style="height:220px;margin:0;border-radius:32px"></i><i style="height:330px;margin-top:60px"></i></div>';
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function eur(n){var p=(Math.round(n*100)/100).toFixed(2).split('.');return p[0].replace(/\B(?=(\d{3})+$)/g,'\u202f')+','+p[1]+'\u00a0€'}
@@ -364,7 +398,9 @@ function nouveau(){return !!SERV&&SERV.version>=2}
 function poser(o,ch,L){var prev={},avant=copie(o);Object.keys(ch).forEach(function(k){prev[k]=valeurActuelle(o,k)});appliquerLocal(o,ch);if(L&&avant.id)L.push({id:avant.id,row:avant.row,client:avant.client,champs:ch});else ecrire({fn:'majCommande',o:avant,ch:ch});return{o:o,prev:prev}}
 /* Nouveau script : toute la sélection part en un seul envoi */
 function groupeEcrit(L,f){var G=nouveau()&&L.length>1?[]:null,R=L.map(function(x){return f(x,G)});if(G&&G.length)ecrire({fn:'majPlusieurs',args:[G]});return R}
-function lot(L,msg){UNDO=groupeEcrit(L,function(x,G){return poser(x[0],dater(x[0],x[1]),G)});SEL=null;rendre();rafraichirFiche();toast(msg||'Enregistré',true)}
+function finies(){return D.orders.filter(function(o){return o.statut==='Terminé'}).length}
+function fete(){var d=document.createElement('div'),h='<i class="ok1">'+ic('ok')+'</i>';for(var k=0;k<14;k++){var a=k/14*6.283,r=70+(k%3)*26;h+='<s style="--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r)+'px"></s>'}d.className='fete';d.innerHTML=h;document.body.appendChild(d);setTimeout(function(){d.remove()},1100)}
+function lot(L,msg){var av=finies();UNDO=groupeEcrit(L,function(x,G){return poser(x[0],dater(x[0],x[1]),G)});SEL=null;rendre();rafraichirFiche();toast(msg||'Enregistré',true);if(finies()>av)fete()}
 function maj(i,ch,msg){if(D.orders[i])lot([[D.orders[i],ch]],msg)}
 function annuler(){if(!UNDO)return;var U=UNDO;UNDO=null;groupeEcrit(U,function(u,G){var j=retrouve(u.o);if(j>=0)poser(D.orders[j],u.prev,G)});rendre();rafraichirFiche();toast('Annulé')}
 
@@ -396,7 +432,7 @@ function suivi(o){return 'https://www.mondialrelay.fr/suivi-de-colis/?NumeroExpe
 /* ---------- Structure de l'écran ---------- */
 function rendre(){if(!D)return;var O=D.orders,env=O.filter(aEnvoyer).length,af=env+O.filter(function(o){return o.statut==='À remettre'||o.statut==='À encaisser'}).length;
  el('nt').textContent={resume:'Accueil',envois:'Colis',tout:'Commandes',stats:'Chiffres'}[TAB];el('tabs').innerHTML='<div><div class="logo mac">Laëria</div><button class="mac nv" onclick="nouvelleVente()" title="Raccourci : N">'+ic('plus')+'<span>Nouvelle vente</span></button><button class="mac" onclick="chercher()" title="Raccourci : /">'+ic('loupe')+'<span>Rechercher</span></button>'+[['resume','Accueil',af],['envois','Colis',env],['tout','Tout',0],['stats','Chiffres',0]].map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'"'+(TAB===t[0]?' aria-current="page"':'')+' aria-label="'+t[1]+(t[2]?', '+t[2]+' à faire':'')+'" onclick="aller(\''+t[0]+'\')">'+ic(t[0]+(TAB===t[0]?'2':''))+'<span>'+t[1]+'</span>'+(t[2]?'<i class="bd">'+t[2]+'</i>':'')+'</button>'}).join('')+'<button class="tel" id="loupe" onclick="chercher()" aria-label="Rechercher">'+ic('loupe')+'</button><button class="mac fin" onclick="charger()">'+ic('tour')+'<span>À jour à '+MAJ+'</span></button></div>';
- var v=el('vue');
+ var v=el('vue');document.documentElement.setAttribute('data-tab',TAB);
  if(TAB==='tout'){if(!el('q'))v.innerHTML='<div class="sr">'+ic('loupe')+'<input id="q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Nom, ville, e-mail, n° de colis" aria-label="Rechercher" value="'+esc(Q)+'" oninput="Q=this.value;remplir()"><button onclick="effacer()" id="eff" aria-label="Effacer">'+ic('x')+'</button></div><div id="liste"></div>';remplir()}
  else v.innerHTML=TAB==='resume'?accueil():TAB==='envois'?colis():stats();
  if(TAB==='tout')TIT=['Toutes tes ventes.',plur(O.length,'commande')+'.'];el('titre').innerHTML='<span>'+TIT[0]+'</span> '+TIT[1];barreSel();courant()}
@@ -414,14 +450,30 @@ function biblio(T,tir){var N=30,W=330,H=44,L=Math.ceil(tir/N),b='',k=0,lab=T.map
  return '<svg class="bib" id="biblio" viewBox="0 0 '+W+' '+(L*H+12)+'" role="img" aria-label="'+lab+'"><defs><linearGradient id="lor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#c2852c"/></linearGradient></defs>'+b+'</svg>'}
 function voirStock(){BIB=!BIB;rendre();var b=el('biblio');if(b&&b.scrollIntoView)b.scrollIntoView({block:'center',behavior:'smooth'})}
 /* ---------- Accueil ---------- */
+/* La grande carte : où on en est, et le geste à faire */
+function carteEtape(c,pre,rem,col,du){var k=c[0],V=D.orders.filter(function(o){return o.statut!=='Réservation'&&o.canal!=='À confirmer'}),
+ nl=function(L){return somme(L,nLiv)},ar=function(L){return somme(L,function(o){return o.montant})},rd=function(x){return Math.round(x)+'\u00a0€'},fait,tot,n,u,cap,A=[0,''],B=[0,''],act;
+ if(k==='prep'){n=nl(pre);u=n>1?'livres à préparer':'livre à préparer';tot=nl(V);fait=tot-n;cap=fait+' prêts sur '+tot;var nd=pre.filter(dedi).length;act='Préparer '+plur(n,'livre')+(nd?' · '+nd+(nd>1?' dédicaces':' dédicace'):'')}
+ else if(k==='rem'){n=nl(rem);u=n>1?'livres à remettre':'livre à remettre';var M=V.filter(function(o){return !expedie(o)});tot=nl(M);fait=nl(M.filter(function(o){return o.livre==='Oui'}));cap=fait+' remis sur '+tot;B=[rd(ar(rem.filter(doit))),'à recevoir'];act='Remettre '+plur(n,'livre')}
+ else if(k==='colis'){n=col.length;u=n>1?'colis à envoyer':'colis à envoyer';var X=V.filter(expedie);tot=X.length;fait=X.filter(function(o){return dep(o)||o.livre==='Oui'}).length;cap=fait+' déposés sur '+tot;var sn=col.filter(function(o){return !o.colis}).length;A=[sn,'n° à saisir'];act='Envoyer '+n+' colis'}
+ else{var reste=ar(du);n=rd(reste);u='à encaisser';tot=ar(V.filter(function(o){return !gratuit(o.canal)}));fait=tot-reste;cap=rd(fait)+' reçus sur '+rd(tot);var dr=du.filter(function(o){return o.statut==='À encaisser'});A=[rd(ar(dr)),'déjà remis'];act='Encaisser '+n}
+ return '<section class="hv t-'+c[3]+'"><div class="kn"><b class="hn">'+n+'</b><span class="k">'+u+'</span></div><div class="pg"><i style="width:'+(tot>0?Math.max(0,Math.min(100,Math.round(fait/tot*100))):0)+'%"></i></div><div class="k2">'+cap+(k==='rem'&&B[0]!=='0\u00a0€'?' · '+B[0]+' '+B[1]:k==='colis'&&A[0]?' · '+A[0]+' '+A[1]:k==='enc'?' · '+A[0]+' '+A[1]:'')+'</div><button class="go1" onclick="lancer(\''+k+'\')">'+act+'</button></section>'}
+/* Le bouton de la carte ouvre le bon geste ; rien n'est marqué sans confirmation */
+function lancer(k){var O=D.orders,L,g;
+ if(k==='colis')return aller('envois');
+ if(k==='prep'){L=O.filter(aPreparer).filter(function(o){return o.statut!=='À préparer'});g=1;if(!L.length)return aller('envois')}
+ else if(k==='rem'){L=O.filter(pretRemettre);g=4}
+ else{L=O.filter(function(o){return o.statut==='À encaisser'});g=5;if(!L.length)L=O.filter(doit)}
+ if(L.length<2||(k==='enc'&&L[0].statut!=='À encaisser'))return fiche(idx(L[0]));
+ choix(g);var e=document.querySelector('#vue .gr');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start',behavior:'smooth'})}
 function accueil(){var O=D.orders,f=function(t){return O.filter(t)},du=f(doit),pre=f(aPreparer),rem=f(pretRemettre),col=f(function(o){return o.statut==='Préparé'}),al=f(aEnvoyer).filter(alerte),eu=somme(du,function(o){return o.montant});
  var E=[['prep','À préparer',pre.length,'prep','prep'],['rem','À remettre',rem.length,'rem','rem'],['colis','À envoyer',col.length,'pret','envoi'],['enc','À encaisser',du.length,'enc','euro']];
  /* Une étape à la fois : la première qui a du travail, ou celle que Charles a touchée ; une étape finie laisse la place à la suivante */
  var c=E.filter(function(e){return e[0]===FIL})[0];if(c&&!c[2]&&FILN){FIL='';c=null}if(!c)c=E.filter(function(e){return e[2]})[0]||null;FILN=c?c[2]:0;
  var d=new Date(),j=d.toLocaleDateString('fr-FR',{weekday:'long'}),euros=Math.round(eu)+'\u00a0€';
  TIT=['<i class="logo">Laëria</i>','<b class="dat">'+esc(j.charAt(0).toUpperCase()+j.slice(1))+' '+d.getDate()+'.</b>'];
- var h=c?'<section class="etapes" aria-label="Étapes">'+E.map(function(e){var on=c===e,v=e[0]==='enc'?euros:e[2];
-  return '<button class="et'+(on?' on m-'+e[3]:e[2]?'':' zero')+'" aria-pressed="'+on+'" aria-label="'+e[1]+' : '+e[2]+'"'+(e[2]?'':' disabled')+' onclick="filtrer(\''+e[0]+'\')">'+(on?'<div class="tt"><i class="gi">'+ic(e[4])+'</i><span>'+e[1]+'</span></div><b class="hn'+(e[0]==='enc'?' pt2':e[2]>99?' md':'')+'">'+v+'</b>'+(e[0]==='enc'?'<small>'+plur(e[2],'paiement')+'</small>':''):'<i class="g g-'+e[3]+'">'+ic(e[4])+'</i><div><b>'+v+'</b><span>'+e[1]+'</span></div>')+'</button>'}).join('')+'</section>':'<section class="hero fini"><div class="hn">Tout est fait</div>'+CIT+'</section>';
+ var h=c?'<section class="etapes" aria-label="Étapes">'+E.map(function(e){var on=c===e;return '<button class="et'+(on?' on':e[2]?'':' zero')+'" aria-pressed="'+on+'" aria-label="'+e[1]+' : '+e[2]+'"'+(e[2]?'':' disabled')+' onclick="filtrer(\''+e[0]+'\')"><b>'+e[2]+'</b><span>'+e[1]+'</span></button>'}).join('')+'</section>'+carteEtape(c,pre,rem,col,du):'<section class="hero fini"><div class="hn">Tout est fait</div>'+CIT+'</section>';
+ if(c)el('nt').textContent=c[1]+' · '+(c[0]==='enc'?euros:c[2]);
  if(al.length&&c&&c[0]!=='prep'&&c[0]!=='colis')h+='<button class="ban" onclick="aller(\'envois\')">'+ic('alerte')+(al.length>1?al.length+' adresses à vérifier':'1 adresse à vérifier')+' avant l\'envoi</button>';
  var k=c?c[0]:'',G=k==='prep'?[[0,'Colis à préparer','prep',pre.filter(function(o){return o.statut==='À préparer'})],[1,'Livres à préparer','prep',pre.filter(function(o){return o.statut!=='À préparer'})]]:
   k==='rem'?[[4,'À remettre','rem',rem]]:k==='colis'?[[2,'Livraison à encoder','pret',col.filter(function(o){return !o.colis})],[3,'Colis à déposer','pret',col.filter(function(o){return !!o.colis})]]:
@@ -471,12 +523,21 @@ function colis(){var O=D.orders,g=function(t){return O.filter(t)},h='',nb=functi
 function jj(d){var m=/^(\d\d?)\/(\d\d?)\/(\d{4})/.exec(String(d||''));return m?Math.round(Date.UTC(+m[3],m[2]-1,+m[1])/864e5):0}
 function anneau(o,p){return '<span class="av an" title="'+esc(etape(o))+'"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" stroke="var(--route-b)"/><circle cx="23" cy="23" r="20" stroke="var(--route)" stroke-dasharray="'+125.7*p+' 126"/></svg>'+esc(ini(o))+'</span>'}
 function contenu(o){var V=o.v||[],c=[plur(nLiv(o),'livre')];if(dedi(o))c.push(dedi(o));if(o.mp==='Oui')c.push('marque-page');if(V[29]==='Oui')c.push('carte merci');if(V[30]==='Oui')c.push('papier de soie');if(V[31]==='Oui')c.push('étiquette');return c}
+/* Envoi guidé : préparer, encoder chez Mondial Relay, déposer. Seule l'étape en cours est ouverte */
+var MR='https://www.mondialrelay.be/';
+function etapesEnvoi(o,i,p){var F=[prep(o),!!o.colis,false],n=F[0]?(F[1]?2:1):0,
+ T=['Préparer le colis','Encoder chez Mondial Relay','Déposer au point relais'],
+ b='<button class="btn" onclick="agir('+i+')">'+p.g+'</button>',cp='<button class="btn soft" onclick="copierAdr('+i+')">Copier l\'adresse</button>';
+ return '<ol class="pas3">'+T.map(function(t,k){var on=k===n,h='<li class="'+(on?'on':F[k]?'y':'')+'"><i>'+(F[k]&&!on?ic('ok'):k+1)+'</i><div><b>'+t+(k===1&&o.colis?' <small>'+esc(o.colis)+'</small>':'')+'</b>';
+  if(on){if(k===0)h+='<div class="btns">'+b+'</div><div class="btns">'+cp+(o.colis?'<button class="btn soft" onclick="feuilleColis('+i+')">Modifier le n°</button>':'')+'</div>';
+   else if(k===1)h+='<div class="btns">'+cp+'<a class="btn soft" href="'+MR+'" target="_blank" rel="noopener">Ouvrir Mondial Relay</a></div><div class="btns">'+b+'</div>';
+   else h+='<div class="btns">'+b+'</div><div class="btns">'+cp+'<button class="btn soft" onclick="feuilleColis('+i+')">Modifier le n°</button></div>'}
+  return h+'</div></li>'}).join('')+'</ol>'}
 function carteColis(o){var i=idx(o),a=alerte(o),p=prochaine(o),cle=(o.id||'r'+o.row).replace(/[^A-Za-z0-9]/g,'')+(o.colis?1:0),ouvA=OUVA[cle]==null?(o.statut==='Préparé'&&!o.colis)||!!a:OUVA[cle];
  var F=[['Nom',o.nom],['Rue et n°',o.rue],['Complément',o.compl],['Code postal',o.cp],['Ville',o.ville],['Pays',o.pays],['Téléphone',o.tel],['E-mail',o.email],['Point relais',o.relais],['N° de colis',o.colis]];
  return '<article class="cd"><div class="ct" onclick="fiche('+i+')">'+etat(o)+'<div><div class="nm" style="font-size:18px">'+esc(o.client)+'</div>'+(o.date?'<div class="sb">Commande du '+esc(jour(o.date))+'</div>':'')+'</div></div><div class="chips">'+contenu(o).map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>'+(o.notes?'<div class="pk"><span>Note :</span> '+esc(o.notes)+'</div>':'')+[a,dediDouteuse(o)].map(function(t){return t?'<div class="al">'+ic('alerte')+esc(t)+'</div>':''}).join('')+
-  '<details class="fd"'+(ouvA?' open':'')+'><summary onclick="OUVA[\''+cle+'\']=!this.parentNode.open">Adresse et contact<em>'+esc([o.cp,o.ville].filter(Boolean).join(' '))+'</em>'+ic('bas')+'</summary><div class="fb"><div class="ad">'+F.map(function(f){if(!f[1]&&(f[0]==='Complément'||f[0]==='N° de colis'))return '';return f[1]?'<button class="cpr" data-t="'+esc(f[1])+'" onclick="copier(this.getAttribute(\'data-t\'),this)" aria-label="Copier '+f[0]+'"><span class="k">'+f[0]+'</span><span class="v">'+esc(f[1])+'</span>'+ic('copie')+'</button>':'<div class="cpr"><span class="k">'+f[0]+'</span><span class="v none">'+(f[0]==='Point relais'?'Au choix du client (e-mail Mondial Relay)':'Manquant')+'</span></div>'}).join('')+'</div></div></details>'+
-  '<div class="btns"><button class="btn" onclick="agir('+i+')">'+p.g+'</button></div>'+
-  '<div class="btns"><button class="btn soft" onclick="copierAdr('+i+')">Copier l\'adresse</button>'+(o.statut==='À préparer'||!o.colis?'':'<button class="btn soft" onclick="feuilleColis('+i+')">Modifier le n°</button>')+'</div></article>'}
+  etapesEnvoi(o,i,p)+'<details class="fd"'+(ouvA?' open':'')+'><summary onclick="OUVA[\''+cle+'\']=!this.parentNode.open">Adresse et contact<em>'+esc([o.cp,o.ville].filter(Boolean).join(' '))+'</em>'+ic('bas')+'</summary><div class="fb"><div class="ad">'+F.map(function(f){if(!f[1]&&(f[0]==='Complément'||f[0]==='N° de colis'))return '';return f[1]?'<button class="cpr" data-t="'+esc(f[1])+'" onclick="copier(this.getAttribute(\'data-t\'),this)" aria-label="Copier '+f[0]+'"><span class="k">'+f[0]+'</span><span class="v">'+esc(f[1])+'</span>'+ic('copie')+'</button>':'<div class="cpr"><span class="k">'+f[0]+'</span><span class="v none">'+(f[0]==='Point relais'?'Au choix du client (e-mail Mondial Relay)':'Manquant')+'</span></div>'}).join('')+'</div></div></details>'+
+  '</article>'}
 /* Une ligne « Champ : valeur » par case de Mondial Relay : lisible tel quel, et relu par le favori « Remplir MR » */
 function pourMR(o){var n=String(o.nom||o.client||'').trim().split(/\s+/),ind={BE:'32',FR:'33',LU:'352',CH:'41',NL:'31',DE:'49'}[o.pays||'BE']||'',t=String(o.tel||'').replace(/[^0-9+]/g,'');
  if(t.indexOf('00')===0)t='+'+t.slice(2);if(ind&&t.indexOf('+'+ind)===0)t=t.slice(ind.length+1);else if(ind&&t.indexOf(ind)===0&&t.length>9)t=t.slice(ind.length);t=t.replace(/^0/,'');
@@ -691,6 +752,6 @@ document.addEventListener('visibilitychange',auto);window.addEventListener('focu
 el('vue').innerHTML=SQUEL;
 window.addEventListener('scroll',function(){document.documentElement.classList.toggle('bas',(window.scrollY||document.documentElement.scrollTop||0)>48)},{passive:true});
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');
-el('plus').innerHTML=ic('plus');
+el('rech').innerHTML=ic('loupe');el('plus').innerHTML=ic('plus')+'<span>Nouvelle vente</span>';
 if(window.LAERIA_INIT&&window.LAERIA_INIT.orders){RECU=SERV=window.LAERIA_INIT;window.LAERIA_INIT=null;DERNIER=Date.now();appliquer()}else charger();
 </script></body></html>
