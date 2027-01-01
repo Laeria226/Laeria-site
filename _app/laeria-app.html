@@ -239,6 +239,53 @@ html:not([data-tab=resume]) #plus.ib.k{position:static;transform:none;width:48px
 @media (prefers-reduced-motion:reduce){.fete{display:none}.hv{animation:none}}
 @media (min-width:900px){#rech{display:none}#plus.ib.k{display:none}.toast{bottom:24px}}
 @media (max-width:359px){.et span{font-size:10px}.hv .hn{font-size:56px}.ss div{font-size:12px}}
+
+/* ---------- Centrage et alignements ---------- */
+.kn{flex-direction:column;align-items:center;gap:0}.hv .hn{font-size:56px;line-height:1}.hv .k{font-size:15.5px;line-height:1.3}.pg{margin:7px 14px 6px}.hv{padding-top:13px}
+.gh{align-items:flex-start}.gh .n{margin-top:2px;flex:none}.gh .h{align-self:center}.pli>.gh{align-items:center}.pli>.gh .n{margin-top:0}
+#plus.ib.k{padding:0 20px}
+/* Fiche et colis en vedette : tout sur le même axe */
+.hero:not(.ca):not(.fini){text-align:center}.hero:not(.ca):not(.fini) .f1{position:relative;justify-content:center;min-height:44px}.hero:not(.ca) .f1>span{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:14px;font-variant-numeric:tabular-nums}.hero h1,.hero .no1{margin-top:14px;font-size:40px}.hero h1.l2{font-size:33px}.hero .tl{margin-top:20px}
+.mh{padding-bottom:10px;margin-bottom:2px;background:linear-gradient(var(--nav) 86%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}.rt.ib{background:var(--card);border:1px solid var(--bord)}
+/* Nouvelle vente : le nombre pile au milieu, entre deux boutons identiques */
+.nbx label{min-width:112px;gap:6px}.nbx input{width:1ch;min-width:1ch;text-align:center;font-variant-numeric:tabular-nums}.nbx .ib{background:var(--card);color:var(--ink);border:1px solid var(--bord)}.nbx .ib:first-child{font-size:0}.nbx .ib:first-child::before{content:'';width:17px;height:2.4px;border-radius:2px;background:currentColor}
+/* Une seule forme de bouton partout */
+.btn,.cd .btn,.sh .btn,.sv .btn{border-radius:28px}.cks span{border-radius:23px}.fd .cks span{justify-content:center}.nb button{border-radius:50%}.cd .ct{align-items:center}.cd .ct .av{border-radius:50%}
+.fb>.cks{display:grid;grid-template-columns:1fr 1fr}.fb>.cks span{flex-wrap:wrap;gap:0 6px;min-height:56px;padding:5px 8px;text-align:center;line-height:1.25}.fb>.cks small{flex-basis:100%}
+.sh{text-align:center}.sh .msg,.sh .t,.sh input{text-align:left}.sh .t{text-align:center}.sh .cks{justify-content:center}.sh .apr{text-align:center}
+/* Chiffres */
+.tui .stk1{justify-content:space-between}.cad{margin:6px auto}.bk b small{font-size:1em}.nts{text-align:center}
+.row[role=checkbox]+.row[role=checkbox]::before{left:51px}.cb.y{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+@media (max-width:359px){.hero:not(.ca) .f1>span{font-size:12px}.hero h1{font-size:34px}.hero h1.l2{font-size:28px}.sh .cks span{padding:0 11px}}
+.row.cur,.row.cur:hover{background:var(--soft)}.fb>.cks input:checked+span{position:relative}.fb>.cks input:checked+span::before{position:absolute;right:13px;top:50%;transform:translateY(-50%)}.fb>.cks span{padding-right:26px;padding-left:26px}
+@media (min-width:900px){.tabbar .on .bd{background:rgba(255,255,255,.2);color:var(--btnt)}}
+@media (max-width:359px){.fb>.cks span{padding:5px 20px 5px 6px;font-size:14px}}
+/* Une seule loupe ; le bas de l'écran s'efface sous la barre */
+@media (max-width:899px){#loupe.tel{display:none}html[data-tab=tout] #rech{display:none}.tabbar button:not(.on){flex:1}
+#app::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 62%);pointer-events:none;z-index:17}}
+
+/* ---------- Signature « Invitations » : plein écran coloré, panneaux de verre, bouton blanc ---------- */
+.hv,#modal{--t:196,70,120;--h1:#a32a5c;--h2:#5b1738;--ta:.72}#modal{--ta:.55}
+.t-prep,#modal:has(.hero.m-prep){--t:240,138,112}.t-rem,#modal:has(.hero.m-rem){--t:108,140,236}.t-pret,#modal:has(.hero.m-pret){--t:70,176,172}.t-enc,#modal:has(.hero.m-enc){--t:236,178,84}#modal:has(.hero.m-route){--t:160,112,232}#modal:has(.hero.m-ok){--t:214,160,92}#modal:has(.hero.m-res){--t:170,150,190}
+#modal:has(.hero.m-prep){--t:212,102,82}#modal:has(.hero.m-enc){--t:198,126,48}#modal:has(.hero.m-ok){--t:180,122,62}#modal:has(.hero.m-res){--t:140,120,165}#modal .rt.ib{background:rgba(70,20,44,.5)}
+.hv{color:#fff;border:0;box-shadow:0 16px 36px rgba(110,24,62,.24);background:radial-gradient(85% 100% at 12% 0,rgba(var(--t),var(--ta)),transparent 72%),radial-gradient(75% 90% at 100% 100%,rgba(var(--t),.42),transparent 74%),linear-gradient(160deg,var(--h1),var(--h2));padding:18px 16px 16px}
+.hv::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);pointer-events:none}
+.hv .hn{font-size:64px;text-shadow:0 2px 18px rgba(50,6,26,.28)}.hv .k2{color:#fff}.hv .pg{background:rgba(255,255,255,.26)}.hv .pg i{background:#fff}.hv .go1{position:relative;z-index:1;background:#fff;color:#3a0f24}
+#modal{color-scheme:dark;--ink:#fff;--muted:#f3dbe5;--gris:#e6c3d1;--card:rgba(255,255,255,.14);--soft:rgba(255,255,255,.16);--line:rgba(255,255,255,.18);--fil:rgba(255,255,255,.16);--bord:rgba(255,255,255,.2);--btn:#fff;--btnt:#3a0f24;--accent:#ffdf9c;--bar:#fff0cb;--ok:#a9efc3;--ok-b:rgba(120,230,160,.2);--enc:#ffd0d0;--enc-b:rgba(120,0,20,.42);--or:#ffe3a8;--nav:#4d1530;--bg:#4d1530;--sh:none;color:var(--ink);
+background:radial-gradient(120% 460px at 50% -40px,rgba(var(--t),var(--ta)),transparent 82%),radial-gradient(90% 420px at 100% 78%,rgba(var(--t),.26),transparent 80%),linear-gradient(180deg,var(--h1),var(--h2) 62%,#3b0f25)}
+.mh{background:none;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.mh>b{color:#fff}
+#modal .hero{background:none;box-shadow:none;color:#fff;border-radius:0;padding:4px 4px 6px;overflow:visible}#modal .hero::after{display:none}#modal .hero h1{font-size:46px;text-shadow:0 2px 20px rgba(50,6,26,.3)}#modal .hero h1.l2{font-size:36px}#modal .hero h1.l3{font-size:28px}
+#modal .gi{width:58px;height:58px;border-radius:50%}#modal .gi svg.i{width:30px;height:30px}#modal .hero .f1{min-height:58px}#modal .hero .btn{color:#3a0f24}
+#modal .stp>i{background:rgba(70,20,44,.9)}#modal .stp.y>i{background:#fff}#modal .stp.nx>i{background:#3a0f24}
+/* Actions en tuiles : icône au-dessus, nom dessous */
+.qa{gap:9px}.qb{flex-direction:column;gap:5px;min-height:74px;border-radius:24px;font-size:14px}.qb svg.i{width:24px;height:24px}
+#modal .sv{background:linear-gradient(transparent,#3b0f25 46%);border:0;padding-top:26px}#modal .sv .soft{background:rgba(255,255,255,.24)}#modal .seg button.on{background:#fff;color:#3a0f24}#modal .seg button:not(.on) svg.i{color:#fff}
+#modal select option{background:#4d1530;color:#fff}#modal input::placeholder,#modal textarea::placeholder{color:#f0cfdc;opacity:.85}
+/* La nuit, tout s'adoucit */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hv,:root:not([data-theme=light]) #modal{--h1:#571a36;--h2:#1f0d16;--ta:.34}:root:not([data-theme=light]) .hv{box-shadow:none}:root:not([data-theme=light]) #modal{background:radial-gradient(120% 460px at 50% -40px,rgba(var(--t),.26),transparent 82%),linear-gradient(180deg,#45142b,#1a0c13 62%,#120b0f);--nav:#2a1019;--bg:#2a1019;--card:rgba(255,255,255,.09);--soft:rgba(255,255,255,.12);--line:rgba(255,255,255,.13);--bord:rgba(255,255,255,.13)}:root:not([data-theme=light]) #modal .sv{background:linear-gradient(transparent,#120b0f 46%)}}
+:root[data-theme=dark] .hv,:root[data-theme=dark] #modal{--h1:#571a36;--h2:#1f0d16;--ta:.34}:root[data-theme=dark] .hv{box-shadow:none}:root[data-theme=dark] #modal{background:radial-gradient(120% 460px at 50% -40px,rgba(var(--t),.26),transparent 82%),linear-gradient(180deg,#45142b,#1a0c13 62%,#120b0f);--nav:#2a1019;--bg:#2a1019;--card:rgba(255,255,255,.09);--soft:rgba(255,255,255,.12);--line:rgba(255,255,255,.13);--bord:rgba(255,255,255,.13)}:root[data-theme=dark] #modal .sv{background:linear-gradient(transparent,#120b0f 46%)}
+@media (max-width:359px){.hv .hn{font-size:52px}#modal .hero h1{font-size:36px}#modal .hero h1.l2{font-size:29px}}
+@media (min-width:900px){.mh{-webkit-mask-image:none;mask-image:none}}
 </style></head>
 <body><div id="nav" aria-hidden="true"><b id="nt"></b></div><div id="ptr"></div><div id="modal" role="dialog" aria-modal="true"></div><div id="sheet" role="dialog" aria-modal="true" onclick="if(event.target===this)fermerFeuille()"></div><div class="wrap" id="app">
 <header><h1 id="titre">Aujourd'hui</h1><div class="hb"><button class="ib" id="rech" onclick="chercher()" aria-label="Rechercher un nom"></button><button class="ib k" id="plus" onclick="nouvelleVente()" aria-label="Nouvelle vente"></button></div></header>
@@ -413,7 +460,7 @@ function prenom(o){return String(o.client).split(/[ (]/)[0]}
 /* Deux rappels : colis à retirer au point relais, ou paiement */
 function rappel(o){var fin='\n\nL\'équipe Laëria';
  if(auRelais(o))return{sujet:'Ton livre Laëria t\'attend au point relais',texte:'Bonjour '+prenom(o)+',\n\nTon exemplaire de « Laëria, Le Nouveau Monde » t\'attend au point relais'+(o.relais?' : '+o.relais:'')+'. Pense à le récupérer avant qu\'il ne reparte.'+(o.colis?'\nN° de colis : '+o.colis:'')+fin};
- return{sujet:'Laëria : petit rappel',texte:'Bonjour '+prenom(o)+',\n\nPetit rappel pour ton exemplaire de « Laëria, Le Nouveau Monde » : '+eur(o.montant)+'. Tu peux le régler par Wero ou virement. Merci beaucoup !'+fin}}
+ return{sujet:'Laëria : petit rappel',texte:'Bonjour '+prenom(o)+',\n\nPetit rappel pour ton exemplaire de « Laëria, Le Nouveau Monde » : '+eur(o.montant)+'. Tu peux le régler par Wero ou virement. Merci beaucoup\u00a0!'+fin}}
 function international(o){var t=String(o.tel||'').replace(/[^0-9+]/g,''),p={FR:'33',BE:'32',LU:'352',CH:'41',NL:'31',DE:'49'}[o.pays||'BE']||'32';if(!t)return'';
  if(t.charAt(0)==='+')return t.slice(1).replace(/\+/g,'');if(t.slice(0,2)==='00')return t.slice(2);if(t.charAt(0)==='0')return p+t.slice(1);
  return t.indexOf(p)===0&&t.length>9?t:p+t}
@@ -422,7 +469,7 @@ function feuilleRappel(i){var o=D.orders[i],m=rappel(o),n=international(o),h='<h
  if(o.email)h+='<a class="btn" target="_top" href="mailto:'+esc(encodeURIComponent(o.email).replace(/%40/g,'@'))+'?subject='+encodeURIComponent(m.sujet)+'&amp;body='+encodeURIComponent(m.texte)+'" onclick="noterRappel()">'+ic('denvl')+'E-mail à '+esc(o.email)+'</a><p class="apr">Dans Mail, choisis contact@laeria.com comme expéditeur</p>';
  if(n)h+='<a class="btn soft" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(m.texte)+'" onclick="noterRappel()">'+ic('wa')+'WhatsApp</a><a class="btn soft" target="_top" href="sms:+'+n+'?&amp;body='+encodeURIComponent(m.texte)+'" onclick="noterRappel()">'+ic('bulle')+'SMS</a>';
  h+='<button class="btn soft" onclick="copierRappel()">'+ic('copie')+'Copier le message</button><button class="link" style="margin:0 auto" onclick="fermerFeuille()">Annuler</button></div>';
- if(!o.tel&&!o.email)h+='<p>Ni téléphone ni e-mail pour cette commande.</p>';
+ if(!o.tel&&!o.email)h=h.replace('<div class="stackb">','<p>Ni téléphone ni e-mail pour cette commande : copie le message.</p><div class="stackb">');
  feuille(h)}
 function copierRappel(){copier(RAP.m.texte);fermerFeuille()}
 /* E-mail, WhatsApp et SMS : on note la date après l'ouverture de la messagerie */
@@ -660,7 +707,7 @@ function envoi(){return el('fEnv').checked||el('fCan').value==='Site laeria.com'
 function copie(o){return JSON.parse(JSON.stringify(o))}
 function gratuit(c){return c==='Cadeau'||c==='Bibliothèque royale'}
 function modifs(){var f=lire(),ch={};Object.keys(f).forEach(function(k){if(String(f[k])!==String(BASE[k]))ch[k]=TXT[k]&&f[k]!==''?"'"+f[k]:f[k]});return ch}
-function suivre(){var c=el('fCan').value,e=envoi(),R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),aff=function(id,on){el(id).classList.toggle('off',!on)};
+function suivre(){if(MODE==='vente')el('fLiv').style.width=Math.max(1,el('fLiv').value.length)+'ch';var c=el('fCan').value,e=envoi(),R=recap(),l=Math.max(1,parseInt(el('fLiv').value,10)||1),aff=function(id,on){el(id).classList.toggle('off',!on)};
  aff('fEnvBox',e);aff('fEnvSw',c!=='Site laeria.com');el('fPrix').textContent=R.prix?eur(l*R.prix):'';el('fPrix').classList.toggle('lg2',l*R.prix>=100);
  if(MODE==='vente'){if(!el('valider').disabled&&el('valider').textContent!=='Réessayer')el('valider').textContent='Ajouter la vente';el('fNb').textContent=l>1?'livres':'livre';aff('fEt',c&&c!=='À confirmer');aff('fDepBox',e);aff('fPayBox',!gratuit(c));el('fPaye').parentNode.style.order=e?-1:0;aff('fPmtBox',c&&c!=='À confirmer'&&!gratuit(c)&&el('fPaye').checked);el('fLivre').parentNode.querySelector('b').textContent=e?'Livré':'Remis'}else aff('fPmtBox',!gratuit(c));
  var t=l*((el('fMp').checked?R.c_mp||0:0)+(el('fCarte').checked?R.c_carte||0:0)+(el('fSoie').checked?R.c_soie||0:0)+(el('fEtiq').checked?R.c_etiq||0:0))+(parseInt(el('fEnvl').value,10)||0)*(R.c_env||0);el('fKit').textContent=t?'Coût pour cette vente : '+eur(t):'Rien de coché';
