@@ -2488,7 +2488,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     + '<ul class="perks"><li><span class="pk" aria-hidden="true">✦</span><span><b>Dédicace personnalisée</b> <em>offerte</em></span></li>'
     + '<li><span class="pk" aria-hidden="true">✦</span><span><b>Marque-page</b> <em>offert aux 10 premiers acheteurs</em><br><span class="pill" data-of-mp></span></span></li></ul></div>'
     + '<p class="cmd-q">Où te livrer&nbsp;?</p>'
-    + '<p class="cmd-mr" style="margin:6px 0 0;font-size:.72rem;line-height:1.4;color:rgba(239,228,204,.68)">Livraison par Mondial Relay, en point relais ou en locker</p>'
+    + '<p class="cmd-mr" style="margin:6px 0 0;font-size:.72rem;line-height:1.4;color:rgba(239,228,204,.68)">Expédition rapide en point relais</p>'
     + '<div class="cmd-pays"></div>'
     + '<p class="cmd-note">Paiement sécurisé · <a href="/conditions-de-vente/">Conditions de vente</a></p></div>';
   var box = back.querySelector('.cmd-pays');
@@ -2518,7 +2518,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
     fetch('/stock.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
       var rm=Math.max(0,MAXM-(+j.marquepages_pris||0));
       mp.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur '+MAXM : 'Épuisés';
-      mp.classList.toggle('out',rm===0);
+      mp.classList.toggle('out',rm===0); var lm=rm===0&&mp.closest('li'); if(lm){ lm.style.setProperty('display','none','important'); if(lm.previousElementSibling) lm.previousElementSibling.style.borderBottom='0'; }
       var rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
       [].forEach.call(document.querySelectorAll('[data-stock]'),function(e){
         if(rest<0){ e.hidden=true; return; }
