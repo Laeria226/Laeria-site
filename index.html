@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<script src="/js/ouverture.js?v=3"></script>
+<script src="/js/ouverture.js?v=4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
@@ -2524,7 +2524,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
         e.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : (rest===1 ? 'Dernier exemplaire' : 'Épuisé');
         e.hidden=false;
       });
-      [].forEach.call(document.querySelectorAll('[data-of-mp]'),function(e){ e.textContent=rm>0?rm+(rm>1?' restants':' restant'):'Épuisés'; });
+      [].forEach.call(document.querySelectorAll('[data-of-mp]'),function(e){ e.textContent=rm>0?rm+(rm>1?' restants':' restant'):'Épuisés'; var li=rm>0?null:e.closest('li'); if(li) li.style.display='none'; });
     }).catch(function(){});
   }catch(e){}
 })();
@@ -2907,6 +2907,6 @@ setTimeout(go,260)});</script>
 <div id="merci-txt"></div></div></div></div>
 <script src="/js/serrure-secrets.js?v=5" defer></script>
 <script src="/js/habillage.js?v=2" defer></script>
-<script src="/js/merci-pop.js?v=7"></script>
+<script src="/js/merci-pop.js?v=8"></script>
 </body>
 </html>

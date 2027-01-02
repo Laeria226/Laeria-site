@@ -13,7 +13,7 @@ function setup(h){
   document.getElementById('merci-h').textContent='Merci pour ta commande';
   document.getElementById('merci-txt').innerHTML=
     '<p class="cv-p">Ton exemplaire de <em><span class="mot-laeria">Laëria</span>, Le Nouveau Monde</em> sera expédié rapidement après ton paiement. Un reçu t’a été envoyé par <span class="em">e-mail</span>.</p>'
-    +'<div class="cv-st" role="status"><b>Livraison Mondial Relay</b>Si tu as indiqué ton point relais, le colis y sera envoyé. Sinon, Mondial Relay t’enverra un <span class="em">e-mail</span> pour le choisir&nbsp;: clique sur «&nbsp;Compléter mes coordonnées&nbsp;».<small>Pense à vérifier tes courriers indésirables. Une question&nbsp;? <a href="mailto:contact@laeria.com">contact@laeria.com</a></small></div>'
+    +'<div class="cv-st" role="status"><b>Livraison Mondial Relay</b>Mondial Relay t’enverra un <span class="em">e-mail</span> pour choisir ton point relais&nbsp;: clique sur «&nbsp;Compléter mes coordonnées&nbsp;».<small>Pense à vérifier tes courriers indésirables. Une question&nbsp;? <a href="mailto:contact@laeria.com">contact@laeria.com</a></small></div>'
     +'<div class="mc-act"><button type="button" class="mc-dl mc-close"><span aria-hidden="true">✦</span> Revenir au site</button></div>';
   var img=back.querySelector('img[data-src]');if(img){img.src=img.getAttribute('data-src');img.removeAttribute('data-src')}
   back.hidden=false;
