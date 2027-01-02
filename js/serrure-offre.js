@@ -225,13 +225,15 @@
   addEventListener('keydown',function(e){ if(['Enter',' ','Escape'].indexOf(e.key)<0) ecoute(); });
   document.addEventListener('visibilitychange',function(){ if(AC) try{ if(document.hidden) AC.suspend(); else AC.resume(); }catch(e){} if(!document.hidden) ecoute(); });
 
-  function entre(){
+  function entre(seule){
     if(parti){ if(performance.now()-parti>500) fondu(); return; }   /* un second appui passe l'animation */
     memo(); parti=performance.now(); box.classList.add('ouvre');
     if(calm||!pieces){ fondu(); return; }
-    prepare(); sonne(); box.style.background='none'; garde=setTimeout(fin,11000);
+    prepare(); if(seule!==true) sonne(); else muet=true; box.style.background='none'; garde=setTimeout(fin,11000);
   }
   box.addEventListener('click',entre);
+  /* sans geste du visiteur, la serrure s'ouvre d'elle-même après quelques secondes (page visible seulement) ; un appui reste possible avant, et la lance avec le son */
+  var vu=0, attend=setInterval(function(){ if(fini||parti){ clearInterval(attend); return; } if(document.hidden||!pieces) return; if(++vu>=20){ clearInterval(attend); memo(); entre(true); } },250);
   addEventListener('keydown',function(e){ if(!fini&&e.key==='Escape'){ memo(); fondu(); } });
   function recale(){ if(box.clientWidth===W&&(parti||(box.clientHeight===H&&spot.offsetTop===SY))) return; taille(); }     /* une fois l'ouverture lancée, seul un vrai changement de largeur compte */
   addEventListener('resize',recale);
