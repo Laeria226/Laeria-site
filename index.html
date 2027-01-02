@@ -2468,6 +2468,7 @@ u.addEventListener('scroll',more,{passive:true});addEventListener('scroll',tick,
 (function(){
   var L = window.LAERIA_LIENS_STRIPE || {};
   var pays = [['FR','France','4,60','24,50'],['BE','Belgique','3,80','23,70']].filter(function(p){ return /^https:\/\/buy\.stripe\.com\//.test(L[p[0]]||''); });
+  try{ if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Brussels') pays.reverse(); }catch(e){}      /* le pays du visiteur d'abord */
   if(!window.LAERIA_COMMANDES_OUVERTES || !pays.length){ window.LAERIA_COMMANDES_OUVERTES = false; return; }
 
   /* fenêtre de choix du pays */

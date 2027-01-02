@@ -126,7 +126,7 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 <script>try{if(!sessionStorage.getItem('offre-seuil')&&!location.hash)document.documentElement.classList.add('seuil');
 setTimeout(function(){var b=document.getElementById('seuil-b');if(!window.__serrure&&b)document.documentElement.classList.remove('seuil')},9000);
 var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHeight>=innerWidth?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);document.documentElement.style.setProperty('--ih',(Math.max(innerHeight,h)+100)+'px')}ih();addEventListener('resize',ih)}catch(e){}</script>
-<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=4"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png?v=4"><link rel="manifest" href="/site.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Laëria"></head>
+<link rel="preconnect" href="https://buy.stripe.com"><link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=4"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png?v=4"><link rel="manifest" href="/site.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Laëria"></head>
 <body>
 <div id="seuil" role="dialog" aria-modal="true" aria-label="Entrer dans le Nouveau Monde">
   <canvas id="seuil-c" aria-hidden="true"></canvas>
@@ -138,15 +138,15 @@ var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHei
   <h1><img src="/img/offre-laeria.webp?v=1" width="900" height="268" alt="Laëria"></h1>
   <p class="sub">Le Nouveau Monde</p>
   <p class="k" style="margin-top:1.1rem">Fantasy initiatique, magique et onirique</p>
-  <p class="hook">Et si le monde que l’on croit connaître n’était que l’écho d’un autre&nbsp;?</p>
+  <p class="hook" id="hook">Et si le monde que l’on croit connaître n’était que l’écho d’un autre&nbsp;?</p>
 
   <div class="cov"><div class="bks"><div class="bkb"><div class="bk" role="img" aria-label="Le livre Laëria, Le Nouveau Monde, en relief"><div class="bk-f"><img src="/img/cover-m.webp?v=2" width="760" height="1140" alt="" fetchpriority="high"></div><div class="bk-t"></div><div class="bk-p"></div></div></div></div><canvas id="sable" aria-hidden="true"></canvas></div>
 
   <p class="px">19,90&nbsp;€<small>226 pages · 15 illustrations en couleur · grand format 16&nbsp;×&nbsp;24&nbsp;cm</small></p>
 
   <div class="btns" id="cmd">
-    <a class="btn" id="b-fr" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
-    <a class="btn" id="b-be" href="https://buy.stripe.com/7sYeVffbB1Da2P53XiabK04" rel="noopener">Commander · Belgique<small><b>23,70&nbsp;€</b> · livraison incluse</small></a>
+    <a class="btn" id="b-fr" data-pays="fr" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
+    <a class="btn" id="b-be" data-pays="be" href="https://buy.stripe.com/7sYeVffbB1Da2P53XiabK04" rel="noopener">Commander · Belgique<small><b>23,70&nbsp;€</b> · livraison incluse</small></a>
   </div>
 
   <div class="of" id="of" hidden>
@@ -158,7 +158,7 @@ var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHei
   </div>
 
   <ul class="rass">
-    <li>Paiement sécurisé par Stripe</li>
+    <li>Paiement sécurisé&nbsp;: carte, Bancontact, PayPal, Apple&nbsp;Pay</li>
     <li>Expédié sous 7&nbsp;jours ouvrables maximum, en point relais Mondial Relay</li>
     <li>Un exemplaire emballé avec soin, comme un cadeau</li>
   </ul>
@@ -184,7 +184,8 @@ var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHei
     <div class="arbre" aria-hidden="true"><i></i><img src="/img/offre-arbre.webp?v=1" width="760" height="709" alt="" loading="lazy"></div>
     <p class="q">Prêt à franchir le Voile&nbsp;?</p>
     <div class="btns">
-      <a class="btn" id="b-haut" href="#cmd">Commander le livre<small><b>19,90&nbsp;€</b></small></a>
+      <a class="btn" data-pays="fr" href="https://buy.stripe.com/fZu5kF8Nd2HedtJalGabK05" rel="noopener">Commander · France<small><b>24,50&nbsp;€</b> · livraison incluse</small></a>
+      <a class="btn" data-pays="be" href="https://buy.stripe.com/7sYeVffbB1Da2P53XiabK04" rel="noopener">Commander · Belgique<small><b>23,70&nbsp;€</b> · livraison incluse</small></a>
     </div>
   </div>
 
@@ -193,11 +194,7 @@ var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHei
   </div>
   <p class="foot"><a href="/conditions-de-vente/">Conditions de vente</a> · contact@laeria.com</p>
 </main>
-<script src="/js/serrure-offre.js?v=11" onerror="document.documentElement.classList.remove('seuil')"></script>
-<script>
-/* « Commander le livre », en bas : remonte en douceur aux boutons France et Belgique */
-document.getElementById('b-haut').addEventListener('click',function(e){var c=document.getElementById('cmd');if(!c.scrollIntoView)return;e.preventDefault();c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
-</script>
+<script src="/js/serrure-offre.js?v=12" onerror="document.documentElement.classList.remove('seuil')"></script>
 <script>
 /* quelques grains de sable dans la lumière, autour de la couverture ; à l'arrêt hors écran */
 (function(){
@@ -227,12 +224,20 @@ document.getElementById('b-haut').addEventListener('click',function(e){var c=doc
 })();
 </script>
 <script>
+/* Le pays du visiteur d'abord ; l'accroche de la vidéo reprise en tête ; un signe immédiat quand la page de paiement s'ouvre */
+var B=[].slice.call(document.querySelectorAll('.btn[data-pays]'));
+(function(){
+  try{ if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Brussels') [].forEach.call(document.querySelectorAll('.btns'),function(d){ var b=d.querySelector('[data-pays="be"]'); if(b) d.insertBefore(b,d.firstChild); }); }catch(e){}
+  try{ if(/[?&]utm_campaign=phenix(&|$)/.test(location.search)) document.getElementById('hook').innerHTML='Le monde s’est éteint.<br>Autre chose s’éveille.'; }catch(e){}
+  B.forEach(function(a){ a.addEventListener('click',function(){ var s=a.querySelector('small'); if(!a._t) a._t=s.innerHTML; s.textContent='Ouverture du paiement sécurisé…'; setTimeout(function(){ s.innerHTML=a._t; },6000); }); });
+  addEventListener('pageshow',function(){ B.forEach(function(a){ if(a._t) a.querySelector('small').innerHTML=a._t; }); });
+})();
 /* Suivi des ventes : la provenance (utm_campaign) est jointe à la commande Stripe ; l'ouverture de la serrure est comptée, sans cookie */
 (function(){
   try{
     var c=(new URLSearchParams(location.search).get('utm_campaign')||'').replace(/[^A-Za-z0-9_-]/g,'_').slice(0,80);
     if(c) sessionStorage.setItem('provenance',c); else c=sessionStorage.getItem('provenance')||'';
-    if(c) ['b-fr','b-be'].forEach(function(i){ var a=document.getElementById(i); if(a) a.href+=(a.href.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(c); });
+    if(c) B.forEach(function(a){ a.href+=(a.href.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(c); });
   }catch(e){}
   function compte(n,k){ k=k||0; var g=window.goatcounter; if(g&&g.count) g.count({path:n,title:n,event:true}); else if(k<20) setTimeout(function(){compte(n,k+1);},300); }
   if(document.documentElement.classList.contains('seuil')){
@@ -240,7 +245,7 @@ document.getElementById('b-haut').addEventListener('click',function(e){var c=doc
     var bt=document.getElementById('seuil'); if(bt) bt.addEventListener('click',function(){ compte('serrure-touchee'); },{once:true});
     addEventListener('seuil-passe',function(){ compte('serrure-ouverte'); },{once:true});
   }
-  ['b-fr','b-be'].forEach(function(i){ var a=document.getElementById(i); if(a) a.addEventListener('click',function(){ compte('clic-commander-'+i.slice(2)); }); });
+  B.forEach(function(a){ a.addEventListener('click',function(){ compte('clic-commander-'+a.getAttribute('data-pays')); }); });
 })();
 </script>
 <script data-goatcounter="https://laeria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
