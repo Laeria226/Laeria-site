@@ -124,6 +124,7 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 #seuil.ouvre #seuil-b{opacity:0;transform:translateY(8px);pointer-events:none}
 </style>
 <script>try{if(!sessionStorage.getItem('offre-seuil')&&!location.hash)document.documentElement.classList.add('seuil');
+setTimeout(function(){var b=document.getElementById('seuil-b');if(!window.__serrure&&b)document.documentElement.classList.remove('seuil')},9000);
 var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHeight>=innerWidth?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);document.documentElement.style.setProperty('--ih',(Math.max(innerHeight,h)+100)+'px')}ih();addEventListener('resize',ih)}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=4"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png?v=4"><link rel="manifest" href="/site.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Laëria"></head>
 <body>
@@ -192,7 +193,7 @@ var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHei
   </div>
   <p class="foot"><a href="/conditions-de-vente/">Conditions de vente</a> · contact@laeria.com</p>
 </main>
-<script src="/js/serrure-offre.js?v=10"></script>
+<script src="/js/serrure-offre.js?v=11" onerror="document.documentElement.classList.remove('seuil')"></script>
 <script>
 /* « Commander le livre », en bas : remonte en douceur aux boutons France et Belgique */
 document.getElementById('b-haut').addEventListener('click',function(e){var c=document.getElementById('cmd');if(!c.scrollIntoView)return;e.preventDefault();c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});

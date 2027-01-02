@@ -1,6 +1,7 @@
 /* Page /offre/ : seuil d'entrée. Une serrure dorée ; au toucher, son mécanisme se met en marche,
    la lumière s'ouvre dans le trou, puis s'écarte comme un voile sur la page, avec quelques grains d'or. */
 (function(){
+  window.__serrure=1;
   var html=document.documentElement; if(!html.classList.contains('seuil')) return;
   var box=document.getElementById('seuil'), cv=document.getElementById('seuil-c'), spot=document.getElementById('seuil-s'),
       btn=document.getElementById('seuil-b'), page=document.querySelector('main');
@@ -233,7 +234,7 @@
   }
   box.addEventListener('click',entre);
   /* sans geste du visiteur, la serrure s'ouvre d'elle-même après quelques secondes (page visible seulement) ; un appui reste possible avant, et la lance avec le son */
-  var vu=0, attend=setInterval(function(){ if(fini||parti){ clearInterval(attend); return; } if(document.hidden||!pieces) return; if(++vu>=20){ clearInterval(attend); memo(); entre(true); } },250);
+  var vu=0, tot=0, attend=setInterval(function(){ if(fini||parti){ clearInterval(attend); return; } if(document.hidden) return; tot++; if(pieces) vu++; if(vu>=20||tot>=32){ clearInterval(attend); memo(); entre(true); } },250);
   addEventListener('keydown',function(e){ if(!fini&&e.key==='Escape'){ memo(); fondu(); } });
   function recale(){ if(box.clientWidth===W&&(parti||(box.clientHeight===H&&spot.offsetTop===SY))) return; taille(); }     /* une fois l'ouverture lancée, seul un vrai changement de largeur compte */
   addEventListener('resize',recale);
