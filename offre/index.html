@@ -215,11 +215,28 @@ document.getElementById('b-haut').addEventListener('click',function(e){var c=doc
       var rm=Math.max(0,10-(+j.marquepages_pris||0));
       var of=document.getElementById('of'), m=document.getElementById('of-m'), s=document.getElementById('of-s');
       m.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur 10' : 'Épuisés';
+      if(rm<=0){ var li=m.closest('li'); if(li) li.style.display='none'; }
       var rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
       if(rest>=0){ s.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : (rest===1 ? 'Dernier exemplaire' : 'Épuisé'); s.hidden=false; }
       of.hidden=false;
     }).catch(function(){});
   }catch(e){}
+})();
+</script>
+<script>
+/* Suivi des ventes : la provenance (utm_campaign) est jointe à la commande Stripe ; l'ouverture de la serrure est comptée, sans cookie */
+(function(){
+  try{
+    var c=(new URLSearchParams(location.search).get('utm_campaign')||'').replace(/[^A-Za-z0-9_-]/g,'_').slice(0,80);
+    if(c) sessionStorage.setItem('provenance',c); else c=sessionStorage.getItem('provenance')||'';
+    if(c) ['b-fr','b-be'].forEach(function(i){ var a=document.getElementById(i); if(a) a.href+=(a.href.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(c); });
+  }catch(e){}
+  function compte(n,k){ k=k||0; var g=window.goatcounter; if(g&&g.count) g.count({path:n,title:n,event:true}); else if(k<20) setTimeout(function(){compte(n,k+1);},300); }
+  if(document.documentElement.classList.contains('seuil')){
+    compte('serrure-affichee');
+    addEventListener('seuil-passe',function(){ compte('serrure-ouverte'); },{once:true});
+  }
+  ['b-fr','b-be'].forEach(function(i){ var a=document.getElementById(i); if(a) a.addEventListener('click',function(){ compte('clic-commander-'+i.slice(2)); }); });
 })();
 </script>
 <script data-goatcounter="https://laeria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
