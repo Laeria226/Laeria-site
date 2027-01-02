@@ -76,6 +76,10 @@ h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 18px rgba(226
 .perks em{font-style:normal;color:#dcbc84}
 .perks .pill{display:inline-block;margin-top:6px;padding:2px 9px 1px;border:1px solid rgba(222,188,126,.5);border-radius:999px;background:rgba(222,188,126,.07);font-family:Cinzel,serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--or);white-space:nowrap}
 .perks .pill:empty{display:none}
+/* seule la dédicace reste : sa ligne est centrée, comme le reste du cadre */
+.perks.seul li:first-child{display:flex;justify-content:center;column-gap:9px}
+/* centrage exact : l'espace ajouté après la dernière lettre est rendu à gauche */
+.bks{translate:.8% 0}.sub{padding-left:.3em}.k{padding-left:.24em}.tete h2{padding-left:.26em}.px{text-indent:.14em}.px small{text-indent:0}.strip figcaption{padding-left:.12em}
 .rass{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.35rem;font-size:1rem;color:rgba(239,228,204,.82)}
 .rass li::before{content:"✦ ";color:var(--or2)}
 h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin:.75rem 0 .9rem}
@@ -108,6 +112,8 @@ h2{font-family:Cinzel,serif;font-weight:600;font-size:.8rem;letter-spacing:.26em
 .foot{margin:1.7rem 0 0;font-size:.85rem;color:rgba(239,228,204,.55)}
 .foot a{color:var(--or2)}
 @media(max-width:310px){body{padding-left:8px;padding-right:8px}main{overflow-x:clip}}     /* pliants fermés, très étroits */
+/* grands écrans : les quatre illustrations côte à côte, centrées, au lieu d'une bande coupée à droite */
+@media(min-width:760px){.strip{width:min(92vw,900px);margin:0 0 0 50%;transform:translateX(-50%);padding-inline:2px;justify-content:center;overflow:visible;gap:18px}.strip figure{flex:1 1 0;max-width:none}}
 /* écrans courts (navigateur d'Instagram et de Facebook) : le livre, le prix et le premier bouton tiennent dans le premier écran */
 @media(max-width:600px) and (max-height:780px){body{padding-top:max(14px,env(safe-area-inset-top))}h1{margin:.5rem auto .35rem;width:min(70%,270px)}main>.k[style]{margin-top:.7rem!important}.hook{margin-top:.55rem;font-size:1.18rem}.cov{--cw:min(50vw,31vh,210px);width:var(--cw);margin:1.5rem auto 1.1rem}.cov .bk{--w:min(50vw,31vh,210px)}.px{margin-top:.6rem;font-size:1.4rem}.btns{margin-top:.75rem}}
 #seuil{display:none}
@@ -208,7 +214,7 @@ var ihl=0;function ih(){if(innerWidth===ihl)return;ihl=innerWidth;var h=innerHei
       var rm=Math.max(0,10-(+j.marquepages_pris||0));
       var of=document.getElementById('of'), m=document.getElementById('of-m'), s=document.getElementById('of-s');
       m.textContent = rm>0 ? rm+(rm>1?' restants':' restant')+' sur 10' : 'Épuisés';
-      if(rm<=0){ var li=m.closest('li'); if(li) li.style.display='none'; }
+      if(rm<=0){ var li=m.closest('li'); if(li){ li.style.display='none'; li.parentNode.classList.add('seul'); } }
       var rest=(j.exemplaires_restants==null)?-1:+j.exemplaires_restants;
       if(rest>=0){ s.textContent = rest>1 ? 'Il reste '+rest+' exemplaires' : (rest===1 ? 'Dernier exemplaire' : 'Épuisé'); s.hidden=false; }
       of.hidden=false;

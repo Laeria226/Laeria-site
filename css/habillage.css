@@ -381,3 +381,59 @@ html body .of-marque .of-ic img{opacity:.9}
 html body .of-liste .pill{display:inline-block;margin:0 0 0 10px;padding:3px 10px 2px;border:1px solid rgba(205,162,98,.6);border-radius:999px;font-family:var(--f-label,Cinzel),serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--ag2);white-space:nowrap;vertical-align:.12em}
 html body .offre .of-cta{margin:0}
 @media(max-width:560px){html body .of-liste>li{gap:0 14px!important;font-size:1.02rem}}
+
+/* ---------- Centrage exact ----------
+   L'espacement ajouté après la dernière lettre compte dans la ligne et pousse les titres centrés vers la gauche : on rend le même espace à gauche.
+   La scène d'avant le Voile (.itit, .iskip, .icue) n'est pas concernée. */
+html body :is(.htit,.lt-mot,.brand) .l:last-child{letter-spacing:0}
+html body main .eyebrow.eyebrow{padding-left:.33em}
+html body .ihero .hero-in .eyebrow.eyebrow{padding-left:.34em}
+@media(max-width:700px){html body .ihero .hero-in .eyebrow.eyebrow{padding-left:.14em}html body main .gate .eyebrow.eyebrow{padding-left:.16em}}
+html body main .hero h1,html body main .wrap>h2,html body main .cta h2,html body main .prose h2,html body .box>h1,html body .doc>h1,html body .cv-h.cv-h>span,html body #merci-back .cv-h.cv-h{padding-left:.08em}
+html body main :is(.cast-head,.gate,.page,.book-body,.cn-in,.atlas-head)>h2,html body .chapters-head .wrap>h2{padding-left:.09em}
+html body main h2.laeria-mot.laeria-mot,html body footer .lt-mot{padding-left:.04em}
+html body :is(.panel .body,.chap,.tease)>h3{padding-left:.05em}
+html body .panel .place-tag.place-tag{padding-left:.3em}
+html body .chap>.tag{padding-left:.24em}
+html body .tease>.role{padding-left:.22em}
+html body .lt-sub.lt-sub{padding-left:.32em}
+html body .cn-note>b,html body .syl em{padding-left:.22em}
+html body .of-t,html body .cv-eb.cv-eb{padding-left:.3em}
+html body .cmd-q.cmd-q{padding-left:.26em}
+html body .cmd-offre>.t,html body .cv-st>b,html body .seal-tag.seal-tag,html body .hero-in .down,html body .box>.eb,html body .doc>.eb{padding-left:.3em}
+html body .hero-in .author.author::before{margin-right:.34em}
+html body .panel .roman.roman::before{margin-right:.06em}
+html body :is(.more,.fnav)>a{padding-left:.2em}
+html body .box .liens.liens>a{padding-left:calc(2px + .18em)}
+html body .panel .locate.locate{padding-left:.24em}
+html body main :is(.seal-btn.seal-btn,.flipbtn.flipbtn){padding-left:calc(22px + .22em)!important}
+html body :is(.hero-buy,.btn-ins,.box>.dl,.mc-dl){padding-left:.12em}
+/* titres et légendes centrés : des lignes de longueur proche, jamais un mot seul */
+html body main :is(h1,h2,h3,.eyebrow,.tag,.dim,.chap p,.syl span),html body main .grid+p,html body main .wrap>h2~p:not(.lead){text-wrap:balance}
+@media(max-width:389px){html body main .cta>p:not(.eyebrow){font-size:4.45vw}}
+/* dernières rangées incomplètes : centrées dans le cadre au lieu de rester à gauche */
+@media(min-width:660px) and (max-width:953px){
+  html body main .grid.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body main .grid.grid>.card:not(.tease){grid-column-end:span 2}
+  html body main .grid.grid>.card:nth-child(2n+1):last-child:not(.tease){grid-column:2/span 2}
+}
+@media(min-width:954px){
+  html body main .grid.grid:not(.g4){grid-template-columns:repeat(6,minmax(0,1fr))}
+  html body main .grid.grid:not(.g4)>.card:not(.tease){grid-column-end:span 2}
+  html body main .grid.grid:not(.g4)>.card:nth-child(3n+1):last-child:not(.tease){grid-column:3/span 2}
+  html body main .grid.grid:not(.g4)>.card:nth-child(3n+1):nth-last-child(2):not(.tease){grid-column:2/span 2}
+  html body main .grid.g4.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body main .grid.g4.pers.pers>.card.card:not(.tease)::after{display:block!important}
+}
+/* rangées de liens : 3 puis 2 sur téléphone, sur toutes les pages */
+@media(max-width:700px){
+  html body main .cta .more{gap:5px 14px}
+  html body main .cta .more::before{content:"";flex:0 0 100%;order:1}
+  html body main .cta .more a:nth-child(n+4){order:2}
+  html body main .cta .more a{font-size:clamp(.6rem,2.85vw,.74rem)}
+}
+@media(max-width:1000px){html body main .hero nav.more{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;gap:12px 34px}}
+@media(max-width:600px){html body main .hero nav.more{grid-template-columns:auto}}
+/* offre : quand il ne reste que la dédicace, sa ligne est centrée elle aussi */
+html body .cmd-offre .perks.seul>li:first-child{display:flex!important;justify-content:center;gap:9px;border:0!important}
+html body .cmd-offre .perks.seul{text-align:center}
