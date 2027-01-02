@@ -437,3 +437,41 @@ html body main :is(h1,h2,h3,.eyebrow,.tag,.dim,.chap p,.syl span),html body main
 /* offre : quand il ne reste que la dédicace, sa ligne est centrée elle aussi */
 html body .cmd-offre .perks.seul>li:first-child{display:flex!important;justify-content:center;gap:9px;border:0!important}
 html body .cmd-offre .perks.seul{text-align:center}
+
+/* ---------- Textes dans l'axe des titres ----------
+   Mondes, personnages, lieux, notions, présentation du livre : le texte suit le même axe que son titre et son cadre.
+   Restent à gauche ou justifiés, pour la lecture : l'extrait, les conditions de vente et les listes à déplier. */
+html body .panel .body.body>p:not(.place-tag):not(.epi){text-align:center;text-wrap:balance}
+html body main .card.card{text-align:center;justify-items:center}
+html body main .card.card :is(p,dd.def,h3,dt,.role,.tag){text-wrap:balance}
+html body main .card.card :is(h3,dt){padding-left:.05em}
+html body main .card.card :is(.role,.tag){padding-left:.26em}
+@media(min-width:861px){html body main .card.card :is(.role,.tag){justify-content:center;padding-left:.18em}}
+html body .book-body.book-body p:not(.eyebrow):not(.of-t):not(.of-liste p),html body main .split .prose>p:not(.t):not(.eyebrow){text-align:center;text-wrap:pretty}
+html body main details>summary,html body main details>p{text-align:center;text-wrap:balance}
+/* fiche du livre : intitulé au-dessus, valeur en dessous, au centre (même dessin que les fiches) */
+html body .specs.specs.specs div{grid-template-columns:minmax(0,1fr);justify-items:center;gap:.15rem;text-align:center;padding:.62rem 0 .7rem!important}
+html body .specs.specs.specs dt{padding-left:.18em}
+html body .specs.specs.specs dd{text-wrap:balance}
+/* offre de l'accueil et petit cadre du livre sur téléphone : le groupe image + texte est au milieu du cadre */
+html body .offre .of-liste.of-liste{width:fit-content;max-width:100%}
+@media(max-width:680px){html body .hbook.hbook{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}html body .hbook .hb-info{flex:0 1 auto}html body .hbook .hb-3d{margin-left:-10px}html body .ihero .hero-in .hook{text-wrap:balance}html body .hbook .hb-price.hb-price{display:flex;flex-direction:column;align-items:flex-start;gap:3px}html body .hbook .hb-cta{flex:0 0 100%;margin-inline:0!important}}
+@media(max-height:560px){html body .hbook.hbook{display:none}}
+@media(max-width:560px){html body .offre .of-price.of-price{flex-direction:column;align-items:flex-start}}
+/* iPhone et iPad : lignes de longueur égale, sans mot seul à la fin */
+@supports (-webkit-touch-callout:none){html body .book-body.book-body .back p,html body main .split .prose>p:not(.t){text-wrap:balance}}
+/* début de page allégé : la phrase d'accroche passe sous le cadre du livre */
+html body .ihero .hero-in .hook{margin-top:1.5rem;margin-inline:auto;text-align:center}
+html body .ihero .hero-in .hook+.down{margin-top:1.5rem}
+html body .ihero .hbook.hbook{margin-top:1.6rem}
+/* téléphone pliant fermé : rien ne sort de l'écran */
+@media(max-width:310px){
+  html body .ihero .hero-in{width:100%;min-width:0;justify-items:stretch}html body .ihero .hero-in>*{max-width:100%;box-sizing:border-box;margin-inline:auto}
+  html body .hero-in .tag.tag,html body .hero-in .eyebrow.eyebrow,html body .hero-in .sub.sub{white-space:normal;text-wrap:balance}
+  html body .hero-in .sub.sub{font-size:.8rem;letter-spacing:.2em;padding-left:.2em}
+  html body .ihero .hbook.hbook{width:100%;padding-inline:10px}
+  html body .hero-in .author.author{white-space:nowrap;letter-spacing:.16em}
+}
+/* liens discrets : zone à toucher plus grande, sans changer le dessin */
+html body .more a,html body .cta .links a,html body a.back{position:relative}
+html body .more a::after,html body .cta .links a::after,html body a.back::after{content:"";position:absolute;inset:-11px -4px}
